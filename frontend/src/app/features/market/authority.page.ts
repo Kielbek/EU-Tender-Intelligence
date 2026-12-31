@@ -11,10 +11,11 @@ import { ApiErrorAlertComponent } from '../../shared/ui/api-error-alert.componen
 import { DeadlineComponent } from '../../shared/ui/deadline.component';
 import { SkeletonComponent } from '../../shared/ui/skeleton.component';
 import { MARKET_UI } from './market-ui';
+import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 
 @Component({
   selector: 'eti-authority-page',
-  imports: [RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, SkeletonComponent, DeadlineComponent,
+  imports: [EmptyStateComponent, RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, SkeletonComponent, DeadlineComponent,
     LucideExternalLink, LucideLandmark, ...MARKET_UI],
   template: `
     @let lang = language.current();
@@ -24,16 +25,16 @@ import { MARKET_UI } from './market-ui';
     } @else if (p(); as a) {
       <div class="flex flex-wrap items-start gap-4">
         <span class="flex size-11 items-center justify-center rounded-lg bg-accent-soft text-accent" aria-hidden="true"><svg lucideLandmark class="size-5"></svg></span>
-        <div class="min-w-0 flex-1">
+        <div class="min-w-0 flex-1 max-sm:basis-[calc(100%-4rem)]">
           <p class="eti-overline">{{ 'market.authority.kicker' | transloco }}</p>
-          <h1 class="eti-h1 mt-1">{{ a.name }}</h1>
+          <h1 class="eti-h1 mt-1 break-words max-sm:!text-[22px]">{{ a.name }}</h1>
           <p class="eti-subtitle mt-2">
             @if (a.city) { {{ a.city }}, } {{ a.countryCode | country: lang }}
             @if (a.nationalId) { · <span class="font-mono text-xs">{{ a.nationalId }}</span> }
             @if (a.website) { · <a [href]="a.website" target="_blank" rel="noopener noreferrer nofollow" class="eti-link">{{ 'market.authority.website' | transloco }} <svg lucideExternalLink class="inline size-3" aria-hidden="true"></svg></a> }
           </p>
         </div>
-        <a routerLink="/search" [queryParams]="{ authority: a.name }" class="eti-btn-secondary">{{ 'market.authority.allTenders' | transloco }}</a>
+        <a routerLink="/search" [queryParams]="{ authority: a.name }" class="eti-btn-secondary max-sm:w-full">{{ 'market.authority.allTenders' | transloco }}</a>
       </div>
 
       <section class="eti-card mt-7 grid grid-cols-3 divide-x divide-border" [attr.aria-label]="'market.authority.activity' | transloco">
@@ -55,7 +56,7 @@ import { MARKET_UI } from './market-ui';
         <section class="eti-card p-5" aria-labelledby="open-h">
           <h2 id="open-h" class="eti-h2">{{ 'market.authority.openTenders' | transloco }}</h2>
           @if (!a.openTenders.length) {
-            <p class="mt-2 text-xs text-ink-muted">{{ 'market.authority.noOpen' | transloco }}</p>
+            <eti-empty-state icon="calendar" [compact]="true" [title]="'market.authority.noOpen' | transloco" />
           } @else {
             <ul class="mt-2 divide-y divide-border">
               @for (t of a.openTenders; track t.id) {

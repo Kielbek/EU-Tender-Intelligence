@@ -23,9 +23,9 @@ import { MARKET_UI } from './market-ui';
     } @else if (p(); as c) {
       <div class="flex flex-wrap items-start gap-4">
         <span class="flex size-11 items-center justify-center rounded-lg bg-accent-soft text-accent" aria-hidden="true"><svg lucideBuilding2 class="size-5"></svg></span>
-        <div class="min-w-0 flex-1">
+        <div class="min-w-0 flex-1 max-sm:basis-[calc(100%-4rem)]">
           <p class="eti-overline">{{ 'market.company.kicker' | transloco }}</p>
-          <h1 class="eti-h1 mt-1">{{ c.name }}</h1>
+          <h1 class="eti-h1 mt-1 break-words max-sm:!text-[22px]">{{ c.name }}</h1>
           <p class="eti-subtitle mt-2">
             {{ c.countryCode | country: lang }}
             @if (c.nationalId) { · <span class="font-mono text-xs">{{ c.nationalId }}</span> }
@@ -33,11 +33,11 @@ import { MARKET_UI } from './market-ui';
           </p>
         </div>
         @if (c.watched) {
-          <button type="button" class="eti-btn-secondary" [disabled]="busy()" (click)="toggle(c)">
+          <button type="button" class="eti-btn-secondary max-sm:w-full" [disabled]="busy()" (click)="toggle(c)">
             <svg lucideEyeOff class="size-3.5" aria-hidden="true"></svg>{{ 'market.company.unwatch' | transloco }}
           </button>
         } @else {
-          <button type="button" class="eti-btn-primary" [disabled]="busy()" (click)="toggle(c)">
+          <button type="button" class="eti-btn-primary max-sm:w-full" [disabled]="busy()" (click)="toggle(c)">
             <svg lucideEye class="size-3.5" aria-hidden="true"></svg>{{ 'market.company.watch' | transloco }}
           </button>
         }

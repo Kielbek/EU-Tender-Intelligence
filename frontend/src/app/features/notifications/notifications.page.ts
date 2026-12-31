@@ -107,7 +107,7 @@ const PAGE_SIZE = 20;
                       {{ 'notifications.type.' + n.type | transloco }}
                       <span class="font-normal normal-case"> · {{ n.createdAt | userDateTime: language.current() }}</span>
                     </p>
-                    <button type="button" class="mt-0.5 block text-left font-medium text-ink after:absolute after:inset-0 hover:text-accent"
+                    <button type="button" class="mt-0.5 line-clamp-3 text-left font-medium text-ink after:absolute after:inset-0 hover:text-accent sm:line-clamp-none"
                             (click)="open(n)">
                       {{ headline(n) }}
                     </button>

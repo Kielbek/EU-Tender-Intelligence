@@ -34,11 +34,11 @@ import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
                  [placeholder]="'market.competitors.placeholder' | transloco" maxlength="200"
                  [(ngModel)]="q" (ngModelChange)="queries.next($event)" />
         </div>
-        <div class="flex rounded-[var(--radius-control)] border border-border-strong p-0.5" role="group">
-          <button type="button" class="h-8 rounded-[5px] px-3 text-xs font-medium" [attr.aria-pressed]="kind() === 'companies'"
-                  [class.bg-ink]="kind() === 'companies'" [class.text-white]="kind() === 'companies'" (click)="setKind('companies')">{{ 'market.competitors.companies' | transloco }}</button>
-          <button type="button" class="h-8 rounded-[5px] px-3 text-xs font-medium" [attr.aria-pressed]="kind() === 'authorities'"
-                  [class.bg-ink]="kind() === 'authorities'" [class.text-white]="kind() === 'authorities'" (click)="setKind('authorities')">{{ 'market.competitors.authorities' | transloco }}</button>
+        <div class="flex rounded-[var(--radius-control)] bg-track p-0.5" role="group">
+          <button type="button" class="h-8 rounded-[6px] px-3 text-xs font-medium transition-colors" [attr.aria-pressed]="kind() === 'companies'"
+                  [class]="kind() === 'companies' ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink'" (click)="setKind('companies')">{{ 'market.competitors.companies' | transloco }}</button>
+          <button type="button" class="h-8 rounded-[6px] px-3 text-xs font-medium transition-colors" [attr.aria-pressed]="kind() === 'authorities'"
+                  [class]="kind() === 'authorities' ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink'" (click)="setKind('authorities')">{{ 'market.competitors.authorities' | transloco }}</button>
         </div>
       </div>
       <div class="border-t border-border px-4 py-2.5 text-[11px] text-ink-muted">{{ (kind() === 'companies' ? 'market.competitors.searchHint' : 'market.competitors.searchHintAuthorities') | transloco }}</div>

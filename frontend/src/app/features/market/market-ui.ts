@@ -6,6 +6,7 @@ import { AwardRow, CompetitionStats, MarketScope, WinnerRow } from '../../core/a
 import { FORMAT_PIPES } from '../../core/format/format.pipes';
 import { LanguageService } from '../../core/i18n/language.service';
 import { OrgContextService } from '../../core/org/org-context.service';
+import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 
 /** Percent with one decimal at most, e.g. 0.8734 → "87%", used for price ratios and shares. */
 export function pct(v: number | null | undefined, lang: string, digits = 0): string {
@@ -61,11 +62,11 @@ export class CompetitionStatsComponent {
 
 @Component({
   selector: 'eti-winners-table',
-  imports: [RouterLink, TranslocoPipe, ...FORMAT_PIPES],
+  imports: [RouterLink, TranslocoPipe, ...FORMAT_PIPES, EmptyStateComponent],
   template: `
     @let lang = language.current();
     @if (!winners().length) {
-      <p class="text-xs text-ink-muted">{{ 'market.noAwards' | transloco }}</p>
+      <eti-empty-state icon="trophy" [compact]="true" [title]="'market.noAwards' | transloco" />
     } @else {
       <!-- Phones: one row per company instead of a wide table. -->
       <ul class="divide-y divide-border sm:hidden">
@@ -115,11 +116,11 @@ export class WinnersTableComponent {
 
 @Component({
   selector: 'eti-awards-list',
-  imports: [RouterLink, TranslocoPipe, ...FORMAT_PIPES],
+  imports: [RouterLink, TranslocoPipe, ...FORMAT_PIPES, EmptyStateComponent],
   template: `
     @let lang = language.current();
     @if (!awards().length) {
-      <p class="text-xs text-ink-muted">{{ 'market.noAwards' | transloco }}</p>
+      <eti-empty-state icon="trophy" [compact]="true" [title]="'market.noAwards' | transloco" />
     } @else {
       <ul class="divide-y divide-border">
         @for (a of awards(); track a.tenderId + a.winnerId) {

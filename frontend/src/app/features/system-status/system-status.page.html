@@ -64,18 +64,19 @@
     @case ('loaded') {
       @if (state(); as s) {
         @if (s.kind === 'loaded') {
-          <dl class="grid gap-4 text-sm sm:grid-cols-3">
-            <div class="eti-card p-4">
+          <!-- One card with three facts (instead of three full-width cards on phones). -->
+          <dl class="eti-card grid grid-cols-3 divide-x divide-border text-sm">
+            <div class="min-w-0 p-3 sm:p-4">
               <dt class="text-ink-muted">{{ 'status.version' | transloco }}</dt>
-              <dd class="mt-1 font-mono font-medium">{{ s.data.application.version }}</dd>
+              <dd class="mt-1 truncate font-mono text-[12px] font-medium sm:text-sm">{{ s.data.application.version }}</dd>
             </div>
-            <div class="eti-card p-4">
+            <div class="min-w-0 p-3 sm:p-4">
               <dt class="text-ink-muted">{{ 'status.environment' | transloco }}</dt>
-              <dd class="mt-1 font-medium">{{ s.data.application.environment }}</dd>
+              <dd class="mt-1 truncate text-[12px] font-medium sm:text-sm">{{ s.data.application.environment }}</dd>
             </div>
-            <div class="eti-card p-4">
+            <div class="min-w-0 p-3 sm:p-4">
               <dt class="text-ink-muted">{{ 'status.checkedAt' | transloco }}</dt>
-              <dd class="mt-1 font-medium">
+              <dd class="mt-1 text-[12px] font-medium sm:text-sm">
                 <time [attr.datetime]="s.data.checkedAt">{{ s.data.checkedAt | date: 'medium' : undefined : language.current() }}</time>
               </dd>
             </div>
@@ -115,8 +116,8 @@
                   <tr>
                     <th scope="col" class="px-4 py-2 font-medium">{{ 'status.integration' | transloco }}</th>
                     <th scope="col" class="px-4 py-2 font-medium">{{ 'status.readiness' | transloco }}</th>
-                    <th scope="col" class="px-4 py-2 font-medium">{{ 'status.credentials' | transloco }}</th>
-                    <th scope="col" class="px-4 py-2 text-right font-medium">{{ 'status.plannedStage' | transloco }}</th>
+                    <th scope="col" class="hidden px-4 py-2 font-medium sm:table-cell">{{ 'status.credentials' | transloco }}</th>
+                    <th scope="col" class="hidden px-4 py-2 text-right font-medium sm:table-cell">{{ 'status.plannedStage' | transloco }}</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-border">
@@ -124,16 +125,18 @@
                     <tr>
                       <th scope="row" class="px-4 py-2.5 font-medium">
                         {{ 'status.integrationName.' + integration.code | transloco }}
+                        <!-- phones: the credentials column is hidden -->
+                        <span class="mt-0.5 block text-xs font-normal text-ink-muted sm:hidden">{{ (integration.configured ? 'status.configured' : 'status.notConfigured') | transloco }}</span>
                       </th>
                       <td class="px-4 py-2.5">
                         <eti-badge [tone]="readinessTone[integration.status]">
                           {{ 'status.readinessValue.' + integration.status | transloco }}
                         </eti-badge>
                       </td>
-                      <td class="px-4 py-2.5 text-ink-muted">
+                      <td class="hidden px-4 py-2.5 text-ink-muted sm:table-cell">
                         {{ (integration.configured ? 'status.configured' : 'status.notConfigured') | transloco }}
                       </td>
-                      <td class="px-4 py-2.5 text-right font-mono text-ink-muted">{{ integration.plannedStage }}</td>
+                      <td class="hidden px-4 py-2.5 text-right font-mono text-ink-muted sm:table-cell">{{ integration.plannedStage }}</td>
                     </tr>
                   }
                 </tbody>
