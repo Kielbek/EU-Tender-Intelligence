@@ -828,7 +828,10 @@
       "basics": "Registration details and capacity – used when analysing participation conditions.",
       "references": "Completed contracts and certificates. References with a CPV code raise the score."
     },
-    "groupOther": "Other countries"
+    "groupOther": "Other countries",
+    "seeMatchesShort": "Matches",
+    "missing": "Missing",
+    "unsavedShort": "Unsaved"
   },
   "match": {
     "title": "Matched tenders",

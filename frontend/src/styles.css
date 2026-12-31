@@ -265,6 +265,13 @@
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09);
 }
 
+/* Sideways-scrolling tab bars on phones fade at the edges, so it is clear there is more. */
+@media (max-width: 639px) {
+  .eti-tab-scroll {
+    mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%);
+  }
+}
+
 /* Dashboard map (Leaflet renders outside Angular templates, so these styles are global). */
 .eti-map {
   /* own stacking context: Leaflet panes (z-index 400+) must stay below the app header and menus */

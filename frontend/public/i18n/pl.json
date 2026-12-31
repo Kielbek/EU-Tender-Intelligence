@@ -828,7 +828,10 @@
       "basics": "Dane rejestrowe i potencjał firmy – przydadzą się w analizie warunków udziału.",
       "references": "Zrealizowane zamówienia i certyfikaty. Referencje z kodem CPV podnoszą wynik."
     },
-    "groupOther": "Pozostałe kraje"
+    "groupOther": "Pozostałe kraje",
+    "seeMatchesShort": "Dopasowania",
+    "missing": "Brakuje",
+    "unsavedShort": "Niezapisane"
   },
   "match": {
     "title": "Dopasowane przetargi",

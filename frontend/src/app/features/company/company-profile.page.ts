@@ -171,6 +171,8 @@ export class CompanyProfilePage {
   });
   protected readonly checklistDone = computed(() => this.checklist().filter((i) => i.done).length);
   protected readonly checkTab = CHECK_TAB;
+  /** Checklist items still to do. */
+  protected readonly missing = computed(() => this.checklist().filter((i) => !i.done));
 
   /** Raw form value as a signal (includes disabled controls). */
   protected readonly formValue = toSignal(this.form.valueChanges.pipe(startWith(null), map(() => this.form.getRawValue())),
@@ -264,7 +266,10 @@ export class CompanyProfilePage {
 
   protected openTab(t: ProfileTab): void {
     this.tab.set(t);
+    // keep the chosen tab visible in the sideways-scrolling tab bar on phones
+    setTimeout(() => document.getElementById('cp-tab-' + t)?.scrollIntoView({ block: 'nearest', inline: 'center' }));
   }
+
 
   /** Arrow keys, Home and End move between tabs (WAI-ARIA tabs pattern). */
   protected tabKey(e: KeyboardEvent): void {

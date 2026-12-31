@@ -22,15 +22,19 @@ import { WATCH_STATUSES } from '../tender/tender-detail.page';
   imports: [SelectComponent, OptionsPipe, RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, DeadlineComponent, SkeletonComponent,
     TenderStatusBadgeComponent, LucideStickyNote],
   template: `
-    <h1 class="eti-h1">{{ 'watch.title' | transloco }}</h1>
+    <h1 class="eti-h1 max-sm:!text-[24px]">{{ 'watch.title' | transloco }}</h1>
     <p class="eti-subtitle mt-1.5">{{ 'watch.subtitle' | transloco: { org: org.current()?.name ?? '' } }}</p>
 
-    <div class="mt-5 flex flex-wrap items-center gap-2" role="group" [attr.aria-label]="'watch.filter' | transloco">
-      <button type="button" class="eti-btn-secondary h-8 px-3" [attr.aria-pressed]="filter() === null"
-              [class.bg-accent-soft]="filter() === null" (click)="setFilter(null)">{{ 'common.all' | transloco }}</button>
+    <!-- Phones: one row that scrolls sideways instead of three rows of buttons. -->
+    <div class="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:mt-5 sm:flex-wrap sm:overflow-visible sm:px-0"
+         role="group" [attr.aria-label]="'watch.filter' | transloco">
+      <button type="button" class="h-8 shrink-0 rounded-full border px-3.5 text-[13px] font-medium whitespace-nowrap transition-colors"
+              [class]="filter() === null ? 'border-accent bg-accent-soft text-accent' : 'border-border-strong bg-surface text-ink-soft hover:text-ink'"
+              [attr.aria-pressed]="filter() === null" (click)="setFilter(null)">{{ 'common.all' | transloco }}</button>
       @for (s of statuses; track s) {
-        <button type="button" class="eti-btn-secondary h-8 px-3" [attr.aria-pressed]="filter() === s"
-                [class.bg-accent-soft]="filter() === s" (click)="setFilter(s)">{{ 'watch.status.' + s | transloco }}</button>
+        <button type="button" class="h-8 shrink-0 rounded-full border px-3.5 text-[13px] font-medium whitespace-nowrap transition-colors"
+                [class]="filter() === s ? 'border-accent bg-accent-soft text-accent' : 'border-border-strong bg-surface text-ink-soft hover:text-ink'"
+                [attr.aria-pressed]="filter() === s" (click)="setFilter(s)">{{ 'watch.status.' + s | transloco }}</button>
       }
     </div>
 
@@ -56,16 +60,18 @@ import { WATCH_STATUSES } from '../tender/tender-detail.page';
                     <svg lucideStickyNote class="size-3.5" [attr.aria-label]="'watch.notesIndicator' | transloco" role="img"></svg>
                   }
                 </div>
-                <a [routerLink]="['/tenders', t.id]" class="mt-1.5 block text-[15px] font-medium text-ink hover:text-accent">{{ t.title }}</a>
-                <span class="block truncate text-xs text-ink-muted">{{ t.authorityName }}</span>
-                <dl class="mt-3 grid grid-cols-2 gap-2 text-[13px]">
-                  <div>
-                    <dt class="text-xs text-ink-muted">{{ 'search.columns.deadline' | transloco }}</dt>
-                    <dd><eti-deadline [iso]="t.submissionDeadline" [locale]="lang" /></dd>
+                <a [routerLink]="['/tenders', t.id]" class="mt-1.5 line-clamp-3 text-[15px] leading-snug font-medium text-ink hover:text-accent" [title]="t.title">{{ t.title }}</a>
+                <span class="mt-0.5 block truncate text-xs text-ink-muted">{{ t.authorityName }}</span>
+                <dl class="mt-3 flex items-end justify-between gap-3 rounded-[var(--radius-control)] bg-subtle px-3 py-2 text-[13px]">
+                  <div class="min-w-0">
+                    <dt class="text-[11px] text-ink-muted">{{ 'search.columns.deadline' | transloco }}</dt>
+                    <dd class="font-medium text-ink"><eti-deadline [iso]="t.submissionDeadline" [locale]="lang" [dateOnly]="true" /></dd>
                   </div>
-                  <div class="text-right">
-                    <dt class="text-xs text-ink-muted">{{ 'search.columns.value' | transloco }}</dt>
-                    <dd class="eti-num">{{ t.estimatedValue | money: t.currency : lang }}</dd>
+                  <div class="shrink-0 text-right">
+                    <dt class="text-[11px] text-ink-muted">{{ 'search.columns.value' | transloco }}</dt>
+                    <dd class="eti-num font-medium text-ink">
+                      @if (t.estimatedValue !== null && t.estimatedValue !== undefined) { {{ t.estimatedValue | money: t.currency : lang }} } @else { <span class="font-normal text-ink-faint">—</span> }
+                    </dd>
                   </div>
                 </dl>
                 <eti-select class="mt-3" size="md" [spaced]="false" [ariaLabel]="'watch.stage' | transloco"
@@ -103,7 +109,9 @@ import { WATCH_STATUSES } from '../tender/tender-detail.page';
                     }
                   </th>
                   <td class="px-4 py-3 text-xs"><eti-deadline [iso]="s.tender?.submissionDeadline" [locale]="lang" /></td>
-                  <td class="px-4 py-3 text-right tabular-nums">{{ s.tender?.estimatedValue | money: s.tender?.currency : lang }}</td>
+                  <td class="px-4 py-3 text-right tabular-nums">
+                    @if (s.tender?.estimatedValue !== null && s.tender?.estimatedValue !== undefined) { {{ s.tender?.estimatedValue | money: s.tender?.currency : lang }} } @else { <span class="text-ink-faint">—</span> }
+                  </td>
                   <td class="px-4 py-3">
                     <eti-select class="w-52" size="sm" [spaced]="false" [ariaLabel]="'watch.stage' | transloco"
                                 [options]="statuses | etiOptions: 'watch.status.'" [value]="s.status"
