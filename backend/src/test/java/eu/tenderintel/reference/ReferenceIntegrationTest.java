@@ -32,8 +32,9 @@ class ReferenceIntegrationTest {
         sparql = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         sparql.createContext("/sparql", exchange -> {
             String query = URLDecoder.decode(exchange.getRequestURI().getRawQuery(), StandardCharsets.UTF_8);
-            boolean firstPage = query.contains("OFFSET 0");
-            String body = firstPage ? (query.contains("broader") ? codesPage() : labelsPage()) : empty();
+            // codes are paged (sorted); labels come in one unsorted response per language
+            boolean codes = query.contains("broader");
+            String body = codes ? (query.contains("OFFSET 0") ? codesPage() : empty()) : labelsPage();
             byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().add("Content-Type", "application/sparql-results+json");
             exchange.sendResponseHeaders(200, bytes.length);

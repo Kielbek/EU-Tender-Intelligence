@@ -23,7 +23,8 @@ import { LanguageService } from '../../core/i18n/language.service';
 import { OrgContextService } from '../../core/org/org-context.service';
 import { ApiErrorAlertComponent } from '../../shared/ui/api-error-alert.component';
 import { CpvPickerComponent } from '../../shared/ui/cpv-picker.component';
-import { CheckOption, MultiCheckComponent } from '../../shared/ui/multi-check.component';
+import { MultiOption, MultiSelectComponent, MultiShortcut } from '../../shared/ui/multi-select.component';
+import { NUTS_EXTRA } from '../company/matching-settings.component';
 import { SelectComponent, SelectOption } from '../../shared/ui/select.component';
 
 type Step = 1 | 2 | 3 | 4;
@@ -35,7 +36,7 @@ type Step = 1 | 2 | 3 | 4;
  */
 @Component({
   selector: 'eti-setup-page',
-  imports: [FormsModule, TranslocoPipe, ApiErrorAlertComponent, CpvPickerComponent, MultiCheckComponent,
+  imports: [FormsModule, TranslocoPipe, ApiErrorAlertComponent, CpvPickerComponent, MultiSelectComponent,
     SelectComponent, LucideArrowLeft, LucideCheck, LucideLandmark, LucideLoaderCircle],
   templateUrl: './setup.page.html',
 })
@@ -69,7 +70,6 @@ export class SetupPage {
   protected readonly contractTypes = signal<ProfileContractType[]>([]);
   protected readonly countriesOfInterest = signal<string[]>(['PL']);
   protected readonly minValue = signal<number | null>(null);
-  protected readonly voivodeship = signal('');
   protected readonly baseNuts = signal('');
   protected readonly radius = signal('');
   protected readonly maxValue = signal<number | null>(null);
@@ -77,13 +77,28 @@ export class SetupPage {
   protected readonly typeOptions: ProfileContractType[] = ['WORKS', 'SUPPLIES', 'SERVICES'];
   protected readonly firstName = computed(() => (this.auth.user()?.fullName ?? '').split(/\s+/)[0] ?? '');
 
-  protected readonly countryOptions = computed<CheckOption[]>(() => {
+  private readonly countryNames = computed(() => {
     const lang = this.language.current();
     return this.countries()
-      .map((c) => ({ value: c.code, label: countryName(c.code, lang) }))
+      .map((c) => ({ value: c.code, label: countryName(c.code, lang), isEu: c.isEu }))
       .sort((a, b) => a.label.localeCompare(b.label, lang));
   });
-  protected readonly countrySelect = computed<SelectOption[]>(() => [{ value: '', label: '—' }, ...this.countryOptions()]);
+  /** Countries of interest, as in the company profile: the EU first, then the rest of Europe, then others. */
+  protected readonly countryOptions = computed<MultiOption[]>(() => {
+    this.translations();
+    const rank = (c: { value: string; isEu: boolean }) => (c.isEu ? 0 : NUTS_EXTRA.includes(c.value) ? 1 : 2);
+    const groups = ['company.groupEu', 'company.groupOtherEurope', 'company.groupOther'].map((k) => this.transloco.translate(k));
+    return this.countryNames()
+      .map((c) => ({ value: c.value, label: c.label, hint: c.value, rank: rank(c) }))
+      .sort((a, b) => a.rank - b.rank)
+      .map(({ rank, ...o }) => ({ ...o, group: groups[rank] }));
+  });
+  protected readonly countryShortcuts = computed<MultiShortcut[]>(() => {
+    this.translations();
+    return [{ label: this.transloco.translate('company.allEu'), values: this.countries().filter((c) => c.isEu).map((c) => c.code) }];
+  });
+  protected readonly countrySelect = computed<SelectOption[]>(() =>
+    [{ value: '', label: '—' }, ...this.countryNames().map((c) => ({ value: c.value, label: c.label }))]);
   protected readonly sizeSelect = computed<SelectOption[]>(() => {
     this.translations();
     return [{ value: '', label: '—' },
@@ -96,11 +111,13 @@ export class SetupPage {
   private readonly regionCountry = computed(() => this.registrationCountry() || 'PL');
   private readonly voivodeships = toSignal(toObservable(this.regionCountry).pipe(switchMap((c) => this.reference.regions(c, 2))), { initialValue: [] });
   private readonly subregions = toSignal(toObservable(this.regionCountry).pipe(switchMap((c) => this.reference.regions(c, 3))), { initialValue: [] });
-  protected readonly voivodeshipOptions = computed<SelectOption[]>(() =>
-    [{ value: '', label: '—' }, ...this.voivodeships().map((r) => ({ value: r.code, label: r.name }))]);
+  /** One searchable list of all subregions (NUTS 3), grouped by region (NUTS 2) – as in the company profile. */
   protected readonly subregionOptions = computed<SelectOption[]>(() => {
-    const v = this.voivodeship();
-    return [{ value: '', label: '—' }, ...this.subregions().filter((r) => v && r.code.startsWith(v)).map((r) => ({ value: r.code, label: r.name }))];
+    const lang = this.language.current();
+    const regionName = new Map(this.voivodeships().map((r) => [r.code, r.name]));
+    return this.subregions()
+      .map((r) => ({ value: r.code, label: r.name, hint: r.code, group: regionName.get(r.code.slice(0, 4)) ?? r.code.slice(0, 4) }))
+      .sort((a, b) => a.group.localeCompare(b.group, lang) || a.label.localeCompare(b.label, lang));
   });
   protected readonly radiusOptions = computed<SelectOption[]>(() => {
     this.translations();
@@ -113,19 +130,11 @@ export class SetupPage {
     const country = this.regionCountry();
     const prefix = country === 'GR' ? 'EL' : country === 'GB' ? 'UK' : country;
     untracked(() => {
-      if (this.voivodeship() && !this.voivodeship().startsWith(prefix)) {
-        this.voivodeship.set('');
+      if (this.baseNuts() && !this.baseNuts().startsWith(prefix)) {
         this.baseNuts.set('');
       }
     });
   });
-
-  protected setVoivodeship(code: string): void {
-    this.voivodeship.set(code);
-    if (!this.baseNuts().startsWith(code)) {
-      this.baseNuts.set('');
-    }
-  }
 
   protected readonly rangeInvalid = computed(() => {
     const min = this.minValue();
@@ -174,7 +183,6 @@ export class SetupPage {
             this.minValue.set(p.minContractValueEur ?? null);
             if (p.matching?.baseNuts) {
               this.baseNuts.set(p.matching.baseNuts);
-              this.voivodeship.set(p.matching.baseNuts.slice(0, 4));
             }
             if (p.matching?.maxDistanceKm) {
               this.radius.set(String(p.matching.maxDistanceKm));

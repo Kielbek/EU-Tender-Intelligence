@@ -80,15 +80,17 @@ public class CpvImportService {
                 concepts.put(code, new Concept(code, value(row, "bn"), new HashMap<>()));
             }
         });
-        // One query per language: the endpoint refuses sorted result windows beyond 10 000 rows, and all labels
-        // together are ~9 500 codes x 24 languages.
+        // One query per language (all labels together are ~9 500 codes x 24 languages), each in a single unsorted
+        // response: sorting the label query makes the endpoint run for minutes (observed: no answer within 170 s),
+        // while the unsorted one answers in a few seconds. A single response needs no paging, so no unstable
+        // unsorted windows either.
         for (String lang : LANGUAGES) {
-            page("""
+            all("""
                     PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
                     SELECT ?n ?l WHERE {
                       ?c skos:inScheme <%s> ; skos:notation ?n ; skos:prefLabel ?l .
                       FILTER(lang(?l) = "%s")
-                    } ORDER BY ?n
+                    }
                     """.formatted(SCHEME, lang), row -> {
                 Concept c = concepts.get(value(row, "n"));
                 JsonNode label = row.get("l");
@@ -129,16 +131,32 @@ public class CpvImportService {
         return Math.min(digits - 1, 5);
     }
 
+    /** Upper bound for a single-response query (one label per code and language, ~9 500 codes). */
+    static final int SINGLE_RESPONSE_LIMIT = 20_000;
+
+    /** Runs an unsorted query in one request; refuses a result that may have been cut off at the limit. */
+    private void all(String query, java.util.function.Consumer<JsonNode> consumer) {
+        JsonNode bindings = fetch(query + " LIMIT " + SINGLE_RESPONSE_LIMIT);
+        if (bindings.size() >= SINGLE_RESPONSE_LIMIT) {
+            throw new IllegalStateException("CPV label query returned " + bindings.size() + " rows – raise the limit");
+        }
+        bindings.forEach(consumer);
+    }
+
+    private JsonNode fetch(String fullQuery) {
+        URI uri = UriComponentsBuilder.fromUriString(endpoint)
+                .queryParam("query", "{q}")
+                .encode()
+                .buildAndExpand(Map.of("q", fullQuery))
+                .toUri();
+        String body = http.get().uri(uri).header("Accept", "application/sparql-results+json").retrieve()
+                .body(String.class);
+        return json.readTree(body).path("results").path("bindings");
+    }
+
     private void page(String query, java.util.function.Consumer<JsonNode> consumer) {
         for (int offset = 0; ; offset += PAGE) {
-            URI uri = UriComponentsBuilder.fromUriString(endpoint)
-                    .queryParam("query", "{q}")
-                    .encode()
-                    .buildAndExpand(Map.of("q", query + " LIMIT " + PAGE + " OFFSET " + offset))
-                    .toUri();
-            String body = http.get().uri(uri).header("Accept", "application/sparql-results+json").retrieve()
-                    .body(String.class);
-            JsonNode bindings = json.readTree(body).path("results").path("bindings");
+            JsonNode bindings = fetch(query + " LIMIT " + PAGE + " OFFSET " + offset);
             bindings.forEach(consumer);
             if (bindings.size() < PAGE) {
                 return;
