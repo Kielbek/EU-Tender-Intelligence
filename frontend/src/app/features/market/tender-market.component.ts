@@ -25,7 +25,7 @@ import { MARKET_UI, pct } from './market-ui';
         @if (m.stats.priceRatioMedian) {
           <p class="mt-2 text-xs text-ink-soft">{{ 'market.panel.ratioHint' | transloco: { p: pct(m.stats.priceRatioMedian, language.current()) } }}</p>
         }
-        <div class="mt-5 grid gap-6">
+        <div class="mt-5 grid grid-cols-1 gap-6 [&>*]:min-w-0">
           <div>
             <h3 class="eti-overline">{{ 'market.panel.topWinners' | transloco }}</h3>
             <div class="mt-2 overflow-hidden rounded-[var(--radius-control)] border border-border"><eti-winners-table [winners]="m.topWinners.slice(0, 6)" /></div>

@@ -4,7 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Location } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucideArrowLeft, LucideExternalLink } from '@lucide/angular';
+import { LucideArrowLeft, LucideExternalLink, LucideStar } from '@lucide/angular';
 import { ApiError, toApiError } from '../../core/api/api-error';
 import { DiffEntry, SavedTender, TenderDetail, TenderVersion, WatchStatus } from '../../core/api/tender.model';
 import { TenderService, WorkspaceService } from '../../core/api/tender.service';
@@ -48,6 +48,7 @@ export const WATCH_STATUSES: WatchStatus[] = ['WATCHING', 'PREPARING', 'SUBMITTE
     OptionsPipe,
     LucideArrowLeft,
     LucideExternalLink,
+    LucideStar,
   ],
   templateUrl: './tender-detail.page.html',
 })
@@ -71,6 +72,8 @@ export class TenderDetailPage implements OnInit {
   protected readonly busy = signal(false);
   protected readonly notesSaved = signal(false);
   protected readonly notes = signal('');
+  /** Phones: the score breakdown is shown on demand. */
+  protected readonly matchOpen = signal(false);
   protected readonly watchStatuses = WATCH_STATUSES;
   /** Fit with the company profile: a result, 'noProfile', or null while loading / unavailable. */
   protected readonly match = signal<MatchView | 'noProfile' | null>(null);
@@ -138,6 +141,10 @@ export class TenderDetailPage implements OnInit {
 
   protected back(): void {
     this.location.back();
+  }
+
+  protected scrollToTeam(): void {
+    document.getElementById('team')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   protected watch(): void {

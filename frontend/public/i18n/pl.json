@@ -498,7 +498,9 @@
     "sourceName": {
       "TED": "TED – Tenders Electronic Daily",
       "PL_EZAMOWIENIA": "Biuletyn Zamówień Publicznych (e-Zamówienia)"
-    }
+    },
+    "noticeShort": "Ogłoszenie",
+    "deadlineShort": "Termin ofert"
   },
   "watch": {
     "add": "Obserwuj",
@@ -527,7 +529,9 @@
     "toggleAria": "Obserwuj przetarg: {{title}}",
     "untoggleAria": "Przestań obserwować: {{title}}",
     "teamHeading": "Praca zespołu",
-    "notWatchedHint": "Dodaj przetarg do wspólnej listy, aby ustalić etap pracy i notatki."
+    "notWatchedHint": "Dodaj przetarg do wspólnej listy, aby ustalić etap pracy i notatki.",
+    "watchedShort": "Obserwujesz",
+    "addShort": "Obserwuj"
   },
   "search": {
     "title": "Wyszukiwarka przetargów",
@@ -622,7 +626,8 @@
       "newHint": "Dodane w ostatnich 7 dniach",
       "due": "Termin ofert wkrótce",
       "dueHint": "Otwarte, z terminem w ciągu 7 dni"
-    }
+    },
+    "pageOfShort": "Strona {{page}} z {{pages}}"
   },
   "savedSearches": {
     "title": "Zapisane wyszukiwania",
@@ -912,7 +917,9 @@
       "CONTRACT_TYPE": "Często odrzucasz przetargi z powodu rodzaju zamówienia – popraw rodzaje zamówień w profilu firmy."
     },
     "tuneProfile": "Dostosuj profil",
-    "sameArea": "w Twoim podregionie"
+    "sameArea": "w Twoim podregionie",
+    "showReasons": "Pokaż uzasadnienie wyniku",
+    "hideReasons": "Ukryj uzasadnienie"
   },
   "analysis": {
     "title": "Analiza dokumentacji (AI)",
@@ -1330,7 +1337,8 @@
       "winsIn": "Wygrane ({{m}} mies.)",
       "searchHintAuthorities": "Zamawiający to instytucje publikujące przetargi – wpisz pełną nazwę (bez skrótów) albo NIP/REGON."
     },
-    "vatNote": "Kwoty: TED – netto, BZP – ceny ofert brutto (z VAT); stosunek ceny do wartości szacunkowej liczymy tylko z ogłoszeń TED (netto do netto)."
+    "vatNote": "Kwoty: TED – netto, BZP – ceny ofert brutto (z VAT); stosunek ceny do wartości szacunkowej liczymy tylko z ogłoszeń TED (netto do netto).",
+    "winsN": "wygrane: {{n}}"
   },
   "matchSettings": {
     "title": "Obszar działania i preferencje",

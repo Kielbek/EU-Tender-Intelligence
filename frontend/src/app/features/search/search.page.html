@@ -1,13 +1,14 @@
 <div class="flex flex-wrap items-end justify-between gap-4">
   <div>
-    <h1 class="eti-h1">{{ 'search.title' | transloco }}</h1>
-    <p class="eti-subtitle mt-2">{{ 'search.subtitle' | transloco }}</p>
+    <h1 class="eti-h1 max-sm:!text-[24px]">{{ 'search.title' | transloco }}</h1>
+    <p class="eti-subtitle mt-2 hidden sm:block">{{ 'search.subtitle' | transloco }}</p>
   </div>
   <div class="flex flex-wrap gap-2">
     <div class="relative" #exportMenuHost>
-      <button type="button" class="eti-btn-secondary" aria-haspopup="menu" [attr.aria-expanded]="exportMenu()"
+      <button type="button" class="eti-btn-secondary max-sm:px-3" aria-haspopup="menu" [attr.aria-expanded]="exportMenu()"
+              [attr.aria-label]="'search.export' | transloco"
               [disabled]="exportBusy() || !results()?.totalItems" (click)="exportMenu.set(!exportMenu())">
-        <svg lucideDownload class="size-3.5" aria-hidden="true"></svg>{{ 'search.export' | transloco }}
+        <svg lucideDownload class="size-3.5" aria-hidden="true"></svg><span class="hidden sm:inline">{{ 'search.export' | transloco }}</span>
       </button>
       @if (exportMenu()) {
         <ul role="menu" class="absolute right-0 z-30 mt-1 min-w-44 rounded-[var(--radius-control)] border border-border bg-surface py-1 shadow-lg">
@@ -26,18 +27,18 @@
   </div>
 </div>
 
-<form class="mt-8" role="search" (ngSubmit)="submit()">
+<form class="mt-5 sm:mt-8" role="search" (ngSubmit)="submit()">
   <section class="eti-card">
-    <div class="flex flex-wrap gap-2 p-3">
+    <div class="flex gap-2 p-2 sm:p-3">
       <label class="sr-only" for="q">{{ 'search.q' | transloco }}</label>
-      <div class="flex min-w-[200px] flex-1 items-center gap-3 px-2">
+      <div class="flex min-w-0 flex-1 items-center gap-3 px-2">
         <svg lucideSearch class="size-4 shrink-0 text-ink-faint" aria-hidden="true"></svg>
         <input id="q" name="q" type="search" class="w-full bg-transparent py-2 text-[13px] text-ink placeholder:text-ink-faint focus:outline-none"
                [(ngModel)]="form.q" [placeholder]="'search.qPlaceholder' | transloco" maxlength="200" />
       </div>
-      <button type="submit" class="eti-btn-primary px-6">{{ 'search.submit' | transloco }}</button>
+      <button type="submit" class="eti-btn-primary px-4 sm:px-6">{{ 'search.submit' | transloco }}</button>
     </div>
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border px-4 py-2.5 text-[11px] text-ink-muted">
+    <div class="hidden flex-wrap items-center gap-x-4 gap-y-1 border-t border-border px-4 py-2.5 text-[11px] text-ink-muted sm:flex">
       <span class="flex items-center gap-2"><svg lucideDatabase class="size-3.5 text-accent" aria-hidden="true"></svg>{{ 'search.strip.sources' | transloco }}</span>
       <span class="hidden text-border-strong sm:inline" aria-hidden="true">|</span>
       <span>{{ 'search.strip.fulltext' | transloco }}</span>
@@ -47,7 +48,7 @@
   </section>
 
   @if (stats(); as st) {
-    <section class="eti-card mt-7 grid grid-cols-3 divide-x divide-border" [attr.aria-label]="'search.stats.label' | transloco">
+    <section class="eti-card mt-7 hidden grid-cols-3 divide-x divide-border sm:grid" [attr.aria-label]="'search.stats.label' | transloco">
       <div class="p-3 sm:p-5">
         <p class="text-[11px] text-ink-muted sm:text-xs">{{ 'search.stats.open' | transloco }}</p>
         <p class="eti-kpi mt-2 text-xl sm:mt-3 sm:text-[29px]">{{ st.openTenders.toLocaleString(language.current()) }}</p>
@@ -66,16 +67,17 @@
     </section>
   }
 
-  <div class="mt-8 mb-4 flex flex-wrap items-center justify-between gap-3">
-    <div>
+  <!-- Phones: sort and filters stay at hand while scrolling the results. -->
+  <div class="sticky top-[70px] z-10 -mx-4 mt-3 mb-3 flex flex-wrap items-center justify-between gap-3 bg-canvas/95 px-4 py-2 backdrop-blur sm:static sm:mx-0 sm:mt-8 sm:mb-4 sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
+    <div class="hidden sm:block">
       <h2 id="results-heading" tabindex="-1" class="eti-h2">{{ 'search.allTenders' | transloco }}</h2>
       <p class="mt-1 text-[11px] text-ink-muted">{{ 'search.allTendersHint' | transloco }}</p>
     </div>
-    <div class="flex flex-wrap items-center gap-2">
-      <eti-select class="w-44" inputId="sort" name="sort" [spaced]="false" [ariaLabel]="'search.sort' | transloco"
+    <div class="flex w-full items-center gap-2 sm:w-auto">
+      <eti-select class="min-w-0 flex-1 sm:w-44 sm:flex-none" inputId="sort" name="sort" [spaced]="false" [ariaLabel]="'search.sort' | transloco"
                   [options]="form.q ? sortSelect().withQuery : sortSelect().withoutQuery"
                   [(ngModel)]="form.sort" (ngModelChange)="submit()" />
-      <button type="button" class="eti-btn-secondary" [attr.aria-expanded]="filtersOpen()"
+      <button type="button" class="eti-btn-secondary shrink-0" [attr.aria-expanded]="filtersOpen()"
               aria-controls="filters" (click)="filtersOpen.set(!filtersOpen())">
         <svg lucideSlidersHorizontal class="size-3.5" aria-hidden="true"></svg>{{ 'search.filters' | transloco }}
         @if (activeFilters()) {
@@ -88,13 +90,22 @@
   <div class="grid grid-cols-1 gap-5 xl:data-[filters=true]:grid-cols-[225px_minmax(0,1fr)]" [attr.data-filters]="filtersOpen()">
     <!-- Filters -->
     <div class="min-w-0">
-      <section id="filters" class="eti-card space-y-5 self-start p-4" [class.hidden]="!filtersOpen()" aria-labelledby="filters-heading">
-        <div class="flex items-center justify-between">
-          <h2 id="filters-heading" class="text-[13px] font-semibold">{{ 'search.filters' | transloco }}</h2>
-          @if (activeFilters()) {
-            <button type="button" class="text-[11px] text-accent hover:underline" (click)="clear()">{{ 'search.clear' | transloco }}</button>
-          }
+      <!-- Below xl the filters open as a full-screen sheet with its own header and an apply bar. -->
+      <section id="filters" class="eti-card space-y-5 self-start p-4 max-xl:fixed max-xl:inset-0 max-xl:z-50 max-xl:overflow-y-auto max-xl:rounded-none max-xl:border-0 max-xl:p-0 max-xl:pb-24"
+               [class.hidden]="!filtersOpen()" aria-labelledby="filters-heading" [attr.role]="sheet() ? 'dialog' : null"
+               [attr.aria-modal]="sheet() ? 'true' : null" (keydown.escape)="closeFilters()">
+        <div class="flex items-center justify-between max-xl:sticky max-xl:top-0 max-xl:z-10 max-xl:border-b max-xl:border-border max-xl:bg-surface max-xl:px-4 max-xl:py-3">
+          <h2 id="filters-heading" class="text-[13px] font-semibold max-xl:text-[16px]">{{ 'search.filters' | transloco }}</h2>
+          <div class="flex items-center gap-3">
+            @if (activeFilters()) {
+              <button type="button" class="text-[11px] text-accent hover:underline max-xl:text-[13px]" (click)="clear()">{{ 'search.clear' | transloco }}</button>
+            }
+            <button type="button" class="eti-icon-btn xl:hidden" [attr.aria-label]="'common.close' | transloco" (click)="closeFilters()">
+              <svg lucideX class="size-5" aria-hidden="true"></svg>
+            </button>
+          </div>
         </div>
+        <div class="space-y-5 max-xl:px-4">
 
         <eti-multi-check class="block" [stacked]="true" [label]="'search.status' | transloco" [allLabel]="'search.allStatuses' | transloco"
                          [options]="statusOptions()" [(selected)]="form.status" />
@@ -166,12 +177,15 @@
             <eti-select inputId="currency" name="currency" [options]="currencySelect()" [(ngModel)]="form.currency" />
           </div>
         </div>
-        <button type="submit" class="eti-btn-primary w-full">{{ 'search.apply' | transloco }}</button>
+        </div>
+        <div class="max-xl:fixed max-xl:inset-x-0 max-xl:bottom-0 max-xl:border-t max-xl:border-border max-xl:bg-surface max-xl:px-4 max-xl:pt-3 max-xl:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+          <button type="submit" class="eti-btn-primary h-11 w-full xl:h-[38px]">{{ 'search.apply' | transloco }}</button>
+        </div>
       </section>
     </div>
 
     <!-- Results -->
-    <section class="min-w-0" aria-labelledby="results-heading" [attr.aria-busy]="loading()">
+    <section id="results-list" class="min-w-0 scroll-mt-32" aria-labelledby="results-heading" [attr.aria-busy]="loading()">
       <div class="space-y-2" aria-live="polite">
         @if (notice(); as n) {
           <p role="status" class="eti-alert-success">{{ n }}</p>
@@ -226,14 +240,14 @@
                 @let lang = language.current();
                 <li class="grid grid-cols-[minmax(0,1fr)_2.5rem] gap-3 px-4 py-4 text-xs hover:bg-subtle lg:grid-cols-[minmax(0,1fr)_9rem_7.5rem_7.5rem_6.5rem_2.5rem] lg:items-center">
                   <div class="min-w-0">
-                    <h3 class="line-clamp-2 text-xs leading-snug font-semibold break-words text-ink" [title]="t.title">
+                    <h3 class="line-clamp-2 text-[14px] leading-snug font-semibold break-words text-ink lg:text-xs" [title]="t.title">
                       <a [routerLink]="['/tenders', t.id]" class="hover:text-accent">{{ t.title }}</a>
                     </h3>
-                    <p class="mt-1 truncate text-[11px] text-ink-muted">
+                    <p class="mt-1 truncate text-[12px] text-ink-muted lg:text-[11px]">
                       {{ t.authorityName ?? '' }}@if (t.authorityName && t.mainCpv) { · }@if (t.mainCpv) {CPV <span class="eti-num">{{ t.mainCpv }}</span>}
                     </p>
                     <!-- Narrow screens: the columns are hidden, so key facts repeat here. -->
-                    <p class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-ink-soft lg:hidden">
+                    <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] text-ink-soft lg:hidden">
                       <eti-tender-status [status]="t.status" />
                       <span>{{ t.countryCode | country: lang }}@if (t.city) {, {{ t.city }}}</span>
                       @if (t.estimatedValue !== null && t.estimatedValue !== undefined) {
@@ -268,18 +282,19 @@
             @if (r.totalPages > 1) {
               <nav class="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3"
                    [attr.aria-label]="'common.pageOf' | transloco: { page: r.page + 1, pages: r.totalPages }">
-                <span class="text-[11px] text-ink-muted">{{ 'search.showing' | transloco: { from: (r.page * r.size + 1).toLocaleString(language.current()), to: (r.page * r.size + r.items.length).toLocaleString(language.current()), total: r.totalItems.toLocaleString(language.current()) } }}</span>
-                <div class="flex gap-1">
-                  <button type="button" class="eti-btn-secondary h-8 px-2.5" [disabled]="r.page === 0" (click)="goTo(r.page - 1)"
+                <span class="hidden text-[11px] text-ink-muted sm:inline">{{ 'search.showing' | transloco: { from: (r.page * r.size + 1).toLocaleString(language.current()), to: (r.page * r.size + r.items.length).toLocaleString(language.current()), total: r.totalItems.toLocaleString(language.current()) } }}</span>
+                <div class="flex w-full items-center justify-between gap-1 sm:w-auto sm:justify-start">
+                  <button type="button" class="eti-btn-secondary h-9 px-3 sm:h-8 sm:px-2.5" [disabled]="r.page === 0" (click)="goTo(r.page - 1)"
                           [attr.aria-label]="'common.previous' | transloco">←</button>
                   @for (n of pageNumbers(r); track n) {
                     @if (n === r.page) {
-                      <span class="inline-flex h-8 min-w-8 items-center justify-center rounded-[var(--radius-control)] bg-accent px-3 text-xs text-white" aria-current="page">{{ n + 1 }}</span>
+                      <span class="hidden h-8 min-w-8 items-center justify-center rounded-[var(--radius-control)] bg-accent px-3 text-xs text-white sm:inline-flex" aria-current="page">{{ n + 1 }}</span>
                     } @else {
-                      <button type="button" class="eti-btn-secondary h-8 min-w-8 px-3" (click)="goTo(n)">{{ n + 1 }}</button>
+                      <button type="button" class="eti-btn-secondary hidden h-8 min-w-8 px-3 sm:inline-flex" (click)="goTo(n)">{{ n + 1 }}</button>
                     }
                   }
-                  <button type="button" class="eti-btn-secondary h-8 px-2.5" [disabled]="r.page + 1 >= r.totalPages || r.page >= 499"
+                  <span class="eti-num text-[12px] text-ink-soft sm:hidden">{{ 'search.pageOfShort' | transloco: { page: r.page + 1, pages: r.totalPages.toLocaleString(language.current()) } }}</span>
+                  <button type="button" class="eti-btn-secondary h-9 px-3 sm:h-8 sm:px-2.5" [disabled]="r.page + 1 >= r.totalPages || r.page >= 499"
                           (click)="goTo(r.page + 1)" [attr.aria-label]="'common.next' | transloco">→</button>
                 </div>
               </nav>

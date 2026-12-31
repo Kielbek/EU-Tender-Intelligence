@@ -498,7 +498,9 @@
     "sourceName": {
       "TED": "TED – Tenders Electronic Daily",
       "PL_EZAMOWIENIA": "Polish Public Procurement Bulletin (BZP, e-Zamówienia)"
-    }
+    },
+    "noticeShort": "Notice",
+    "deadlineShort": "Bid deadline"
   },
   "watch": {
     "add": "Watch",
@@ -527,7 +529,9 @@
     "toggleAria": "Watch tender: {{title}}",
     "untoggleAria": "Stop watching: {{title}}",
     "teamHeading": "Team work",
-    "notWatchedHint": "Add the tender to the shared list to track the bid stage and notes."
+    "notWatchedHint": "Add the tender to the shared list to track the bid stage and notes.",
+    "watchedShort": "Watching",
+    "addShort": "Watch"
   },
   "search": {
     "title": "Tender search",
@@ -622,7 +626,8 @@
       "newHint": "Added in the last 7 days",
       "due": "Closing soon",
       "dueHint": "Open, deadline within 7 days"
-    }
+    },
+    "pageOfShort": "Page {{page}} of {{pages}}"
   },
   "savedSearches": {
     "title": "Saved searches",
@@ -912,7 +917,9 @@
       "CONTRACT_TYPE": "You often dismiss tenders because of the contract type – adjust contract types in the company profile."
     },
     "tuneProfile": "Adjust the profile",
-    "sameArea": "in your subregion"
+    "sameArea": "in your subregion",
+    "showReasons": "Show why this score",
+    "hideReasons": "Hide the reasons"
   },
   "analysis": {
     "title": "Document analysis (AI)",
@@ -1330,7 +1337,8 @@
       "winsIn": "Wins ({{m}} months)",
       "searchHintAuthorities": "Authorities are the bodies publishing tenders – type the full name (no abbreviations) or the tax id."
     },
-    "vatNote": "Amounts: TED – net, BZP – gross offer prices (with VAT); the price/estimate ratio uses TED notices only (net to net)."
+    "vatNote": "Amounts: TED – net, BZP – gross offer prices (with VAT); the price/estimate ratio uses TED notices only (net to net).",
+    "winsN": "wins: {{n}}"
   },
   "matchSettings": {
     "title": "Working area and preferences",

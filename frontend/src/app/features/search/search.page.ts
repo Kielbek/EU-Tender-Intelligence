@@ -3,7 +3,7 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucideBookmarkPlus, LucideDatabase, LucideDownload, LucideSearch, LucideSlidersHorizontal } from '@lucide/angular';
+import { LucideBookmarkPlus, LucideDatabase, LucideDownload, LucideSearch, LucideSlidersHorizontal, LucideX } from '@lucide/angular';
 import { ApiError, toApiError, toApiErrorFromBlob } from '../../core/api/api-error';
 import { EU_LANGUAGES, ReferenceService } from '../../core/api/reference.service';
 import { DashboardSummary, Page, TenderSummary } from '../../core/api/tender.model';
@@ -47,6 +47,7 @@ const PROCEDURES = ['open', 'pl-basic', 'restricted', 'neg-w-call', 'neg-wo-call
     LucideSearch,
     LucideDownload,
     LucideSlidersHorizontal,
+    LucideX,
     LucideBookmarkPlus,
     LucideDatabase,
   ],
@@ -69,7 +70,25 @@ export class SearchPage {
   protected readonly loading = signal(true);
   protected readonly error = signal<ApiError | null>(null);
   /** Filter panel: shown next to the results on wide screens, toggled with the "Filters" button. */
-  protected readonly filtersOpen = signal(typeof window !== 'undefined' && window.matchMedia('(min-width: 1280px)').matches);
+  protected readonly filtersOpen = signal(SearchPage.isWide());
+  /** Below 1280 px the open filters cover the page (a sheet); the page behind must not scroll. */
+  protected readonly sheet = computed(() => this.filtersOpen() && !this.wide());
+  private readonly wide = signal(SearchPage.isWide());
+
+  private static isWide(): boolean {
+    return typeof window !== 'undefined' && window.matchMedia('(min-width: 1280px)').matches;
+  }
+
+  @HostListener('window:resize')
+  protected onResize(): void {
+    this.wide.set(SearchPage.isWide());
+  }
+
+  protected closeFilters(): void {
+    if (!this.wide()) {
+      this.filtersOpen.set(false);
+    }
+  }
   protected readonly exportBusy = signal(false);
   protected readonly exportNote = signal<string | null>(null);
   protected readonly notice = signal<string | null>(null);
@@ -132,6 +151,11 @@ export class SearchPage {
   });
 
   constructor() {
+    // The filter sheet covers the page on phones: lock the page scroll while it is open.
+    effect(() => {
+      document.body.style.overflow = this.sheet() ? 'hidden' : '';
+    });
+    inject(DestroyRef).onDestroy(() => (document.body.style.overflow = ''));
     effect(() => {
       const orgId = this.org.currentId();
       const lang = this.language.current();
@@ -160,6 +184,7 @@ export class SearchPage {
 
   protected submit(): void {
     void this.router.navigate([], { queryParams: paramsFromForm(this.form) });
+    this.closeFilters();
   }
 
   protected clear(): void {
@@ -169,7 +194,12 @@ export class SearchPage {
 
   protected goTo(page: number): void {
     void this.router.navigate([], { queryParams: paramsFromForm(this.form, page) });
-    document.getElementById('results-heading')?.focus();
+    const heading = document.getElementById('results-heading');
+    if (heading?.offsetParent) {
+      heading.focus();
+    } else {
+      document.getElementById('results-list')?.scrollIntoView({ block: 'start' });
+    }
   }
 
   private load(): void {

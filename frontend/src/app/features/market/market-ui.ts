@@ -67,7 +67,20 @@ export class CompetitionStatsComponent {
     @if (!winners().length) {
       <p class="text-xs text-ink-muted">{{ 'market.noAwards' | transloco }}</p>
     } @else {
-      <div class="overflow-x-auto">
+      <!-- Phones: one row per company instead of a wide table. -->
+      <ul class="divide-y divide-border sm:hidden">
+        @for (w of winners(); track w.id) {
+          <li class="px-3 py-2.5 text-xs">
+            <a [routerLink]="['/companies', w.id]" class="line-clamp-2 font-semibold text-ink hover:text-accent">{{ w.name }}</a>
+            <p class="eti-num mt-0.5 text-[11px] text-ink-muted">
+              {{ 'market.winsN' | transloco: { n: w.wins } }}
+              @if (w.totalEur) { · {{ w.totalEur | money: 'EUR' : lang }} }
+              @if (w.lastWin) { · {{ w.lastWin | userDate: lang }} }
+            </p>
+          </li>
+        }
+      </ul>
+      <div class="hidden overflow-x-auto sm:block">
         <table class="w-full min-w-[420px] text-xs">
           <thead class="eti-table-head">
             <tr>
@@ -120,10 +133,12 @@ export class WinnersTableComponent {
                 }
               </p>
             </div>
-            <div class="eti-num font-medium sm:text-right">{{ a.valueEur ? (a.valueEur | money: 'EUR' : lang) : '—' }}</div>
-            <div class="text-[11px] text-ink-muted sm:text-right">
-              {{ a.awardDate ? (a.awardDate | userDate: lang) : '' }}
-              @if (a.offers) { <span class="block">{{ 'market.offersN' | transloco: { n: a.offers } }}</span> }
+            <div class="flex flex-wrap items-baseline gap-x-3 sm:contents">
+              <div class="eti-num font-medium sm:text-right">{{ a.valueEur ? (a.valueEur | money: 'EUR' : lang) : '—' }}</div>
+              <div class="text-[11px] text-ink-muted sm:text-right">
+                {{ a.awardDate ? (a.awardDate | userDate: lang) : '' }}
+                @if (a.offers) { <span class="max-sm:ml-2 sm:block">{{ 'market.offersN' | transloco: { n: a.offers } }}</span> }
+              </div>
             </div>
           </li>
         }

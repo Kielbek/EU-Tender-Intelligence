@@ -21,25 +21,26 @@
         <span aria-hidden="true">·</span><span>{{ t.referenceNumber }}</span>
       }
     </div>
-    <h1 class="eti-h1 mt-2 break-words" [attr.lang]="t.titleLang">{{ t.title }}</h1>
+    <h1 class="eti-h1 mt-2 break-words max-sm:!text-[23px] max-sm:!leading-[1.2]" [attr.lang]="t.titleLang">{{ t.title }}</h1>
     @if (t.authority) {
-      <p class="mt-1 text-ink-muted"><a [routerLink]="['/authorities', t.authority.id]" class="hover:text-accent">{{ t.authority.name }}</a></p>
+      <p class="mt-1.5 text-[13px] text-ink-muted sm:text-[15px]"><a [routerLink]="['/authorities', t.authority.id]" class="hover:text-accent">{{ t.authority.name }}</a></p>
     }
   </header>
 
-  <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-    <div class="min-w-0 space-y-6">
-      <section class="eti-card p-5" aria-labelledby="facts-heading">
+  <!-- Phones: the two columns dissolve (display: contents) and cards are ordered by what matters first. -->
+  <div class="mt-5 grid grid-cols-1 gap-4 sm:mt-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-6">
+    <div class="min-w-0 max-lg:contents lg:space-y-6">
+      <section class="eti-card p-4 max-lg:order-1 sm:p-5" aria-labelledby="facts-heading">
         <h2 id="facts-heading" class="sr-only">{{ 'tender.value' | transloco }}</h2>
-        <dl class="grid gap-x-6 gap-y-4 sm:grid-cols-2">
-          <div>
+        <dl class="grid grid-cols-2 gap-x-4 gap-y-4 text-[13px] sm:gap-x-6 sm:text-sm">
+          <div class="max-sm:col-span-2">
             <dt class="text-xs text-ink-muted">{{ 'tender.deadline' | transloco }}</dt>
             <dd class="mt-0.5 font-medium"><eti-deadline [iso]="t.submissionDeadline" [locale]="lang" /></dd>
             @if (t.submissionDeadline && tz(t.submissionDeadlineTz)) {
               <dd class="text-xs text-ink-muted">{{ 'tender.deadlineTz' | transloco: { tz: tz(t.submissionDeadlineTz) } }}</dd>
             }
           </div>
-          <div>
+          <div class="max-sm:col-span-2">
             <dt class="text-xs text-ink-muted">{{ 'tender.value' | transloco }}</dt>
             <dd class="mt-0.5 font-medium tabular-nums">
               @if (t.estimatedValue !== null && t.estimatedValue !== undefined) {
@@ -70,7 +71,7 @@
             <dt class="text-xs text-ink-muted">{{ 'tender.contractTypeLabel' | transloco }}</dt>
             <dd class="mt-0.5">{{ t.contractType ? ('tender.contractType.' + t.contractType | transloco) : '—' }}</dd>
           </div>
-          <div>
+          <div class="max-sm:col-span-2">
             <dt class="text-xs text-ink-muted">{{ 'tender.location' | transloco }}</dt>
             <dd class="mt-0.5">
               {{ t.countryCode | country: lang }}@if (t.city) {, {{ t.city }}}
@@ -86,7 +87,7 @@
         </dl>
       </section>
 
-      <section class="eti-card p-5" aria-labelledby="desc-heading">
+      <section class="eti-card p-4 max-lg:order-5 sm:p-5" aria-labelledby="desc-heading">
         <h2 id="desc-heading" class="eti-h2">{{ 'tender.description' | transloco }}</h2>
         @if (t.description) {
           <p class="mt-2 whitespace-pre-line text-sm leading-relaxed" [attr.lang]="t.titleLang">{{ t.description }}</p>
@@ -96,10 +97,10 @@
       </section>
 
       @if (org.currentId()) {
-        <eti-tender-analysis [tenderId]="t.id" [documentsUrl]="t.documentsUrl" />
+        <eti-tender-analysis class="block min-w-0 max-lg:order-6" [tenderId]="t.id" [documentsUrl]="t.documentsUrl" />
       }
 
-      <section class="eti-card p-5" aria-labelledby="cpv-heading">
+      <section class="eti-card p-4 max-lg:order-8 sm:p-5" aria-labelledby="cpv-heading">
         <h2 id="cpv-heading" class="eti-h2">{{ 'tender.cpv' | transloco }}</h2>
         <ul class="mt-2 space-y-1 text-sm">
           @for (c of cpvList(); track c.code) {
@@ -113,7 +114,7 @@
       </section>
 
       @if (t.lots.length) {
-        <section class="eti-card" aria-labelledby="lots-heading">
+        <section class="eti-card min-w-0 max-lg:order-7" aria-labelledby="lots-heading">
           <h2 id="lots-heading" class="eti-h2 px-5 pt-5">{{ 'tender.lots' | transloco }} ({{ t.lots.length }})</h2>
           <div class="mt-3 max-h-96 overflow-auto">
             <table class="w-full text-left text-sm">
@@ -142,7 +143,7 @@
       }
 
       @if (t.results.length) {
-        <section class="eti-card" aria-labelledby="results-heading">
+        <section class="eti-card min-w-0 max-lg:order-4" aria-labelledby="results-heading">
           <h2 id="results-heading" class="eti-h2 px-5 pt-5">{{ 'tender.results' | transloco }}</h2>
           <div class="mt-3 overflow-x-auto">
             <table class="w-full text-left text-sm">
@@ -183,10 +184,10 @@
       }
 
       @if (org.currentId()) {
-        <eti-tender-market [tenderId]="t.id" />
+        <eti-tender-market class="block min-w-0 max-lg:order-9" [tenderId]="t.id" />
       }
 
-      <section class="eti-card p-5" aria-labelledby="history-heading">
+      <section class="eti-card p-4 max-lg:order-10 sm:p-5" aria-labelledby="history-heading">
         <h2 id="history-heading" class="eti-h2">{{ 'tender.history' | transloco }}</h2>
         @if (versions().length <= 1) {
           <p class="mt-2 text-sm text-ink-muted">{{ 'tender.historyEmpty' | transloco }}</p>
@@ -217,9 +218,9 @@
       </section>
     </div>
 
-    <aside class="min-w-0 space-y-6">
+    <aside class="min-w-0 max-lg:contents lg:space-y-6">
       @if (matchView(); as m) {
-        <section class="eti-card p-5" aria-labelledby="match-heading">
+        <section class="eti-card p-4 max-lg:order-2 sm:p-5" aria-labelledby="match-heading">
           <div class="flex items-center gap-4">
             <eti-match-score [score]="m.score" size="lg" />
             <div class="min-w-0">
@@ -227,20 +228,26 @@
               <p class="eti-subtitle mt-0.5">{{ 'match.panelHint' | transloco }}</p>
             </div>
           </div>
-          <div class="mt-5">
-            <eti-match-explanation [breakdown]="m.breakdown" [lang]="language.current()" />
+          <button type="button" class="eti-btn-secondary mt-4 h-9 w-full lg:hidden" [attr.aria-expanded]="matchOpen()"
+                  aria-controls="match-details" (click)="matchOpen.set(!matchOpen())">
+            {{ (matchOpen() ? 'match.hideReasons' : 'match.showReasons') | transloco }}
+          </button>
+          <div id="match-details" class="max-lg:data-[open=false]:hidden" [attr.data-open]="matchOpen()">
+            <div class="mt-5">
+              <eti-match-explanation [breakdown]="m.breakdown" [lang]="language.current()" />
+            </div>
+            <a routerLink="/company" class="eti-link mt-4 inline-block text-[13px]">{{ 'match.editProfile' | transloco }}</a>
           </div>
-          <a routerLink="/company" class="eti-link mt-4 inline-block text-[13px]">{{ 'match.editProfile' | transloco }}</a>
         </section>
       } @else if (match() === 'noProfile') {
-        <section class="eti-card p-5" aria-labelledby="match-heading">
+        <section class="eti-card p-4 max-lg:order-2 sm:p-5" aria-labelledby="match-heading">
           <h2 id="match-heading" class="eti-h2">{{ 'match.panelTitle' | transloco }}</h2>
           <p class="mt-1 text-[13px] text-ink-muted">{{ 'match.noProfile' | transloco }}</p>
           <a routerLink="/company" class="eti-btn-secondary mt-3">{{ 'match.createProfile' | transloco }}</a>
         </section>
       }
       @if (org.currentId()) {
-        <section class="eti-card p-5" aria-labelledby="team-heading">
+        <section id="team" class="eti-card scroll-mt-24 p-4 max-lg:order-3 sm:p-5" aria-labelledby="team-heading">
           <h2 id="team-heading" class="eti-h2">{{ saved() ? ('watch.watched' | transloco) : ('watch.teamHeading' | transloco) }}</h2>
           @if (!saved()) {
             <p class="eti-subtitle mt-1">{{ 'watch.notWatchedHint' | transloco }}</p>
@@ -274,7 +281,7 @@
         </section>
       }
 
-      <section class="eti-card p-5" aria-labelledby="docs-heading">
+      <section class="eti-card p-4 max-lg:order-11 sm:p-5" aria-labelledby="docs-heading">
         <h2 id="docs-heading" class="eti-h2">{{ 'tender.documents' | transloco }}</h2>
         @if (t.documentsUrl) {
           <a [href]="t.documentsUrl" target="_blank" rel="noopener noreferrer nofollow" class="eti-link mt-2 inline-flex items-center gap-1 text-sm">
@@ -292,7 +299,7 @@
       </section>
 
       @if (t.authority) {
-        <section class="eti-card p-5" aria-labelledby="authority-heading">
+        <section class="eti-card p-4 max-lg:order-12 sm:p-5" aria-labelledby="authority-heading">
           <h2 id="authority-heading" class="eti-h2">{{ 'tender.authority' | transloco }}</h2>
           <p class="mt-2 text-sm">{{ t.authority.name }}</p>
           @if (t.authority.city) { <p class="text-sm text-ink-muted">{{ t.authority.city }}, {{ t.authority.countryCode | country: lang }}</p> }
@@ -305,7 +312,29 @@
         </section>
       }
 
-      <p class="text-xs leading-relaxed text-ink-muted">{{ 'tender.disclaimer' | transloco }} {{ 'tender.source' | transloco: { names: sourceNames() } }}</p>
+      <p class="text-xs leading-relaxed text-ink-muted max-lg:order-13">{{ 'tender.disclaimer' | transloco }} {{ 'tender.source' | transloco: { names: sourceNames() } }}</p>
     </aside>
+  </div>
+
+  <!-- Phones: the two actions people need most, always at hand. -->
+  <div class="sticky bottom-0 z-30 -mx-4 mt-4 border-t border-border bg-surface/95 px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur sm:-mx-5 sm:px-5 lg:hidden">
+    <div class="flex items-center gap-2">
+      <div class="min-w-0 flex-1 text-[12px] leading-tight">
+        <p class="text-ink-muted">{{ 'tender.deadlineShort' | transloco }}</p>
+        <p class="truncate font-semibold text-ink"><eti-deadline [iso]="t.submissionDeadline" [locale]="lang" [showDays]="false" [dateOnly]="true" /></p>
+      </div>
+      @if (org.currentId()) {
+        @if (saved()) {
+          <button type="button" class="eti-btn-secondary h-10 px-3" (click)="scrollToTeam()"><svg lucideStar class="size-4 fill-current text-accent" aria-hidden="true"></svg>{{ 'watch.watchedShort' | transloco }}</button>
+        } @else {
+          <button type="button" class="eti-btn-secondary h-10 px-3" [disabled]="busy()" (click)="watch()"><svg lucideStar class="size-4" aria-hidden="true"></svg>{{ 'watch.addShort' | transloco }}</button>
+        }
+      }
+      @if (t.originalUrl) {
+        <a [href]="t.originalUrl" target="_blank" rel="noopener noreferrer" class="eti-btn-primary h-10 px-3">
+          {{ 'tender.noticeShort' | transloco }} <svg lucideExternalLink class="size-3.5" aria-hidden="true"></svg>
+        </a>
+      }
+    </div>
   </div>
 }
