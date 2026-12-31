@@ -120,10 +120,9 @@
             <a routerLink="/company" class="eti-btn-primary">{{ 'match.createProfile' | transloco }}</a>
           </div>
         } @else if (d.topMatches.length === 0) {
-          <div class="border-t border-border px-[22px] py-6 text-center">
-            <p class="text-sm text-ink-muted">{{ 'dashboard.noGoodMatches' | transloco }}</p>
-            <a routerLink="/matches" class="eti-btn-secondary mt-3">{{ 'dashboard.lowerMatches' | transloco }}</a>
-          </div>
+          <eti-empty-state class="border-t border-border" icon="target" [compact]="true" [title]="'dashboard.noGoodMatches' | transloco">
+            <a routerLink="/matches" class="eti-btn-secondary h-9">{{ 'dashboard.lowerMatches' | transloco }}</a>
+          </eti-empty-state>
         } @else {
           <ul class="divide-y divide-track border-t border-border">
             @for (m of d.topMatches; track m.tender.id) {
@@ -170,10 +169,9 @@
           </eti-card-header>
         </div>
         @if (d.upcomingDeadlines.length === 0) {
-          <div class="border-t border-border px-[22px] py-8 text-center">
-            <p class="text-sm text-ink-muted">{{ 'dashboard.upcomingEmpty' | transloco }}</p>
-            <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="eti-btn-secondary mt-3">{{ 'watch.emptyCta' | transloco }}</a>
-          </div>
+          <eti-empty-state class="border-t border-border" icon="calendar" [compact]="true" [title]="'dashboard.upcomingEmpty' | transloco">
+            <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="eti-btn-secondary h-9">{{ 'watch.emptyCta' | transloco }}</a>
+          </eti-empty-state>
         } @else {
           <ul class="divide-y divide-track border-t border-border sm:hidden">
             @for (t of d.upcomingDeadlines; track t.id) {

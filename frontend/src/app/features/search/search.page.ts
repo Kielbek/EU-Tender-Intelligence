@@ -22,6 +22,7 @@ import { SkeletonComponent } from '../../shared/ui/skeleton.component';
 import { TenderStatusBadgeComponent } from '../../shared/ui/tender-status-badge.component';
 import { WatchToggleComponent } from '../../shared/ui/watch-toggle.component';
 import { SearchForm, activeFilterCount, apiFilters, emptyForm, formFromParams, paramsFromForm } from './search-state';
+import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 
 const PAGE_SIZE = 20;
 const STATUSES = ['OPEN', 'PLANNED', 'CLOSED', 'AWARDED', 'CANCELLED'];
@@ -30,7 +31,7 @@ const PROCEDURES = ['open', 'pl-basic', 'restricted', 'neg-w-call', 'neg-wo-call
 
 @Component({
   selector: 'eti-search-page',
-  imports: [
+  imports: [EmptyStateComponent, 
     FormsModule,
     RouterLink,
     TranslocoPipe,

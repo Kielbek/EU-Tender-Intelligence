@@ -12,11 +12,12 @@ import { LanguageService } from '../../core/i18n/language.service';
 import { OrgContextService } from '../../core/org/org-context.service';
 import { ApiErrorAlertComponent } from '../../shared/ui/api-error-alert.component';
 import { SkeletonComponent } from '../../shared/ui/skeleton.component';
+import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 
 /** Followed competitors and a search over companies (winners) and contracting authorities. */
 @Component({
   selector: 'eti-competitors-page',
-  imports: [FormsModule, RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, SkeletonComponent,
+  imports: [EmptyStateComponent, FormsModule, RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, SkeletonComponent,
     LucideBuilding2, LucideLandmark, LucideSearch, LucideTrash],
   template: `
     @let lang = language.current();
@@ -88,7 +89,7 @@ import { SkeletonComponent } from '../../shared/ui/skeleton.component';
         <div class="eti-card p-5"><eti-skeleton size="h-4 w-1/2" /></div>
       } @else if (view(); as v) {
         @if (!v.items.length) {
-          <div class="eti-card p-8 text-center text-sm text-ink-muted">{{ 'market.competitors.empty' | transloco }}</div>
+          <eti-empty-state class="eti-card" icon="trophy" [title]="'market.competitors.empty' | transloco" />
         } @else {
           <div class="eti-card overflow-x-auto">
             <table class="w-full min-w-[560px] text-xs">

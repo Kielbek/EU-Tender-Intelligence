@@ -16,10 +16,11 @@ import { TenderStatusBadgeComponent } from '../../shared/ui/tender-status-badge.
 import { OptionsPipe } from '../../shared/ui/options.pipe';
 import { SelectComponent } from '../../shared/ui/select.component';
 import { WATCH_STATUSES } from '../tender/tender-detail.page';
+import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 
 @Component({
   selector: 'eti-watchlist-page',
-  imports: [SelectComponent, OptionsPipe, RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, DeadlineComponent, SkeletonComponent,
+  imports: [EmptyStateComponent, SelectComponent, OptionsPipe, RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, DeadlineComponent, SkeletonComponent,
     TenderStatusBadgeComponent, LucideStickyNote],
   template: `
     <h1 class="eti-h1 max-sm:!text-[24px]">{{ 'watch.title' | transloco }}</h1>
@@ -43,10 +44,9 @@ import { WATCH_STATUSES } from '../tender/tender-detail.page';
       @if (loading() && !items().length) {
         <div class="space-y-2">@for (i of [1, 2, 3]; track i) { <div class="eti-card p-4"><eti-skeleton size="h-4 w-2/3" /></div> }</div>
       } @else if (!items().length && !error()) {
-        <div class="eti-card p-8 text-center">
-          <p class="font-medium">{{ 'watch.empty' | transloco }}</p>
-          <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="eti-btn-primary mt-4">{{ 'watch.emptyCta' | transloco }}</a>
-        </div>
+        <eti-empty-state class="eti-card" icon="star" [title]="'watch.empty' | transloco" [text]="'watch.emptyHint' | transloco">
+          <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="eti-btn-primary">{{ 'watch.emptyCta' | transloco }}</a>
+        </eti-empty-state>
       } @else {
         <!-- Phones: one card per tender, with the stage picker always visible. -->
         <ul class="space-y-3 md:hidden">

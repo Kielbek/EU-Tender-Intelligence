@@ -29,6 +29,7 @@ import { ApiErrorAlertComponent } from '../../shared/ui/api-error-alert.componen
 import { OptionsPipe } from '../../shared/ui/options.pipe';
 import { SelectComponent, SelectOption } from '../../shared/ui/select.component';
 import { SkeletonComponent } from '../../shared/ui/skeleton.component';
+import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 
 export type OrgTab = 'members' | 'invitations' | 'activity' | 'details';
 
@@ -75,7 +76,7 @@ export function initials(name: string | null | undefined, email: string): string
 
 @Component({
   selector: 'eti-organization-page',
-  imports: [ReactiveFormsModule, DatePipe, RouterLink, TranslocoPipe, ApiErrorAlertComponent, SkeletonComponent,
+  imports: [EmptyStateComponent, ReactiveFormsModule, DatePipe, RouterLink, TranslocoPipe, ApiErrorAlertComponent, SkeletonComponent,
     SelectComponent, OptionsPipe, LucideCheck, LucideClock, LucideLock, LucideMail, LucideRefreshCw, LucideSearch,
     LucideShield, LucideUser, LucideUserMinus, LucideUserPlus, LucideX],
   templateUrl: './organization.page.html',
@@ -211,6 +212,8 @@ export class OrganizationPage implements OnInit {
 
   protected openTab(t: OrgTab): void {
     this.tab.set(t);
+    // keep the chosen tab visible in the sideways-scrolling tab bar on phones
+    setTimeout(() => document.getElementById('org-tab-' + t)?.scrollIntoView({ block: 'nearest', inline: 'center' }));
     if (t === 'activity' && !this.activity().length) {
       this.loadActivity(0);
     }

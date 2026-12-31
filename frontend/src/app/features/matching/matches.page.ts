@@ -15,12 +15,13 @@ import { MatchExplanationComponent } from '../../shared/ui/match-explanation.com
 import { reasonText } from '../../shared/ui/match-reasons';
 import { MatchScoreComponent } from '../../shared/ui/match-score.component';
 import { SkeletonComponent } from '../../shared/ui/skeleton.component';
+import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 
 const PAGE_SIZE = 20;
 
 @Component({
   selector: 'eti-matches-page',
-  imports: [RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, DeadlineComponent,
+  imports: [EmptyStateComponent, RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, DeadlineComponent,
     MatchExplanationComponent, MatchScoreComponent, SkeletonComponent],
   templateUrl: './matches.page.html',
 })

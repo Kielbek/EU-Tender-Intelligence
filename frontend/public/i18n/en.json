@@ -347,7 +347,9 @@
         "PLAN_CHANGED": "Plan changed: {{planFrom}} → {{planTo}}",
         "PAYMENT_FAILED": "A payment failed"
       }
-    }
+    },
+    "noInvitationsHint": "Invite colleagues – they see the same tenders, matches and notes.",
+    "activeMembersShort": "Active (30 days)"
   },
   "invitation": {
     "title": "Organization invitation",
@@ -531,7 +533,8 @@
     "teamHeading": "Team work",
     "notWatchedHint": "Add the tender to the shared list to track the bid stage and notes.",
     "watchedShort": "Watching",
-    "addShort": "Watch"
+    "addShort": "Watch",
+    "emptyHint": "Star a tender and it appears here for the whole team – with its stage and notes."
   },
   "search": {
     "title": "Tender search",
@@ -641,7 +644,8 @@
     "noFilters": "No filters",
     "alertsNote": "Turn on an alert and new tenders matching the search appear in notifications and in e-mails at the chosen frequency.",
     "alert": "Alert on new tenders",
-    "alertFrequency": "Alert e-mail frequency"
+    "alertFrequency": "Alert e-mail frequency",
+    "emptyHint": "Set filters in the search and save them – get back to the results in one click and turn on alerts."
   },
   "dashboard": {
     "title": "Dashboard",
@@ -831,7 +835,9 @@
     "groupOther": "Other countries",
     "seeMatchesShort": "Matches",
     "missing": "Missing",
-    "unsavedShort": "Unsaved"
+    "unsavedShort": "Unsaved",
+    "referencesEmptyHint": "Add completed contracts – a reference from the same sector raises the match score.",
+    "certificationsEmptyHint": "Certificates you add help check whether you meet a tender's participation conditions."
   },
   "match": {
     "title": "Matched tenders",
@@ -1260,7 +1266,8 @@
       "paid": "Paid",
       "void": "Void",
       "uncollectible": "Uncollectible"
-    }
+    },
+    "noInvoicesHint": "Invoices appear here after the first payment for a plan."
   },
   "market": {
     "tooLittle": "Too little data",

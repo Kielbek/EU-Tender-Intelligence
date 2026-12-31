@@ -2,7 +2,7 @@
 <div class="flex flex-wrap items-end gap-4">
   <div class="min-w-0">
     <p class="eti-eyebrow">{{ 'org.title' | transloco }}</p>
-    <h1 class="eti-h1 mt-1 truncate">{{ organization()?.name ?? ('org.title' | transloco) }}</h1>
+    <h1 class="eti-h1 mt-1 max-sm:line-clamp-2 max-sm:!text-[24px] sm:truncate">{{ organization()?.name ?? ('org.title' | transloco) }}</h1>
     @if (organization(); as o) {
       <p class="eti-subtitle mt-1.5">
         {{ 'org.subtitle' | transloco: { plan: o.planCode, date: (o.createdAt | date: 'mediumDate' : undefined : lang) } }}
@@ -42,7 +42,7 @@
   } @else if (organization(); as org) {
     <!-- Summary -->
     <section class="grid grid-cols-2 gap-3 lg:grid-cols-4" [attr.aria-label]="'org.summary' | transloco">
-      <div class="eti-card p-4">
+      <div class="eti-card p-3.5 sm:p-4">
         <p class="text-[12px] text-ink-muted">{{ 'org.seats' | transloco }}</p>
         @if (seats(); as s) {
           <p class="eti-num mt-1 text-[22px] font-semibold text-ink">
@@ -58,32 +58,32 @@
             @if (seatsFull()) {
               <a routerLink="/billing" class="eti-link">{{ 'org.seatsFull' | transloco }}</a>
             } @else {
-              {{ 'org.seatsHint' | transloco }}
+              <span class="hidden sm:inline">{{ 'org.seatsHint' | transloco }}</span>
             }
           </p>
         } @else {
           <p class="eti-num mt-1 text-[22px] font-semibold text-ink">{{ members().length }}</p>
         }
       </div>
-      <div class="eti-card p-4">
+      <div class="eti-card p-3.5 sm:p-4">
         <p class="text-[12px] text-ink-muted">{{ 'org.admins' | transloco }}</p>
         <p class="eti-num mt-1 text-[22px] font-semibold text-ink">{{ adminCount() }}</p>
-        <p class="mt-1.5 text-[11px] text-ink-muted">{{ 'org.adminsHint' | transloco }}</p>
+        <p class="mt-1.5 hidden text-[11px] text-ink-muted sm:block">{{ 'org.adminsHint' | transloco }}</p>
       </div>
-      <div class="eti-card p-4">
-        <p class="text-[12px] text-ink-muted">{{ 'org.activeMembers' | transloco }}</p>
+      <div class="eti-card p-3.5 sm:p-4">
+        <p class="text-[12px] text-ink-muted"><span class="sm:hidden">{{ 'org.activeMembersShort' | transloco }}</span><span class="hidden sm:inline">{{ 'org.activeMembers' | transloco }}</span></p>
         <p class="eti-num mt-1 text-[22px] font-semibold text-ink">{{ activeCount() }}<span class="text-[15px] font-normal text-ink-muted"> / {{ members().length }}</span></p>
-        <p class="mt-1.5 text-[11px] text-ink-muted">{{ 'org.activeHint' | transloco }}</p>
+        <p class="mt-1.5 hidden text-[11px] text-ink-muted sm:block">{{ 'org.activeHint' | transloco }}</p>
       </div>
-      <div class="eti-card p-4">
+      <div class="eti-card p-3.5 sm:p-4">
         <p class="text-[12px] text-ink-muted">{{ 'org.pending' | transloco }}</p>
         <p class="eti-num mt-1 text-[22px] font-semibold text-ink">{{ isAdmin() ? invitations().length : '—' }}</p>
-        <p class="mt-1.5 text-[11px] text-ink-muted">{{ 'org.pendingHint' | transloco }}</p>
+        <p class="mt-1.5 hidden text-[11px] text-ink-muted sm:block">{{ 'org.pendingHint' | transloco }}</p>
       </div>
     </section>
 
     <!-- Tabs -->
-    <div class="mt-6 -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+    <div class="eti-tab-scroll mt-6 -mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
       <div role="tablist" class="flex min-w-max gap-1 border-b border-border" [attr.aria-label]="'org.tabsLabel' | transloco">
         @for (t of tabs(); track t) {
           <button type="button" role="tab" [id]="'org-tab-' + t" [attr.aria-controls]="'org-panel-' + t"
@@ -197,7 +197,7 @@
                     </td>
                   </tr>
                 } @empty {
-                  <tr><td colspan="5" class="px-5 py-8 text-center text-ink-muted">{{ 'org.noMembersFound' | transloco }}</td></tr>
+                  <tr><td colspan="5"><eti-empty-state icon="users" [compact]="true" [title]="'org.noMembersFound' | transloco" /></td></tr>
                 }
               </tbody>
             </table>
@@ -264,7 +264,7 @@
                 <p class="eti-subtitle mt-0.5">{{ 'org.invitationsHint' | transloco }}</p>
               </div>
               @if (invitations().length === 0) {
-                <p class="border-t border-border px-5 py-8 text-center text-[13px] text-ink-muted">{{ 'org.noInvitations' | transloco }}</p>
+                <eti-empty-state class="border-t border-border" icon="mail" [compact]="true" [title]="'org.noInvitations' | transloco" [text]="'org.noInvitationsHint' | transloco" />
               } @else {
                 <ul class="divide-y divide-track border-t border-border">
                   @for (inv of invitations(); track inv.id) {
@@ -311,9 +311,11 @@
               <p class="eti-subtitle mt-0.5">{{ 'org.activity.hint' | transloco }}</p>
             </div>
             @if (activity().length === 0) {
-              <p class="border-t border-border px-5 py-8 text-center text-[13px] text-ink-muted">
-                {{ (activityLoading() ? 'common.loading' : 'org.activity.empty') | transloco }}
-              </p>
+              @if (activityLoading()) {
+                <p class="border-t border-border px-5 py-8 text-center text-[13px] text-ink-muted">{{ 'common.loading' | transloco }}</p>
+              } @else {
+                <eti-empty-state class="border-t border-border" icon="history" [compact]="true" [title]="'org.activity.empty' | transloco" />
+              }
             } @else {
               <ol class="border-t border-border px-5 py-2">
                 @for (a of activity(); track $index) {

@@ -27,6 +27,7 @@ import { DateInputComponent } from '../../shared/ui/date-input.component';
 import { SelectComponent, SelectOption } from '../../shared/ui/select.component';
 import { SkeletonComponent } from '../../shared/ui/skeleton.component';
 import { MatchingSettingsComponent, NUTS_EXTRA } from './matching-settings.component';
+import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 
 type Num = number | null;
 
@@ -51,7 +52,7 @@ function text(value: string | null | undefined): string | undefined {
 
 @Component({
   selector: 'eti-company-profile-page',
-  imports: [ReactiveFormsModule, RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, CpvPickerComponent,
+  imports: [EmptyStateComponent, ReactiveFormsModule, RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, CpvPickerComponent,
     MultiSelectComponent, SkeletonComponent, SelectComponent, DateInputComponent, MatchingSettingsComponent, LucideCheck,
     LucideChevronRight, LucideCircle, LucideLock, LucideTrash2],
   templateUrl: './company-profile.page.html',

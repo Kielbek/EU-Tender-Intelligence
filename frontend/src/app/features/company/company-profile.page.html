@@ -97,7 +97,7 @@
             }
           </ul>
         } @else {
-          <p class="mt-3 text-sm text-ink-muted">{{ 'company.referencesEmpty' | transloco }}</p>
+          <eti-empty-state icon="briefcase" [compact]="true" [title]="'company.referencesEmpty' | transloco" [text]="'company.referencesEmptyHint' | transloco" />
         }
         @if (isAdmin()) {
           @if (profile()) {
@@ -171,7 +171,7 @@
             }
           </ul>
         } @else {
-          <p class="mt-3 text-sm text-ink-muted">{{ 'company.certificationsEmpty' | transloco }}</p>
+          <eti-empty-state icon="award" [compact]="true" [title]="'company.certificationsEmpty' | transloco" [text]="'company.certificationsEmptyHint' | transloco" />
         }
         @if (isAdmin()) {
           @if (profile()) {

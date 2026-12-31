@@ -19,6 +19,7 @@ import { LanguageService } from '../../core/i18n/language.service';
 import { OrgContextService } from '../../core/org/org-context.service';
 import { ApiErrorAlertComponent } from '../../shared/ui/api-error-alert.component';
 import { SkeletonComponent } from '../../shared/ui/skeleton.component';
+import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 
 const ENTITLED = ['active', 'trialing', 'past_due'];
 
@@ -28,7 +29,7 @@ const ENTITLED = ['active', 'trialing', 'past_due'];
  */
 @Component({
   selector: 'eti-billing-page',
-  imports: [TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, SkeletonComponent, LucideCheck, LucideExternalLink,
+  imports: [EmptyStateComponent, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, SkeletonComponent, LucideCheck, LucideExternalLink,
     LucideLoaderCircle, LucideShieldCheck],
   templateUrl: './billing.page.html',
 })

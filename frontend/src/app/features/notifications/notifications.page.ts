@@ -2,7 +2,7 @@ import { Component, computed, effect, inject, signal, untracked } from '@angular
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucideBell, LucideCalendarClock, LucideCheckCheck, LucideFilePen, LucideSearch, LucideTarget, LucideTrophy } from '@lucide/angular';
+import { LucideCalendarClock, LucideCheckCheck, LucideFilePen, LucideSearch, LucideTarget, LucideTrophy } from '@lucide/angular';
 import { map } from 'rxjs';
 import { ApiError, toApiError } from '../../core/api/api-error';
 import { AppNotification, NotificationService } from '../../core/api/notification.service';
@@ -16,14 +16,15 @@ import { ApiErrorAlertComponent } from '../../shared/ui/api-error-alert.componen
 import { SkeletonComponent } from '../../shared/ui/skeleton.component';
 import { paramsFromApiFilters } from '../search/search-state';
 import { NotificationSettingsComponent } from './notification-settings.component';
+import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 
 const PAGE_SIZE = 20;
 
 /** Inbox of the signed-in person in the current organization, plus the notification settings tab. */
 @Component({
   selector: 'eti-notifications-page',
-  imports: [RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, SkeletonComponent,
-    NotificationSettingsComponent, LucideBell, LucideCalendarClock, LucideCheckCheck, LucideFilePen, LucideSearch,
+  imports: [EmptyStateComponent, RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, SkeletonComponent,
+    NotificationSettingsComponent, LucideCalendarClock, LucideCheckCheck, LucideFilePen, LucideSearch,
     LucideTarget, LucideTrophy],
   template: `
     <div class="flex flex-wrap items-end justify-between gap-3">
@@ -79,18 +80,14 @@ const PAGE_SIZE = 20;
               @for (i of [1, 2, 3]; track i) { <div class="p-4"><eti-skeleton size="h-4 w-2/3" /></div> }
             </div>
           } @else if (!items().length && !error()) {
-            <div class="eti-card p-8 text-center">
-              <svg lucideBell class="mx-auto size-8 text-ink-faint" aria-hidden="true"></svg>
-              <p class="mt-3 font-medium">{{ (unreadOnly() ? 'notifications.emptyUnread' : 'notifications.emptyTitle') | transloco }}</p>
+            <eti-empty-state class="eti-card" icon="bell" [title]="(unreadOnly() ? 'notifications.emptyUnread' : 'notifications.emptyTitle') | transloco"
+                             [text]="unreadOnly() ? null : ('notifications.emptyHint' | transloco)">
               @if (!unreadOnly()) {
-                <p class="mx-auto mt-2 max-w-xl text-sm text-ink-muted">{{ 'notifications.emptyHint' | transloco }}</p>
-                <div class="mt-4 flex flex-wrap justify-center gap-2">
-                  <a routerLink="/company" class="eti-btn-secondary h-9">{{ 'notifications.emptyProfile' | transloco }}</a>
-                  <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="eti-btn-secondary h-9">{{ 'notifications.emptyWatch' | transloco }}</a>
-                  <a routerLink="/saved-searches" class="eti-btn-secondary h-9">{{ 'notifications.emptySearches' | transloco }}</a>
-                </div>
+                <a routerLink="/company" class="eti-btn-secondary h-9">{{ 'notifications.emptyProfile' | transloco }}</a>
+                <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="eti-btn-secondary h-9">{{ 'notifications.emptyWatch' | transloco }}</a>
+                <a routerLink="/saved-searches" class="eti-btn-secondary h-9">{{ 'notifications.emptySearches' | transloco }}</a>
               }
-            </div>
+            </eti-empty-state>
           } @else {
             <ul class="eti-card divide-y divide-border overflow-hidden">
               @for (n of items(); track n.id) {

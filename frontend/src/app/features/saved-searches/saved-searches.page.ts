@@ -14,10 +14,11 @@ import { ApiErrorAlertComponent } from '../../shared/ui/api-error-alert.componen
 import { SelectComponent, SelectOption } from '../../shared/ui/select.component';
 import { SkeletonComponent } from '../../shared/ui/skeleton.component';
 import { paramsFromApiFilters } from '../search/search-state';
+import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 
 @Component({
   selector: 'eti-saved-searches-page',
-  imports: [FormsModule, RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, SkeletonComponent,
+  imports: [EmptyStateComponent, FormsModule, RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, SkeletonComponent,
     SelectComponent],
   template: `
     <h1 class="eti-h1">{{ 'savedSearches.title' | transloco }}</h1>
@@ -29,10 +30,9 @@ import { paramsFromApiFilters } from '../search/search-state';
       @if (loading() && !items().length) {
         <div class="space-y-2">@for (i of [1, 2]; track i) { <div class="eti-card p-4"><eti-skeleton size="h-4 w-1/2" /></div> }</div>
       } @else if (!items().length && !error()) {
-        <div class="eti-card p-8 text-center">
-          <p class="font-medium">{{ 'savedSearches.empty' | transloco }}</p>
-          <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="eti-btn-primary mt-4">{{ 'savedSearches.emptyCta' | transloco }}</a>
-        </div>
+        <eti-empty-state class="eti-card" icon="bookmark" [title]="'savedSearches.empty' | transloco" [text]="'savedSearches.emptyHint' | transloco">
+          <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="eti-btn-primary">{{ 'savedSearches.emptyCta' | transloco }}</a>
+        </eti-empty-state>
       } @else {
         <ul class="space-y-2">
           @for (s of items(); track s.id) {

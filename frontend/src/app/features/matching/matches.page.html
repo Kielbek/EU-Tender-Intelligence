@@ -42,11 +42,9 @@
 <div class="mt-4" aria-live="polite" [attr.aria-busy]="loading()">
   @if (error()) {
     @if (error()!.code === 'profile_missing') {
-      <div class="eti-card px-6 py-10 text-center">
-        <p class="eti-h2">{{ 'match.noProfileTitle' | transloco }}</p>
-        <p class="mx-auto mt-1 max-w-md text-sm text-ink-muted">{{ 'match.noProfile' | transloco }}</p>
-        <a routerLink="/company" class="eti-btn-primary mt-4">{{ 'match.createProfile' | transloco }}</a>
-      </div>
+      <eti-empty-state class="eti-card" icon="briefcase" [title]="'match.noProfileTitle' | transloco" [text]="'match.noProfile' | transloco">
+        <a routerLink="/company" class="eti-btn-primary">{{ 'match.createProfile' | transloco }}</a>
+      </eti-empty-state>
     } @else {
       <eti-api-error [error]="error()" />
       <button type="button" class="eti-btn-secondary mt-3" (click)="load()">{{ 'common.retry' | transloco }}</button>
@@ -60,16 +58,12 @@
     </div>
   } @else if (data(); as d) {
     @if (d.items.length === 0) {
-      <div class="eti-card px-6 py-10 text-center">
-        <p class="eti-h2">{{ 'match.emptyTitle' | transloco }}</p>
-        <p class="mx-auto mt-1 max-w-md text-sm text-ink-muted">{{ 'match.empty' | transloco }}</p>
-        <div class="mt-4 flex justify-center gap-2">
-          @if (minScore() > 40) {
-            <button type="button" class="eti-btn-secondary" (click)="setMin(40)">{{ 'match.lowerThreshold' | transloco }}</button>
-          }
-          <a routerLink="/company" class="eti-btn-secondary">{{ 'match.editProfile' | transloco }}</a>
-        </div>
-      </div>
+      <eti-empty-state class="eti-card" icon="target" [title]="'match.emptyTitle' | transloco" [text]="'match.empty' | transloco">
+        @if (minScore() > 40) {
+          <button type="button" class="eti-btn-secondary" (click)="setMin(40)">{{ 'match.lowerThreshold' | transloco }}</button>
+        }
+        <a routerLink="/company" class="eti-btn-secondary">{{ 'match.editProfile' | transloco }}</a>
+      </eti-empty-state>
     } @else {
       <ul class="eti-card divide-y divide-track overflow-hidden">
         @for (m of d.items; track m.tender.id) {

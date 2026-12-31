@@ -22,6 +22,7 @@ import { SkeletonComponent } from '../../shared/ui/skeleton.component';
 import { OnboardingComponent } from './onboarding.component';
 import { TenderMapComponent } from './tender-map.component';
 import { StatTileComponent } from '../../shared/ui/stat-tile.component';
+import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 
 /** Categorical series in fixed order (validated palette, see styles.css). */
 const SERIES = [1, 2, 3, 4, 5, 6].map((i) => `var(--color-series-${i})`);
@@ -30,7 +31,7 @@ const CONTRACT_TYPES = ['WORKS', 'SERVICES', 'SUPPLIES', 'MIXED', 'UNKNOWN'] as 
 
 @Component({
   selector: 'eti-dashboard-page',
-  imports: [RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, CardHeaderComponent,
+  imports: [EmptyStateComponent, RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, CardHeaderComponent,
     ColumnChartComponent, DeadlineComponent, DonutChartComponent, MatchScoreComponent, ProgressListComponent,
     SegmentedBarComponent, SkeletonComponent, StatTileComponent, OnboardingComponent, TenderMapComponent],
   templateUrl: './dashboard.page.html',

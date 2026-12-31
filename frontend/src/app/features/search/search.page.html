@@ -207,13 +207,11 @@
         </div>
       } @else if (results(); as r) {
         @if (r.items.length === 0) {
-          <div class="eti-card p-8 text-center">
-            <p class="font-medium">{{ 'search.noResults' | transloco }}</p>
-            <p class="mt-1 text-sm text-ink-muted">{{ 'search.noResultsHint' | transloco }}</p>
+          <eti-empty-state class="eti-card" icon="search" [title]="'search.noResults' | transloco" [text]="'search.noResultsHint' | transloco">
             @if (activeFilters()) {
-              <button type="button" class="eti-btn-secondary mt-4" (click)="clear()">{{ 'search.clear' | transloco }}</button>
+              <button type="button" class="eti-btn-secondary" (click)="clear()">{{ 'search.clear' | transloco }}</button>
             }
-          </div>
+          </eti-empty-state>
         } @else {
           <div class="eti-card overflow-hidden" [class.opacity-60]="loading()">
             <div class="flex items-center justify-between border-b border-border px-4 py-3.5">

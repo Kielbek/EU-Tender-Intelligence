@@ -347,7 +347,9 @@
         "PLAN_CHANGED": "Zmiana planu: {{planFrom}} → {{planTo}}",
         "PAYMENT_FAILED": "Płatność nie powiodła się"
       }
-    }
+    },
+    "noInvitationsHint": "Zaproś współpracowników – zobaczą te same przetargi, dopasowania i notatki.",
+    "activeMembersShort": "Aktywni (30 dni)"
   },
   "invitation": {
     "title": "Zaproszenie do organizacji",
@@ -531,7 +533,8 @@
     "teamHeading": "Praca zespołu",
     "notWatchedHint": "Dodaj przetarg do wspólnej listy, aby ustalić etap pracy i notatki.",
     "watchedShort": "Obserwujesz",
-    "addShort": "Obserwuj"
+    "addShort": "Obserwuj",
+    "emptyHint": "Kliknij gwiazdkę przy przetargu, a pojawi się tutaj dla całego zespołu – z etapem pracy i notatkami."
   },
   "search": {
     "title": "Wyszukiwarka przetargów",
@@ -641,7 +644,8 @@
     "noFilters": "Bez filtrów",
     "alertsNote": "Włącz alert, a nowe przetargi pasujące do wyszukiwania pojawią się w powiadomieniach i w e-mailu z wybraną częstotliwością.",
     "alert": "Alert o nowych przetargach",
-    "alertFrequency": "Częstotliwość e-maili alertu"
+    "alertFrequency": "Częstotliwość e-maili alertu",
+    "emptyHint": "Ustaw filtry w wyszukiwarce i zapisz je – wrócisz do wyników jednym kliknięciem i możesz włączyć powiadomienia."
   },
   "dashboard": {
     "title": "Dashboard",
@@ -831,7 +835,9 @@
     "groupOther": "Pozostałe kraje",
     "seeMatchesShort": "Dopasowania",
     "missing": "Brakuje",
-    "unsavedShort": "Niezapisane"
+    "unsavedShort": "Niezapisane",
+    "referencesEmptyHint": "Dodaj zrealizowane zamówienia – referencja z tej samej branży podnosi wynik dopasowania.",
+    "certificationsEmptyHint": "Dodane certyfikaty pomagają sprawdzić, czy spełniasz warunki udziału w przetargu."
   },
   "match": {
     "title": "Dopasowane przetargi",
@@ -1260,7 +1266,8 @@
       "paid": "Opłacona",
       "void": "Anulowana",
       "uncollectible": "Nieściągalna"
-    }
+    },
+    "noInvoicesHint": "Faktury pojawią się tu po pierwszej płatności za plan."
   },
   "market": {
     "tooLittle": "Za mało danych",

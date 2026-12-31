@@ -1,6 +1,6 @@
 @let o = overview();
 @let lang = language.current();
-<h1 class="eti-h1">{{ 'billing.title' | transloco }}</h1>
+<h1 class="eti-h1 max-sm:!text-[24px]">{{ 'billing.title' | transloco }}</h1>
 <p class="eti-subtitle mt-1.5">{{ 'billing.subtitle' | transloco: { org: org.current()?.name ?? '' } }}</p>
 
 <div class="mt-4 space-y-3" aria-live="polite">
@@ -132,14 +132,15 @@
     @if (plans() && !plans()!.configured) {
       <p class="eti-note mt-3">{{ 'billing.notConfigured' | transloco }}</p>
     }
-    <div class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <!-- Phones: plans side by side in a swipeable row instead of four long cards one under another. -->
+    <div class="-mx-4 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pt-1 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:gap-4 sm:overflow-visible sm:px-0 sm:pt-0 sm:pb-0 sm:grid-cols-2 xl:grid-cols-4">
       @for (p of visiblePlans(); track p.code) {
         @let current = p.code === o.plan;
-        <article class="eti-card flex flex-col p-5" [class.ring-2]="current" [class.ring-accent]="current"
+        <article class="eti-card flex w-[82%] shrink-0 snap-center flex-col p-5 sm:w-auto" [class.ring-2]="current" [class.ring-accent]="current"
                  [attr.aria-labelledby]="'plan-' + p.code">
           <h3 [id]="'plan-' + p.code" class="text-lg font-bold">{{ planName(p.code) }}</h3>
-          <p class="mt-1 min-h-10 text-sm text-ink-muted">{{ 'billing.planDesc.' + p.code | transloco }}</p>
-          <div class="mt-3 min-h-14">
+          <p class="mt-1 text-sm text-ink-muted sm:min-h-10">{{ 'billing.planDesc.' + p.code | transloco }}</p>
+          <div class="mt-3 empty:hidden sm:min-h-14 sm:empty:block">
             @if (p.code === 'FREE') {
               <p class="text-2xl font-bold">{{ 'billing.free' | transloco }}</p>
             } @else if (price(p); as pr) {
@@ -189,7 +190,7 @@
     <section class="mt-8" aria-labelledby="invoices-title">
       <h2 id="invoices-title" class="eti-h2">{{ 'billing.invoices' | transloco }}</h2>
       @if (!o.invoices.length) {
-        <p class="mt-2 text-sm text-ink-muted">{{ 'billing.noInvoices' | transloco }}</p>
+        <eti-empty-state class="eti-card mt-3" icon="file" [compact]="true" [title]="'billing.noInvoices' | transloco" [text]="'billing.noInvoicesHint' | transloco" />
       } @else {
         <div class="eti-card mt-3 overflow-x-auto">
           <table class="w-full min-w-[560px] text-sm">
