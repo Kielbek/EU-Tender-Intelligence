@@ -919,7 +919,8 @@
     "tuneProfile": "Adjust the profile",
     "sameArea": "in your subregion",
     "showReasons": "Show why this score",
-    "hideReasons": "Hide the reasons"
+    "hideReasons": "Hide the reasons",
+    "editProfileShort": "Company profile"
   },
   "analysis": {
     "title": "Document analysis (AI)",
@@ -1043,7 +1044,9 @@
         "title": "Invite a colleague",
         "hint": "A shared watch-list and bid stages for the whole team."
       }
-    }
+    },
+    "showAll": "Show all steps ({{n}})",
+    "showLess": "Show only the next step"
   },
   "setup": {
     "stepOf": "Step {{step}} of {{total}}",

@@ -19,11 +19,11 @@ const KEY = 'eti.onboarding.hidden.';
   imports: [RouterLink, TranslocoPipe, LucideCheck, LucideX],
   template: `
     @if (visible()) {
-      <section class="eti-card px-[22px] py-5" aria-labelledby="onboarding-heading">
+      <section class="eti-card px-4 py-5 sm:px-[22px]" aria-labelledby="onboarding-heading">
         <div class="flex items-start gap-3">
           <div class="min-w-0 flex-1">
             <h2 id="onboarding-heading" class="eti-h2">{{ 'onboarding.title' | transloco }}</h2>
-            <p class="mt-1 text-[13px] text-ink-muted">{{ 'onboarding.subtitle' | transloco }}</p>
+            <p class="mt-1 hidden text-[13px] text-ink-muted sm:block">{{ 'onboarding.subtitle' | transloco }}</p>
           </div>
           <span class="eti-num shrink-0 text-[13px] text-ink-muted">{{ done() }}/{{ steps().length }}</span>
           <button type="button" class="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-ink-muted hover:bg-canvas hover:text-ink"
@@ -37,7 +37,8 @@ const KEY = 'eti.onboarding.hidden.';
         </div>
         <ol class="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-5">
           @for (s of steps(); track s.key; let i = $index) {
-            <li>
+            <!-- Phones: only the next step, the rest on demand. -->
+            <li class="max-sm:data-[collapsed=true]:hidden" [attr.data-collapsed]="!expanded() && s.key !== next()">
               <a [routerLink]="s.link" [queryParams]="s.query ?? null"
                  class="flex h-full items-start gap-3 rounded-[var(--radius-control)] border px-3 py-3 transition-colors"
                  [class]="s.done ? 'border-border bg-subtle' : 'border-border-strong hover:border-accent hover:bg-accent-soft'">
@@ -59,6 +60,9 @@ const KEY = 'eti.onboarding.hidden.';
             </li>
           }
         </ol>
+        <button type="button" class="eti-link mt-3 text-[13px] sm:hidden" [attr.aria-expanded]="expanded()" (click)="expanded.set(!expanded())">
+          {{ (expanded() ? 'onboarding.showLess' : 'onboarding.showAll') | transloco: { n: steps().length } }}
+        </button>
       </section>
     }
   `,
@@ -83,6 +87,9 @@ export class OnboardingComponent {
     ];
   });
   protected readonly done = computed(() => this.steps().filter((s) => s.done).length);
+  /** The first step still to do (shown alone on phones). */
+  protected readonly next = computed(() => this.steps().find((s) => !s.done)?.key ?? null);
+  protected readonly expanded = signal(false);
   protected readonly visible = computed(() => !this.hidden() && this.done() < this.steps().length);
 
   protected hide(): void {

@@ -108,7 +108,8 @@ export function bubbleSize(count: number, max: number, level: Level): number {
         <p class="text-[12px] font-semibold tracking-[0.06em] text-ink-faint uppercase">
           {{ 'dashboard.map.top' | transloco: { level: ('dashboard.map.levels.' + level() | transloco) } }}
         </p>
-        <ol class="mt-2 space-y-1">
+        <!-- Phones: top 5 is enough under the map. -->
+        <ol class="mt-2 space-y-1 max-sm:[&>li:nth-child(n+6)]:hidden">
           @for (p of top(); track p.code) {
             <li>
               <button type="button" class="group w-full rounded-md px-2 py-1.5 text-left hover:bg-canvas" (click)="focusPoint(p)">

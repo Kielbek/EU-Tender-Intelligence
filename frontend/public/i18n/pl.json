@@ -919,7 +919,8 @@
     "tuneProfile": "Dostosuj profil",
     "sameArea": "w Twoim podregionie",
     "showReasons": "Pokaż uzasadnienie wyniku",
-    "hideReasons": "Ukryj uzasadnienie"
+    "hideReasons": "Ukryj uzasadnienie",
+    "editProfileShort": "Profil firmy"
   },
   "analysis": {
     "title": "Analiza dokumentacji (AI)",
@@ -1043,7 +1044,9 @@
         "title": "Zaproś współpracownika",
         "hint": "Wspólna lista obserwowanych i etapy ofert dla całego zespołu."
       }
-    }
+    },
+    "showAll": "Pokaż wszystkie kroki ({{n}})",
+    "showLess": "Pokaż tylko następny krok"
   },
   "setup": {
     "stepOf": "Krok {{step}} z {{total}}",

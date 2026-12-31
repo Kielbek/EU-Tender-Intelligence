@@ -18,7 +18,8 @@
   </div>
 </div>
 
-<div class="mt-6" aria-live="polite">
+<!-- Phones: one column ordered by what matters first (rows dissolve with display: contents). -->
+<div class="mt-5 max-lg:flex max-lg:flex-col max-lg:gap-4 sm:mt-6" aria-live="polite">
   @if (error()) {
     <eti-api-error [error]="error()" />
     <button type="button" class="eti-btn-secondary mt-3" (click)="load()">{{ 'common.retry' | transloco }}</button>
@@ -35,10 +36,10 @@
     </div>
   } @else if (data(); as d) {
     @if (org.currentId(); as orgId) {
-      <div class="mb-5"><eti-onboarding [data]="d" [orgId]="orgId" /></div>
+      <eti-onboarding class="mb-5 block empty:hidden max-lg:order-2 max-lg:mb-0" [data]="d" [orgId]="orgId" />
     }
     <!-- KPIs -->
-    <section [attr.aria-label]="'dashboard.kpi' | transloco" class="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
+    <section [attr.aria-label]="'dashboard.kpi' | transloco" class="grid grid-cols-2 gap-3 max-lg:order-1 sm:gap-5 xl:grid-cols-4">
       <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="group block rounded-[var(--radius-card)]">
         <eti-stat-tile [label]="'dashboard.openTenders' | transloco" [description]="'dashboard.openTendersDesc' | transloco"
                        [value]="fmtInt()(d.openTenders)" [hint]="'dashboard.inCountries' | transloco: { n: d.openCountries }" />
@@ -65,7 +66,7 @@
 
     <!-- Map of tenders in Europe -->
     @if (org.currentId(); as orgId) {
-      <section class="eti-card mt-5 px-[22px] py-5" aria-labelledby="map-heading">
+      <section class="eti-card mt-5 px-4 py-5 max-lg:order-5 max-lg:mt-0 sm:px-[22px]" aria-labelledby="map-heading">
         <eti-card-header headingId="map-heading" [title]="'dashboard.map.title' | transloco"
                          [description]="'dashboard.map.subtitle' | transloco" />
         <div class="mt-4"><eti-tender-map [orgId]="orgId" [lang]="lang" [hasProfile]="d.hasProfile" /></div>
@@ -73,15 +74,15 @@
     }
 
     <!-- Notices per day + contract types -->
-    <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3 [&>*]:min-w-0">
-      <section class="eti-card px-[22px] py-5 lg:col-span-2" aria-labelledby="perday-heading">
+    <div class="mt-5 grid grid-cols-1 gap-5 max-lg:contents lg:grid-cols-3 [&>*]:min-w-0">
+      <section class="eti-card min-w-0 px-4 py-5 max-lg:order-6 sm:px-[22px] lg:col-span-2" aria-labelledby="perday-heading">
         <eti-card-header headingId="perday-heading" [title]="'dashboard.noticesPerDay' | transloco"
                          [description]="'dashboard.noticesHint' | transloco" [refreshable]="true" (refresh)="load()" />
         <div class="mt-6">
           <eti-column-chart [points]="perDay()" [caption]="'dashboard.noticesCaption' | transloco" [format]="fmtCompact()" />
         </div>
       </section>
-      <section class="eti-card px-[22px] py-5" aria-labelledby="types-heading">
+      <section class="eti-card min-w-0 px-4 py-5 max-lg:order-7 sm:px-[22px]" aria-labelledby="types-heading">
         <eti-card-header headingId="types-heading" [title]="'dashboard.byType' | transloco"
                          [description]="'dashboard.byTypeHint' | transloco" />
         <div class="mt-6">
@@ -103,9 +104,9 @@
     </div>
 
     <!-- Best matches + countries -->
-    <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3 [&>*]:min-w-0">
-      <section class="eti-card overflow-hidden lg:col-span-2" aria-labelledby="matches-heading">
-        <div class="px-[22px] pt-5 pb-4">
+    <div class="mt-5 grid grid-cols-1 gap-5 max-lg:contents lg:grid-cols-3 [&>*]:min-w-0">
+      <section class="eti-card min-w-0 overflow-hidden max-lg:order-3 lg:col-span-2" aria-labelledby="matches-heading">
+        <div class="px-4 pt-5 pb-4 sm:px-[22px]">
           <eti-card-header headingId="matches-heading" [title]="'dashboard.bestMatches' | transloco"
                            [description]="d.hasProfile ? ('dashboard.bestMatchesHint' | transloco: { n: fmtInt()(d.goodMatches) }) : ('dashboard.bestMatchesDesc' | transloco)">
             @if (d.hasProfile) {
@@ -126,11 +127,17 @@
         } @else {
           <ul class="divide-y divide-track border-t border-border">
             @for (m of d.topMatches; track m.tender.id) {
-              <li class="flex items-center gap-4 px-[22px] py-3.5">
+              <li class="flex items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-[22px]">
                 <eti-match-score [score]="m.score" />
                 <div class="min-w-0 flex-1 text-[13px]">
-                  <a [routerLink]="['/tenders', m.tender.id]" class="line-clamp-1 text-[14px] font-medium text-ink hover:text-accent">{{ m.tender.title }}</a>
+                  <a [routerLink]="['/tenders', m.tender.id]" class="line-clamp-2 text-[14px] font-medium text-ink hover:text-accent sm:line-clamp-1">{{ m.tender.title }}</a>
                   <span class="block truncate text-ink-muted">{{ m.tender.authorityName }} · {{ m.tender.countryCode | country: lang }}</span>
+                  <span class="mt-1 flex flex-wrap gap-x-3 text-[12px] text-ink-soft sm:hidden">
+                    <eti-deadline [iso]="m.tender.submissionDeadline" [locale]="lang" [dateOnly]="true" />
+                    @if (m.tender.estimatedValue !== null && m.tender.estimatedValue !== undefined) {
+                      <span class="eti-num font-medium text-ink">{{ m.tender.estimatedValue | money: m.tender.currency : lang }}</span>
+                    }
+                  </span>
                 </div>
                 <div class="hidden shrink-0 text-right text-[13px] sm:block">
                   <p class="eti-num text-ink">{{ m.tender.estimatedValue | money: m.tender.currency : lang }}</p>
@@ -142,7 +149,7 @@
         }
       </section>
 
-      <section class="eti-card px-[22px] py-5" aria-labelledby="country-heading">
+      <section class="eti-card min-w-0 px-4 py-5 max-lg:order-8 sm:px-[22px]" aria-labelledby="country-heading">
         <eti-card-header headingId="country-heading" [title]="'dashboard.byCountry' | transloco"
                          [description]="'dashboard.byCountryHint' | transloco" />
         <p class="mt-5 text-[13px] text-ink-muted">{{ 'dashboard.openTenders' | transloco }}</p>
@@ -154,9 +161,9 @@
     </div>
 
     <!-- Watch-list deadlines + team pipeline -->
-    <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3 [&>*]:min-w-0">
-      <section class="eti-card overflow-hidden lg:col-span-2" aria-labelledby="upcoming-heading">
-        <div class="px-[22px] pt-5 pb-4">
+    <div class="mt-5 grid grid-cols-1 gap-5 max-lg:contents lg:grid-cols-3 [&>*]:min-w-0">
+      <section class="eti-card min-w-0 overflow-hidden max-lg:order-4 lg:col-span-2" aria-labelledby="upcoming-heading">
+        <div class="px-4 pt-5 pb-4 sm:px-[22px]">
           <eti-card-header headingId="upcoming-heading" [title]="'dashboard.upcoming' | transloco"
                            [description]="'dashboard.upcomingHint' | transloco">
             <a routerLink="/watchlist" class="eti-link mt-0.5 text-[13px] whitespace-nowrap">{{ 'dashboard.seeAll' | transloco }}</a>
@@ -168,7 +175,21 @@
             <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="eti-btn-secondary mt-3">{{ 'watch.emptyCta' | transloco }}</a>
           </div>
         } @else {
-          <div class="overflow-x-auto">
+          <ul class="divide-y divide-track border-t border-border sm:hidden">
+            @for (t of d.upcomingDeadlines; track t.id) {
+              <li class="px-4 py-3 text-[13px]">
+                <a [routerLink]="['/tenders', t.id]" class="line-clamp-2 font-medium text-ink hover:text-accent">{{ t.title }}</a>
+                <p class="mt-0.5 truncate text-[12px] text-ink-muted">{{ t.authorityName }}</p>
+                <p class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-ink-soft">
+                  <eti-deadline [iso]="t.submissionDeadline" [locale]="lang" />
+                  @if (t.estimatedValue !== null && t.estimatedValue !== undefined) {
+                    <span class="eti-num font-medium text-ink">{{ t.estimatedValue | money: t.currency : lang }}</span>
+                  }
+                </p>
+              </li>
+            }
+          </ul>
+          <div class="hidden overflow-x-auto sm:block">
             <table class="w-full text-[13px]">
               <thead class="eti-table-head">
                 <tr>
@@ -196,7 +217,7 @@
         }
       </section>
 
-      <section class="eti-card px-[22px] py-5" aria-labelledby="pipeline-heading">
+      <section class="eti-card min-w-0 px-4 py-5 max-lg:order-9 sm:px-[22px]" aria-labelledby="pipeline-heading">
         <eti-card-header headingId="pipeline-heading" [title]="'dashboard.pipeline' | transloco"
                          [description]="'dashboard.pipelineHint' | transloco" />
         @if (pipelineTotal() === 0) {
@@ -208,8 +229,8 @@
     </div>
 
     <!-- Sectors + updates -->
-    <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3 [&>*]:min-w-0">
-      <section class="eti-card px-[22px] py-5" aria-labelledby="cpv-heading">
+    <div class="mt-5 grid grid-cols-1 gap-5 max-lg:contents lg:grid-cols-3 [&>*]:min-w-0">
+      <section class="eti-card min-w-0 px-4 py-5 max-lg:order-10 sm:px-[22px]" aria-labelledby="cpv-heading">
         <eti-card-header headingId="cpv-heading" [title]="'dashboard.topCpv' | transloco"
                          [description]="'dashboard.topCpvHint' | transloco" />
         <ol class="mt-5 space-y-4">
@@ -229,7 +250,7 @@
         </ol>
       </section>
 
-      <section class="eti-card px-[22px] py-5 lg:col-span-2" aria-labelledby="updates-heading">
+      <section class="eti-card min-w-0 px-4 py-5 max-lg:order-11 sm:px-[22px] lg:col-span-2" aria-labelledby="updates-heading">
         <eti-card-header headingId="updates-heading" [title]="'dashboard.updates' | transloco"
                          [description]="(d.updatesScope === 'WATCHED' ? 'dashboard.updatesWatched' : 'dashboard.updatesAll') | transloco" />
         @if (d.recentUpdates.length === 0) {

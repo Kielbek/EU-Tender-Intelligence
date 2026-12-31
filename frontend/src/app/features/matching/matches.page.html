@@ -1,22 +1,26 @@
 @let lang = language.current();
-<div class="flex flex-wrap items-end gap-4">
-  <div>
-    <p class="eti-eyebrow">{{ org.current()?.name }}</p>
-    <h1 class="eti-h1 mt-1">{{ 'match.title' | transloco }}</h1>
-    <p class="eti-subtitle mt-1.5 max-w-2xl">{{ 'match.subtitle' | transloco }}</p>
+<div class="flex items-end gap-3 sm:gap-4">
+  <div class="min-w-0">
+    <p class="eti-eyebrow truncate">{{ org.current()?.name }}</p>
+    <h1 class="eti-h1 mt-1 max-sm:!text-[24px]">{{ 'match.title' | transloco }}</h1>
+    <p class="eti-subtitle mt-1.5 hidden max-w-2xl sm:block">{{ 'match.subtitle' | transloco }}</p>
   </div>
-  <a routerLink="/company" class="eti-btn-secondary ml-auto">{{ 'match.editProfile' | transloco }}</a>
+  <a routerLink="/company" class="eti-btn-secondary ml-auto shrink-0 max-sm:h-9 max-sm:px-3 max-sm:text-[12px]">
+    <span class="sm:hidden">{{ 'match.editProfileShort' | transloco }}</span><span class="hidden sm:inline">{{ 'match.editProfile' | transloco }}</span>
+  </a>
 </div>
 
-<div class="mt-5 flex flex-wrap items-center gap-2" role="group" [attr.aria-label]="'match.minScore' | transloco">
-  <span class="text-[13px] text-ink-muted">{{ 'match.minScore' | transloco }}</span>
-  @for (t of thresholds; track t) {
-    <button type="button" class="h-8 rounded-[var(--radius-control)] border px-3 text-[13px] font-medium transition-colors"
-            [class]="minScore() === t ? 'border-accent bg-accent-soft text-accent' : 'border-border-strong text-ink-soft hover:bg-canvas'"
-            [attr.aria-pressed]="minScore() === t" (click)="setMin(t)">
-      {{ t }}+
-    </button>
-  }
+<div class="mt-4 flex items-center gap-2 sm:mt-5" role="group" [attr.aria-label]="'match.minScore' | transloco">
+  <span class="hidden text-[13px] text-ink-muted sm:inline">{{ 'match.minScore' | transloco }}</span>
+  <div class="inline-flex rounded-[var(--radius-control)] bg-track p-0.5">
+    @for (t of thresholds; track t) {
+      <button type="button" class="h-8 rounded-[6px] px-3 text-[13px] font-medium transition-colors"
+              [class]="minScore() === t ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink'"
+              [attr.aria-pressed]="minScore() === t" [attr.aria-label]="('match.minScore' | transloco) + ': ' + t + '+'" (click)="setMin(t)">
+        {{ t }}+
+      </button>
+    }
+  </div>
   @if (data(); as d) {
     <span class="eti-num ml-auto text-[13px] text-ink-muted" role="status">{{ 'match.count' | transloco: { n: d.totalItems } }}</span>
   }
@@ -70,19 +74,26 @@
       <ul class="eti-card divide-y divide-track overflow-hidden">
         @for (m of d.items; track m.tender.id) {
           <li>
-            <div class="flex items-start gap-4 px-5 py-4">
+            <div class="flex items-start gap-3 px-4 pt-4 pb-2 sm:gap-4 sm:px-5 sm:pb-4">
               <eti-match-score [score]="m.score" />
               <div class="min-w-0 flex-1">
-                <a [routerLink]="['/tenders', m.tender.id]" class="line-clamp-2 text-sm font-medium text-ink hover:text-accent">{{ m.tender.title }}</a>
-                <p class="mt-0.5 truncate text-[13px] text-ink-muted">
+                <a [routerLink]="['/tenders', m.tender.id]" class="line-clamp-2 text-[14px] leading-snug font-medium text-ink hover:text-accent sm:text-sm">{{ m.tender.title }}</a>
+                <p class="mt-0.5 truncate text-[12px] text-ink-muted sm:text-[13px]">
                   {{ m.tender.authorityName }} · {{ m.tender.city ? m.tender.city + ', ' : '' }}{{ m.tender.countryCode | country: lang }}
                   @if (m.breakdown.distanceKm !== null && m.breakdown.distanceKm !== undefined) { · <span class="font-medium text-ink-soft">{{ m.breakdown.distanceKm < 5 ? ('match.sameArea' | transloco) : ('match.distance' | transloco: { km: m.breakdown.distanceKm }) }}</span> }
                   @if (m.tender.mainCpv) { · <span class="eti-num">{{ m.tender.mainCpv }}</span> }
                 </p>
+                <!-- Phones: the value and deadline columns are hidden, so they go under the title. -->
+                <p class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-ink-soft sm:hidden">
+                  <eti-deadline [iso]="m.tender.submissionDeadline" [locale]="lang" />
+                  @if (m.tender.estimatedValue !== null && m.tender.estimatedValue !== undefined) {
+                    <span class="eti-num font-medium text-ink">{{ m.tender.estimatedValue | money: m.tender.currency : lang }}</span>
+                  }
+                </p>
                 @if (topReasons().get(m.tender.id)?.length) {
                   <ul class="mt-2 flex flex-wrap gap-1.5">
                     @for (r of topReasons().get(m.tender.id); track $index) {
-                      <li class="rounded-md bg-canvas px-2 py-0.5 text-xs text-ink-soft">{{ r }}</li>
+                      <li class="rounded-md bg-canvas px-2 py-0.5 text-[11.5px] leading-snug text-ink-soft sm:text-xs">{{ r }}</li>
                     }
                   </ul>
                 }
@@ -92,24 +103,25 @@
                 <p class="mt-0.5"><eti-deadline [iso]="m.tender.submissionDeadline" [locale]="lang" /></p>
               </div>
             </div>
-            <div class="px-5 pb-3">
+            <div class="pr-4 pb-3 pl-[68px] sm:pr-5 sm:pl-[76px]">
               <div class="flex flex-wrap items-center gap-4">
-                <button type="button" class="eti-link text-[13px]" [attr.aria-expanded]="expanded() === m.tender.id"
+                <button type="button" class="eti-link py-1 text-[13px]" [attr.aria-expanded]="expanded() === m.tender.id"
                         [attr.aria-controls]="'why-' + m.tender.id" (click)="toggle(m.tender.id)">
                   {{ (expanded() === m.tender.id ? 'match.hideWhy' : 'match.why') | transloco }}
                 </button>
                 <div class="relative" data-dismiss-menu>
-                  <button type="button" class="text-[13px] text-ink-muted hover:text-danger" aria-haspopup="menu"
+                  <button type="button" class="py-1 text-[13px] text-ink-muted hover:text-danger" aria-haspopup="menu"
                           [attr.aria-expanded]="dismissing() === m.tender.id"
                           (click)="dismissing.set(dismissing() === m.tender.id ? null : m.tender.id)">
                     {{ 'match.notRelevant' | transloco }}
                   </button>
                   @if (dismissing() === m.tender.id) {
-                    <div role="menu" class="absolute left-0 z-20 mt-1 w-64 rounded-[var(--radius-control)] border border-border bg-surface py-1 shadow-lg"
+                    <div class="fixed inset-0 z-40 bg-navy-950/40 sm:hidden" aria-hidden="true" (click)="dismissing.set(null)"></div>
+                    <div role="menu" class="absolute left-0 z-20 mt-1 w-64 max-sm:fixed max-sm:inset-x-3 max-sm:top-auto max-sm:bottom-3 max-sm:z-50 max-sm:w-auto max-sm:rounded-xl max-sm:py-2 max-sm:shadow-pop rounded-[var(--radius-control)] border border-border bg-surface py-1 shadow-lg"
                          [attr.aria-label]="'match.notRelevantTitle' | transloco">
                       <p class="px-3 py-1.5 text-[11px] font-semibold text-ink-muted">{{ 'match.notRelevantTitle' | transloco }}</p>
                       @for (r of reasons; track r) {
-                        <button type="button" role="menuitem" class="block w-full px-3 py-2 text-left text-[13px] hover:bg-canvas" (click)="dismiss(m, r)">
+                        <button type="button" role="menuitem" class="block w-full px-3 py-2 text-left text-[13px] hover:bg-canvas max-sm:px-4 max-sm:py-3 max-sm:text-[14px]" (click)="dismiss(m, r)">
                           {{ 'match.dismiss.' + r | transloco }}
                         </button>
                       }
@@ -127,7 +139,7 @@
         }
       </ul>
       @if (d.totalPages > 1) {
-        <nav class="mt-4 flex items-center justify-between" [attr.aria-label]="'common.pageOf' | transloco: { page: page() + 1, pages: d.totalPages }">
+        <nav class="mt-4 flex items-center justify-between gap-2" [attr.aria-label]="'common.pageOf' | transloco: { page: page() + 1, pages: d.totalPages }">
           <button type="button" class="eti-btn-secondary" [disabled]="page() === 0" (click)="page.set(page() - 1)">{{ 'common.previous' | transloco }}</button>
           <span class="text-[13px] text-ink-muted">{{ 'common.pageOf' | transloco: { page: page() + 1, pages: d.totalPages } }}</span>
           <button type="button" class="eti-btn-secondary" [disabled]="page() + 1 >= d.totalPages" (click)="page.set(page() + 1)">{{ 'common.next' | transloco }}</button>
