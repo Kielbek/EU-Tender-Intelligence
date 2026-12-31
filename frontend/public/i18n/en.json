@@ -30,7 +30,7 @@
     "company": "Company profile",
     "accountSection": "Account",
     "breadcrumbs": "Breadcrumb",
-    "dataSource": "Tender data: TED (Publications Office of the EU) and BZP (Polish Public Procurement Office)",
+    "dataSource": "Tender data: TED (Publications Office of the EU), BZP (Poland) and BOAMP (France)",
     "notifications": "Notifications",
     "billing": "Plan and billing",
     "tagline": "EU public procurement",
@@ -75,7 +75,8 @@
       "CLAUDE_API": "Claude (Anthropic) – AI analysis",
       "EMAIL_SMTP": "E-mail (SMTP)",
       "STRIPE": "Stripe payments",
-      "BZP_NOTICE_API": "BZP notice API (e-Zamówienia)"
+      "BZP_NOTICE_API": "BZP notice API (e-Zamówienia)",
+      "BOAMP_API": "BOAMP API (France, DILA)"
     },
     "error": {
       "title": "Could not load status",
@@ -179,12 +180,12 @@
       "eyebrow": "Public procurement across the EU",
       "title": "Find the tenders that really fit your company.",
       "points": {
-        "1": "Notices from TED (all of the EU) and BZP (Poland) in one place, refreshed automatically.",
+        "1": "Notices from TED (all of the EU) plus national ones from BZP (Poland) and BOAMP (France) in one place, refreshed automatically.",
         "2": "A 0–100 match score with reasons: sector, distance from your base, value, keywords.",
         "3": "AI analysis of tender documents with quotes from the source – no guessing.",
         "4": "Prices and winners from award notices – see who you compete with."
       },
-      "sources": "Data: TED (Publications Office of the EU) and BZP (Polish Public Procurement Office)."
+      "sources": "Data: TED (Publications Office of the EU), BZP (Polish Public Procurement Office), BOAMP (DILA, France)."
     }
   },
   "account": {
@@ -428,7 +429,9 @@
       "innovation": "Innovation partnership",
       "oth-single": "Other single-stage procedure",
       "oth-mult": "Other multi-stage procedure",
-      "pl-basic": "Basic procedure (Poland)"
+      "pl-basic": "Basic procedure (Poland)",
+      "fr-adapted": "Adapted procedure (France, MAPA)",
+      "fr-dsp": "Public service delegation (France, DSP)"
     },
     "changeKind": {
       "PRIOR_INFORMATION": "Prior information notice",
@@ -499,7 +502,8 @@
     "crumb": "Tender details",
     "sourceName": {
       "TED": "TED – Tenders Electronic Daily",
-      "PL_EZAMOWIENIA": "Polish Public Procurement Bulletin (BZP, e-Zamówienia)"
+      "PL_EZAMOWIENIA": "Polish Public Procurement Bulletin (BZP, e-Zamówienia)",
+      "FR_BOAMP": "BOAMP – French official bulletin of public procurement notices"
     },
     "noticeShort": "Notice",
     "deadlineShort": "Bid deadline"
@@ -611,10 +615,10 @@
     "noMatches": "No matching items",
     "apply": "Apply filters",
     "allTenders": "All procedures",
-    "allTendersHint": "Browse and analyse public procurement from TED and BZP.",
+    "allTendersHint": "Browse and analyse public procurement from TED, BZP and BOAMP.",
     "resultsWord": "results",
     "resultsWordOne": "result",
-    "sourceNote": "Sources: TED, BZP",
+    "sourceNote": "Sources: TED, BZP, BOAMP",
     "showing": "Showing {{from}}–{{to}} of {{total}}",
     "strip": {
       "sources": "TED + Polish Public Procurement Bulletin",
@@ -664,7 +668,7 @@
     "updatesWatched": "Changes in watched tenders",
     "updatesAll": "Latest changes on the platform (you are not watching any tenders yet)",
     "updatesEmpty": "No changes.",
-    "freshness": "Data from TED and BZP, last update: {{time}}",
+    "freshness": "Data from TED, BZP and BOAMP, last update: {{time}}",
     "freshnessNever": "The notice import has not finished yet.",
     "seeAll": "See all",
     "kpi": "Key figures",
@@ -674,7 +678,7 @@
     "dueSoon": "Deadline within 7 days",
     "dueSoonHint": "open procedures",
     "watchedCount": "active: {{n}} · total value",
-    "noticesHint": "TED and BZP, last 30 days",
+    "noticesHint": "TED, BZP and BOAMP, last 30 days",
     "upcomingHint": "watched by your team",
     "bestMatches": "Best tenders for your company",
     "bestMatchesHint": "open with a fit of 60+: {{n}}",
@@ -1273,7 +1277,7 @@
     "tooLittle": "Too little data",
     "noAwards": "No awards in this range.",
     "offersN": "offers: {{n}}",
-    "scope": "Based on award notices from TED and BZP since {{since}}",
+    "scope": "Based on award notices from TED, BZP and BOAMP since {{since}}",
     "dataSince": "most awards in the database date from {{date}}",
     "freeWindow": "the Free plan covers the last 3 months, paid plans 24.",
     "stats": {
@@ -1340,7 +1344,7 @@
       "placeholder": "Company or authority name, tax id…",
       "companies": "Companies",
       "authorities": "Authorities",
-      "searchHint": "Companies are suppliers that won tenders published in TED or BZP.",
+      "searchHint": "Companies are suppliers that won tenders published in TED, BZP or BOAMP.",
       "wins": "wins: {{n}}",
       "tenders": "tenders: {{n}}",
       "watched": "Followed competitors",
@@ -1350,7 +1354,7 @@
       "winsIn": "Wins ({{m}} months)",
       "searchHintAuthorities": "Authorities are the bodies publishing tenders – type the full name (no abbreviations) or the tax id."
     },
-    "vatNote": "Amounts: TED – net, BZP – gross offer prices (with VAT); the price/estimate ratio uses TED notices only (net to net).",
+    "vatNote": "Amounts: TED and BOAMP – net, BZP – gross offer prices (with VAT); the price/estimate ratio uses net amounts only.",
     "winsN": "wins: {{n}}"
   },
   "matchSettings": {

@@ -26,6 +26,7 @@ public record AppProperties(
         @Valid @NotNull Reference reference,
         @Valid @NotNull Ted ted,
         @Valid @NotNull Bzp bzp,
+        @Valid @NotNull Boamp boamp,
         @Valid @NotNull Ai ai,
         @Valid @NotNull Legal legal,
         @Valid @NotNull Stripe stripe,
@@ -97,6 +98,16 @@ public record AppProperties(
             @DefaultValue("31") int maxBackfillDays,
             @DefaultValue("true") boolean scheduleEnabled,
             @DefaultValue("PT1.5S") Duration pauseBetweenPages) {
+    }
+
+    /** BOAMP (France, DILA open data, Licence Ouverte 2.0): below-threshold notices. */
+    public record Boamp(
+            @DefaultValue("https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records")
+            @NotBlank String recordsUrl,
+            @DefaultValue("7") int initialBackfillDays,
+            @DefaultValue("31") int maxBackfillDays,
+            @DefaultValue("true") boolean scheduleEnabled,
+            @DefaultValue("PT0.5S") Duration pauseBetweenPages) {
     }
 
     /**

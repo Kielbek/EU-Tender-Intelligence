@@ -78,8 +78,8 @@ class NotificationIntegrationTest {
         String email = "match-" + System.nanoTime() + "@notif.test";
         Session ann = api.registerVerifyLogin(email);
         String org = org(ann);
-        UUID good = tender("Budowa hali sportowej", "PL", "45000000", "2026-12-20T10:00:00Z");
-        UUID weak = tender("Remont chodnika", "PL", "45000000", "2026-12-21T10:00:00Z");
+        UUID good = tender("Budowa hali sportowej", "PL", "45000000", "2030-12-20T10:00:00Z");
+        UUID weak = tender("Remont chodnika", "PL", "45000000", "2030-12-21T10:00:00Z");
         match(org, good, 86);
         match(org, weak, 55);
 
@@ -99,7 +99,7 @@ class NotificationIntegrationTest {
                 """, email);
         assertThat((String) mail.get("subject")).isEqualTo("Dopasowanie 86%: Budowa hali sportowej");
         assertThat((String) mail.get("body_text")).contains("http://localhost:4200/tenders/" + good)
-                .contains("Termin składania ofert: 20.12.2026 11:00").contains("/unsubscribe?token=");
+                .contains("Termin składania ofert: 20.12.2030 11:00").contains("/unsubscribe?token=");
         assertThat((String) mail.get("list_unsubscribe"))
                 .startsWith("http://localhost:4200/api/v1/notifications/unsubscribe?token=");
 
@@ -122,14 +122,14 @@ class NotificationIntegrationTest {
         assertThat(inbox(ann, org).get("totalItems").asInt()).isEqualTo(2);
 
         // A backfill imports older notices now: published 10 days ago is not news either.
-        UUID backfilled = tender("Przebudowa mostu z archiwum", "PL", "45000000", "2026-12-22T10:00:00Z");
+        UUID backfilled = tender("Przebudowa mostu z archiwum", "PL", "45000000", "2030-12-22T10:00:00Z");
         jdbc.update("update tenders set published_at = now() - interval '10 days' where id = ?", backfilled);
         match(org, backfilled, 99);
         scanner.run();
         assertThat(inbox(ann, org).get("totalItems").asInt()).isEqualTo(2);
 
         // A profile change re-scores old tenders: that is not news (they are on the matches page).
-        UUID old = tender("Remont starej szkoły", "PL", "45000000", "2026-12-22T10:00:00Z");
+        UUID old = tender("Remont starej szkoły", "PL", "45000000", "2030-12-22T10:00:00Z");
         jdbc.update("update tenders set created_at = now() - interval '2 days' where id = ?", old);
         match(org, old, 99);
         scanner.run();
@@ -149,7 +149,7 @@ class NotificationIntegrationTest {
         Session ola = api.registerVerifyLogin(email);
         String org = org(ola);
         jdbc.update("update organizations set plan_code = 'STARTER' where id = ?::uuid", org);
-        UUID changed = tender("Dostawa mebli szkolnych", "PL", "45000000", "2026-12-15T13:00:00Z");
+        UUID changed = tender("Dostawa mebli szkolnych", "PL", "45000000", "2030-12-15T13:00:00Z");
         UUID soon = tender("Odśnieżanie dróg", "PL", "45000000", null);
         jdbc.update("update tenders set submission_deadline = now() + interval '2 days' where id = ?", soon);
         for (UUID t : new UUID[] {changed, soon}) {
@@ -160,7 +160,7 @@ class NotificationIntegrationTest {
                 insert into tender_versions (id, tender_id, version_no, change_kind, snapshot, diff, published_at,
                     created_at)
                 values (?, ?, 2, 'CHANGE', '{}',
-                        '[{"field":"submissionDeadline","old":"2026-12-08T13:00:00Z","new":"2026-12-15T13:00:00Z"},
+                        '[{"field":"submissionDeadline","old":"2030-12-08T13:00:00Z","new":"2030-12-15T13:00:00Z"},
                           {"field":"title","old":"a","new":"b"}]', now(), now() - interval '2 minutes'),
                        (?, ?, 3, 'CHANGE', '{}', '[{"field":"description","old":"a","new":"b"}]', now(),
                         now() - interval '2 minutes')
@@ -180,7 +180,7 @@ class NotificationIntegrationTest {
         String body = jdbc.queryForObject("select body_text from email_outbox where to_address = ? "
                 + "and template = 'NOTIFICATION_DIGEST'", String.class, email);
         assertThat(body).contains("ZMIANY W OBSERWOWANYCH PRZETARGACH")
-                .contains("termin składania ofert: 08.12.2026 14:00 → 15.12.2026 14:00")
+                .contains("termin składania ofert: 08.12.2030 14:00 → 15.12.2030 14:00")
                 .contains("ZBLIŻAJĄCE SIĘ TERMINY").contains("Odśnieżanie dróg");
     }
 
@@ -203,8 +203,8 @@ class NotificationIntegrationTest {
         // Only tenders added after the alert was switched on count.
         jdbc.update("update saved_searches set alert_checked_at = now() - interval '5 minutes' where id = ?::uuid",
                 id);
-        tender("Most w Brnie", "CZ", "45000000", "2026-12-30T10:00:00Z");
-        tender("Szkoła w Opolu", "PL", "45000000", "2026-12-30T10:00:00Z");
+        tender("Most w Brnie", "CZ", "45000000", "2030-12-30T10:00:00Z");
+        tender("Szkoła w Opolu", "PL", "45000000", "2030-12-30T10:00:00Z");
 
         scanner.run();
         JsonNode n = inbox(kasia, org).get("items").get(0);
@@ -220,8 +220,8 @@ class NotificationIntegrationTest {
         Session ewa = api.registerVerifyLogin("ewa-" + System.nanoTime() + "@notif.test");
         Session eve = api.registerVerifyLogin("eve-" + System.nanoTime() + "@notif.test");
         String org = org(ewa);
-        match(org, tender("Termomodernizacja szkoły", "PL", "45000000", "2026-12-20T10:00:00Z"), 90);
-        match(org, tender("Budowa przedszkola", "PL", "45000000", "2026-12-20T10:00:00Z"), 80);
+        match(org, tender("Termomodernizacja szkoły", "PL", "45000000", "2030-12-20T10:00:00Z"), 90);
+        match(org, tender("Budowa przedszkola", "PL", "45000000", "2030-12-20T10:00:00Z"), 80);
         scanner.run();
         JsonNode page = inbox(ewa, org);
         assertThat(page.get("unread").asInt()).isEqualTo(2);
@@ -249,7 +249,7 @@ class NotificationIntegrationTest {
         String email = "unsub-" + System.nanoTime() + "@notif.test";
         Session jan = api.registerVerifyLogin(email);
         String org = org(jan);
-        match(org, tender("Budowa wiaduktu", "PL", "45000000", "2026-12-20T10:00:00Z"), 95);
+        match(org, tender("Budowa wiaduktu", "PL", "45000000", "2030-12-20T10:00:00Z"), 95);
         scanner.run();
         String header = jdbc.queryForObject("select list_unsubscribe from email_outbox where to_address = ? "
                 + "and template = 'NOTIFICATION_DIGEST'", String.class, email);
@@ -274,7 +274,7 @@ class NotificationIntegrationTest {
                 .andExpect(jsonPath("$.preferences[2].emailFrequency").value("OFF"))
                 .andExpect(jsonPath("$.preferences[0].inApp").value(true));
         // New notifications still appear in the app, but no e-mail is sent.
-        match(org, tender("Budowa ronda", "PL", "45000000", "2026-12-20T10:00:00Z"), 95);
+        match(org, tender("Budowa ronda", "PL", "45000000", "2030-12-20T10:00:00Z"), 95);
         jdbc.update("delete from notification_digests where user_id = ?::uuid", jan.userId());
         scanner.run();
         assertThat(inbox(jan, org).get("totalItems").asInt()).isEqualTo(2);
@@ -288,7 +288,7 @@ class NotificationIntegrationTest {
         Session piotr = api.registerVerifyLogin(email);
         String org = org(piotr);
         jdbc.update("update users set email_verified_at = null where email = ?", email);
-        match(org, tender("Budowa parkingu", "PL", "45000000", "2026-12-20T10:00:00Z"), 92);
+        match(org, tender("Budowa parkingu", "PL", "45000000", "2030-12-20T10:00:00Z"), 92);
         scanner.run();
         assertThat(inbox(piotr, org).get("totalItems").asInt()).isEqualTo(1);
         assertThat(jdbc.queryForObject("select count(*) from email_outbox where to_address = ? "

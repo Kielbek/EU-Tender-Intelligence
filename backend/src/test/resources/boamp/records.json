@@ -1,0 +1,419 @@
+{
+ "contractNotice": {
+  "idweb": "26-125479",
+  "id": "26_125479",
+  "contractfolderid": null,
+  "objet": "Fourniture et livraison de livres destinés à la remise des prix 2027 et aux enseignants, pour la Caisse des écoles",
+  "filename": "26-125479",
+  "famille": "FNS",
+  "code_departement": [
+   "13"
+  ],
+  "code_departement_prestation": null,
+  "famille_libelle": "Marchés entre 90 k€ et seuils européens",
+  "dateparution": "2026-12-29",
+  "datefindiffusion": "2027-01-28",
+  "datelimitereponse": "2027-01-19T12:00:00+00:00",
+  "nomacheteur": "Caisse des Ecoles de Marseille (13)",
+  "titulaire": null,
+  "perimetre": "FNSimple",
+  "type_procedure": "OUVERT",
+  "soustype_procedure": null,
+  "procedure_libelle": "Procédure Ouverte",
+  "procedure_categorise": "OUVERT/",
+  "nature": "APPEL_OFFRE",
+  "sousnature": null,
+  "nature_libelle": "Avis de marché",
+  "sousnature_libelle": null,
+  "nature_categorise": "appeloffre/standard",
+  "nature_categorise_libelle": "Avis de marché/",
+  "criteres": null,
+  "marche_public_simplifie": null,
+  "marche_public_simplifie_label": null,
+  "etat": "INITIAL",
+  "descripteur_code": [
+   "184"
+  ],
+  "dc": [
+   "184"
+  ],
+  "descripteur_libelle": [
+   "Livres"
+  ],
+  "type_marche": [
+   "FOURNITURES"
+  ],
+  "type_marche_facette": [
+   "Fournitures"
+  ],
+  "type_avis": [
+   "5",
+   "1"
+  ],
+  "annonce_lie": null,
+  "annonces_anterieures": null,
+  "source_schema": "3.2.5",
+  "gestion": "{\"REFERENCE\": {\"IDWEB\": \"26-125479\", \"TYPE_AVIS\": {\"FAMILLE\": {\"FNS\": \"\"}, \"PERIMETRE\": {\"FNSimple\": \"\"}, \"NATURE\": {\"APPEL_OFFRE\": \"\"}, \"STATUT\": {\"INITIAL\": \"\"}}}, \"INDEXATION\": {\"SCHEMA\": \"3.2.5\", \"NOMORGANISME\": \"Caisse des Ecoles de Marseille (13)\", \"TYPE_PROCEDURE\": {\"OUVERT\": \"\"}, \"DATE_PUBLICATION\": \"2026-12-29\", \"DATE_LIMITE_REPONSE\": \"2027-01-19T12:00:00\", \"DATE_FIN_DIFFUSION\": \"2027-01-28\", \"DESCRIPTEURS\": {\"DESCRIPTEUR\": {\"CODE\": \"184\", \"LIBELLE\": \"Livres\"}}, \"NATURE_MARCHE\": {\"FOURNITURES\": \"\"}, \"DEP_PUBLICATION\": \"13\", \"RESUME_OBJET\": \"Fourniture et livraison de livres destinés à la remise des prix 2027 et aux enseignants, pour la Caisse des écoles\"}}",
+  "donnees": "{\"FNSimple\": {\"organisme\": {\"nomOfficiel\": \"Caisse des Ecoles de Marseille (13)\", \"typeIdentificationNational\": {\"siret\": \"\"}, \"codeIdentificationNational\": \"26130235000036\", \"ville\": \"Marseille cedex 20\", \"cp\": \"13233\", \"grpCommandes\": {\"non\": \"\"}}, \"initial\": {\"communication\": {\"urlProfilAch\": \"https://www.marches-securises.fr\", \"docSecurite\": {\"oui\": \"\"}, \"urlSecurite\": {\"non\": \"\"}, \"nomContact\": \"Sylvie MAS\", \"adresseMailContact\": \"symas@marseille.fr\", \"telContact\": \"+33 663575440\"}, \"procedure\": {\"procedureAdapteeO\": \"\", \"capaciteExercice\": \"Une Lettre de candidature dûment remplie et comprenant la déclaration sur l'honneur justifiant qu'il n'entre dans aucun des cas d'interdiction de soumissionner obligatoires prévus aux articles L2141-1 à 11 du Code de la commande publique\", \"capaciteEcoFin\": \"Déclaration concernant le chiffre d'affaires global et le chiffre d'affaires du domaine d'activité faisant l'objet du marché, réalisés au cours des trois derniers exercices disponibles.\", \"capaciteTech\": \"Présentation d'une liste des principales fournitures fournis au cours des trois dernières années, indiquant le montant, la date et le destinataire public ou privé. Les prestations de services sont prouvées par des attestations du destinataire, ou, à défaut, par une déclaration de l'opérateur économique\", \"techAchat\": {\"autres\": \"\"}, \"dateReceptionOffres\": \"2027-01-19T12:00:00\", \"presOffres\": {\"interdite\": \"\"}, \"nbCandidatReduit\": {\"non\": \"\"}, \"attributionSansNegociation\": {\"oui\": \"\"}, \"variantes\": {\"non\": \"\"}}, \"natureMarche\": {\"intitule\": \"Fourniture et livraison de livres destinés à la remise des prix 2027 et aux enseignants, pour la Caisse des écoles\", \"codeCPV\": {\"objetPrincipal\": {\"classPrincipale\": \"22113000\"}}, \"natureMarche\": {\"fournitures\": \"\"}, \"lieuExecution\": \"marseille\", \"dureeMois\": \"15\", \"valeurEstimee\": {\"@devise\": \"EUR\", \"fourchette\": \"\"}, \"tranches\": {\"non\": \"\"}, \"reservationMarche\": {\"non\": \"\"}, \"lotsMarche\": {\"oui\": \"\"}}, \"lots\": {\"lot\": [{\"description\": \"Fourniture et la livraison de livres comportant un éditorial\", \"codeCPV\": {\"objetPrincipal\": {\"classPrincipale\": \"22113000\"}}, \"lieuExecutionLivraison\": \"marseille\"}, {\"description\": \"Fourniture et livraison de livres dans le cadre de l’offre éducative\", \"codeCPV\": {\"objetPrincipal\": {\"classPrincipale\": \"22113000\"}}, \"lieuExecutionLivraison\": \"Marseille\"}]}, \"informComplementaire\": {\"non\": \"\"}}}}",
+  "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-125479"
+ },
+ "correction": {
+  "idweb": "26-125371",
+  "id": "26_125371",
+  "contractfolderid": null,
+  "objet": "Fourniture et livraison de livres destinés à la remise des prix 2027 et aux enseignants, pour la Caisse des écoles",
+  "filename": "26-125371",
+  "famille": "FNS",
+  "code_departement": [
+   "13"
+  ],
+  "code_departement_prestation": null,
+  "famille_libelle": "Marchés entre 90 k€ et seuils européens",
+  "dateparution": "2026-12-30",
+  "datefindiffusion": "2027-02-05",
+  "datelimitereponse": null,
+  "nomacheteur": "Caisse des Ecoles de Marseille (13)",
+  "titulaire": null,
+  "perimetre": "FNSimple",
+  "type_procedure": null,
+  "soustype_procedure": null,
+  "procedure_libelle": "Procédure NC",
+  "procedure_categorise": "/",
+  "nature": "RECTIFICATIF",
+  "sousnature": null,
+  "nature_libelle": "Rectificatif",
+  "sousnature_libelle": "Rectificatif",
+  "nature_categorise": "rectificatif/standard",
+  "nature_categorise_libelle": "Rectificatif/",
+  "criteres": null,
+  "marche_public_simplifie": null,
+  "marche_public_simplifie_label": null,
+  "etat": "RECTIFICATIF",
+  "descripteur_code": [
+   "33"
+  ],
+  "dc": [
+   "33"
+  ],
+  "descripteur_libelle": [
+   "Bâtiment"
+  ],
+  "type_marche": [
+   "FOURNITURES"
+  ],
+  "type_marche_facette": [
+   "Travaux"
+  ],
+  "type_avis": null,
+  "annonce_lie": [
+   "26-125479"
+  ],
+  "annonces_anterieures": null,
+  "source_schema": "3.2.5",
+  "gestion": "{\"REFERENCE\": {\"IDWEB\": \"26-125371\", \"TYPE_AVIS\": {\"FAMILLE\": {\"FNS\": \"\"}, \"PERIMETRE\": {\"FNSimple\": \"\"}, \"NATURE\": {\"RECTIFICATIF\": \"\"}, \"STATUT\": {\"RECTIFICATIF\": \"\"}}, \"ANNONCE_ANTERIEUR\": {\"IDWEB\": \"26-120181\"}}, \"INDEXATION\": {\"SCHEMA\": \"3.2.5\", \"NOMORGANISME\": \"Perpignan Méditerranée Métropole Communauté Urbaine\", \"DATE_PUBLICATION\": \"2026-12-29\", \"DATE_FIN_DIFFUSION\": \"2027-02-05\", \"DESCRIPTEURS\": {\"DESCRIPTEUR\": {\"CODE\": \"33\", \"LIBELLE\": \"Bâtiment\"}}, \"NATURE_MARCHE\": {\"TRAVAUX\": \"\"}, \"DEP_PUBLICATION\": \"66\", \"RESUME_OBJET\": \"Réaménagement d'un local en Maison du vélo au 4 rue de la Cloche d'Or sur la commune de Perpignan - Relance n°1 des lots n°3 et 5 issus du marché n°2025074\"}}",
+  "donnees": "{\"FNSimple\": {\"organisme\": {\"nomOfficiel\": \"Perpignan Méditerranée Métropole Communauté Urbaine\", \"typeIdentificationNational\": {\"siret\": \"\"}, \"codeIdentificationNational\": \"20002718300033\", \"ville\": \"Perpignan\", \"cp\": \"66006\", \"grpCommandes\": {\"non\": \"\"}}, \"rectificatif\": {\"avisInitial\": {\"idWeb\": \"26-120181\"}, \"natureMarche\": {\"intitule\": \"Réaménagement d'un local en Maison du vélo au 4 rue de la Cloche d'Or sur la commune de Perpignan - Relance n°1 des lots n°3 et 5 issus du marché n°2025074\", \"codeCPV\": {\"objetPrincipal\": {\"classPrincipale\": \"45421150\"}}, \"natureMarche\": {\"travaux\": \"\"}, \"description\": \"Il s'agit de la relance n°1 des lot n°3 et n°5 issus du marché de travaux n°2025074. Cette relance fait suite à une résiliation des lots précités pour motif d'intérêt général. Cette consultation comporte des conditions d'exécution à caractère environnemental\", \"criteresAttrib\": \"Valeur technique : 40%\\nValeur environnementale : 15%\\nPrix des prestations : 45%\"}, \"infosRectif\": \"Rubrique : Date et heure limites de réception des plis, Au lieu de 15/01/2027 à 12h00, lire 05/02/2027 à 12h00\"}}}",
+  "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-125371"
+ },
+ "award": {
+  "idweb": "26-125384",
+  "id": "26_125384",
+  "contractfolderid": null,
+  "objet": "Marché relatif à des travaux d'aménagement et d'électricité sur le futur site France Travail de Persan",
+  "filename": "26-125384",
+  "famille": "MAPA",
+  "code_departement": [
+   "95",
+   "77",
+   "75",
+   "91",
+   "92",
+   "93",
+   "60",
+   "94",
+   "78"
+  ],
+  "code_departement_prestation": null,
+  "famille_libelle": "Marchés <90 k€ (MAPA)",
+  "dateparution": "2026-12-29",
+  "datefindiffusion": "2027-02-28",
+  "datelimitereponse": null,
+  "nomacheteur": "FRANCE TRAVAIL - IdF",
+  "titulaire": [
+   "ACO AMENAGEMENT",
+   "EBGI"
+  ],
+  "perimetre": "MAPA",
+  "type_procedure": "PROCEDURE_ADAPTE",
+  "soustype_procedure": null,
+  "procedure_libelle": "Procédure Adaptée",
+  "procedure_categorise": "PROCEDURE_ADAPTE/",
+  "nature": "ATTRIBUTION",
+  "sousnature": null,
+  "nature_libelle": "Résultat de marché",
+  "sousnature_libelle": null,
+  "nature_categorise": "attribution/standard",
+  "nature_categorise_libelle": "Résultat de marché/",
+  "criteres": [
+   "sociaux",
+   "environnementaux"
+  ],
+  "marche_public_simplifie": null,
+  "marche_public_simplifie_label": null,
+  "etat": "INITIAL",
+  "descripteur_code": [
+   "105",
+   "63"
+  ],
+  "dc": [
+   "105",
+   "63"
+  ],
+  "descripteur_libelle": [
+   "Electricité (travaux)",
+   "Cloison, faux plafond"
+  ],
+  "type_marche": null,
+  "type_marche_facette": null,
+  "type_avis": [
+   "10",
+   "6"
+  ],
+  "annonce_lie": [
+   "26-89686"
+  ],
+  "annonces_anterieures": null,
+  "source_schema": "3.2.5",
+  "gestion": "{\"REFERENCE\": {\"IDWEB\": \"26-125384\", \"TYPE_AVIS\": {\"FAMILLE\": {\"MAPA\": \"\"}, \"PERIMETRE\": {\"MAPA\": \"\"}, \"NATURE\": {\"ATTRIBUTION\": \"\"}, \"STATUT\": {\"INITIAL\": \"\"}}, \"ANNONCE_ANTERIEUR\": {\"IDWEB\": \"26-89686\"}}, \"INDEXATION\": {\"SCHEMA\": \"3.2.5\", \"NOMORGANISME\": \"FRANCE TRAVAIL - IdF\", \"TITULAIRES\": {\"DENOMINATION\": [\"ACO AMENAGEMENT\", \"EBGI\"]}, \"TYPE_PROCEDURE\": {\"PROCEDURE_ADAPTE\": \"\"}, \"DATE_PUBLICATION\": \"2026-12-29\", \"DATE_FIN_DIFFUSION\": \"2027-02-28\", \"DESCRIPTEURS\": {\"DESCRIPTEUR\": [{\"CODE\": \"105\", \"LIBELLE\": \"Electricité (travaux)\"}, {\"CODE\": \"63\", \"LIBELLE\": \"Cloison, faux plafond\"}]}, \"NATURE_MARCHE\": \"\", \"CRITERES_SOCIAUX_ENV\": {\"SOCIAUX\": \"\", \"ENVIRONNEMENTAUX\": \"\"}, \"DEP_PUBLICATION\": [\"95\", \"77\", \"75\", \"91\", \"92\", \"93\", \"60\", \"94\", \"78\"], \"RESUME_OBJET\": \"Marché relatif à des travaux d'aménagement et d'électricité sur le futur site France Travail de Persan\"}}",
+  "donnees": "{\"MAPA\": {\"organisme\": {\"correspondantPRM\": {\"civilite\": \"MME\", \"nom\": \"BOULANGER\", \"pren\": \"Emeline\", \"fonc\": \"ACHETEUR\"}, \"acheteurPublic\": \"FRANCE TRAVAIL - IdF\", \"adr\": {\"voie\": {\"num\": \"15\", \"typevoie\": \"RUE\", \"nomvoie\": \"HENRI ROL TANGUY\"}, \"cp\": \"93100\", \"ville\": \"MONTREUIL\"}, \"coord\": {\"mel\": \"emeline.boulanger@francetravail.fr\"}, \"urlProfilAcheteur\": \"https://www.marches-publics.gouv.fr/entreprise\", \"classificationOrganisme\": \"5\"}, \"attribution\": {\"avisInitial\": {\"idWeb\": \"26-89686\", \"datePublication\": \"2026-09-16\"}, \"descriptionReduite\": {\"objet\": \"Marché relatif à des travaux d'aménagement et d'électricité sur le futur site France Travail de Persan\"}, \"criteresAttribution\": {\"criterePondere\": [{\"criterePCT\": \"60\", \"critere\": \"PRIX\"}, {\"criterePCT\": \"40\", \"critere\": \"TECHNIQUE\"}]}, \"procedure\": {\"procedureAdaptee\": \"\"}, \"attribution\": {\"lotMarche\": [{\"numLot\": \"1\", \"description\": \"AMENAGEMENT\", \"resultat\": {\"attribue\": {\"titulaire\": {\"PersonnePhysique\": {\"civilite\": \"M\", \"nom\": \"IBRAKOVIC\", \"pren\": \"ALEXANDRE\", \"fonc\": \"GERANT\"}, \"PersonneMorale\": \"ACO AMENAGEMENT\", \"adr\": {\"voie\": {\"num\": \"70\", \"typevoie\": \"RUE\", \"nomvoie\": \"MORTRY\"}, \"cp\": \"77390\", \"ville\": \"GUIGNES\"}, \"coord\": {\"tel\": \"0000000000\", \"fax\": \"0000000000\", \"poste\": \"ACO AMENAGEMENT\", \"mel\": \"aco.amenagement@gmail.com\", \"url\": \"https://a\"}}, \"montantIndefini\": \"\"}}}, {\"numLot\": \"2\", \"description\": \"ELECTRICITE\", \"resultat\": {\"attribue\": {\"titulaire\": {\"PersonnePhysique\": {\"civilite\": \"M\", \"nom\": \"VIEVILLE\", \"pren\": \"PASCAL\", \"fonc\": \"PRESIDENT\"}, \"PersonneMorale\": \"EBGI\", \"adr\": {\"voie\": {\"num\": \"100\", \"typevoie\": \"RUE\", \"nomvoie\": \"EDOUARD VAILLANT\"}, \"cp\": \"92300\", \"ville\": \"LEVALLOIS PERRET\"}, \"coord\": {\"tel\": \"0000000000\", \"fax\": \"0000000000\", \"poste\": \"EBGI\", \"mel\": \"ebgi@wanadoo.fr\", \"url\": \"https://e\"}}, \"montantIndefini\": \"\"}}}]}, \"autresInformations\": {\"dateAttribution\": \"2026-12-01\", \"nbOffresRecues\": \"0\"}}}}",
+  "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-125384"
+ },
+ "mapaNotice": {
+  "idweb": "26-125419",
+  "id": "26_125419",
+  "contractfolderid": null,
+  "objet": "Maîtrise d'oeuvre pour la réhabilitation de la surpression d'eau potable de Marigny",
+  "filename": "26-125419",
+  "famille": "MAPA",
+  "code_departement": [
+   "50"
+  ],
+  "code_departement_prestation": null,
+  "famille_libelle": "Marchés <90 k€ (MAPA)",
+  "dateparution": "2026-12-29",
+  "datefindiffusion": "2027-02-03",
+  "datelimitereponse": "2027-02-03T12:00:00+00:00",
+  "nomacheteur": "Saint-Lô Agglo",
+  "titulaire": null,
+  "perimetre": "MAPA",
+  "type_procedure": "PROCEDURE_ADAPTE",
+  "soustype_procedure": null,
+  "procedure_libelle": "Procédure Adaptée",
+  "procedure_categorise": "PROCEDURE_ADAPTE/",
+  "nature": "APPEL_OFFRE",
+  "sousnature": null,
+  "nature_libelle": "Avis de marché",
+  "sousnature_libelle": null,
+  "nature_categorise": "appeloffre/standard",
+  "nature_categorise_libelle": "Avis de marché/",
+  "criteres": [
+   "environnementaux"
+  ],
+  "marche_public_simplifie": null,
+  "marche_public_simplifie_label": null,
+  "etat": "INITIAL",
+  "descripteur_code": [
+   "197"
+  ],
+  "dc": [
+   "197"
+  ],
+  "descripteur_libelle": [
+   "Maîtrise d'oeuvre"
+  ],
+  "type_marche": [
+   "SERVICES"
+  ],
+  "type_marche_facette": [
+   "Services"
+  ],
+  "type_avis": [
+   "5",
+   "1"
+  ],
+  "annonce_lie": null,
+  "annonces_anterieures": null,
+  "source_schema": "3.2.5",
+  "gestion": "{\"REFERENCE\": {\"IDWEB\": \"26-125419\", \"TYPE_AVIS\": {\"FAMILLE\": {\"MAPA\": \"\"}, \"PERIMETRE\": {\"MAPA\": \"\"}, \"NATURE\": {\"APPEL_OFFRE\": \"\"}, \"STATUT\": {\"INITIAL\": \"\"}}}, \"INDEXATION\": {\"SCHEMA\": \"3.2.5\", \"NOMORGANISME\": \"Saint-Lô Agglo\", \"TYPE_PROCEDURE\": {\"PROCEDURE_ADAPTE\": \"\"}, \"DATE_PUBLICATION\": \"2026-12-29\", \"DATE_LIMITE_REPONSE\": \"2027-02-03T12:00:00\", \"DATE_FIN_DIFFUSION\": \"2027-02-03\", \"DESCRIPTEURS\": {\"DESCRIPTEUR\": {\"CODE\": \"197\", \"LIBELLE\": \"Maîtrise d'oeuvre\"}}, \"NATURE_MARCHE\": {\"SERVICES\": \"\"}, \"CRITERES_SOCIAUX_ENV\": {\"ENVIRONNEMENTAUX\": \"\"}, \"DEP_PUBLICATION\": \"50\", \"RESUME_OBJET\": \"Maîtrise d'oeuvre pour la réhabilitation de la surpression d'eau potable de Marigny\"}}",
+  "donnees": "{\"MAPA\": {\"organisme\": {\"correspondantPRM\": {\"nom\": \"LEMAZURIER\", \"pren\": \"Fabrice\", \"fonc\": \"Président\"}, \"acheteurPublic\": \"Saint-Lô Agglo\", \"adr\": {\"voie\": {\"nomvoie\": \"70 rue du Neufbourg, CS 43708\"}, \"cp\": \"50008\", \"ville\": \"SAINT LO\"}, \"coord\": {\"tel\": \"0214290037\", \"mel\": \"service.marches@saint-lo-agglo.fr\", \"url\": \"http://www.saint-lo-agglo.fr\"}, \"classificationOrganisme\": \"6\"}, \"initial\": {\"natureMarche\": {\"services\": \"\"}, \"description\": {\"objet\": \"Maîtrise d'oeuvre pour la réhabilitation de la surpression d'eau potable de Marigny\", \"lieuExecutionLivraison\": {\"voie\": {\"nomvoie\": \"FR - FRANCE\"}}}, \"caracteristiques\": {\"principales\": \"Maîtrise d'oeuvre pour la réhabilitation de la surpression d'eau potable de Marigny\"}, \"duree\": {\"nbMois\": \"24\"}, \"conditions\": {\"euro\": \"\", \"langue\": {\"langEC\": \"fr\"}}, \"justifications\": {\"justificationAutre\": \"Renvoi au règlement de la consultation\"}, \"criteres\": {\"critereCDC\": \"\"}, \"procedure\": {\"procedureAdaptee\": \"\"}, \"delais\": {\"receptionOffres\": \"2027-02-03T12:00:00\", \"validite\": {\"nbJours\": \"120\"}}, \"renseignements\": {\"idMarche\": \"2026PAM0070\", \"rensgComplt\": \"Les dépôts de plis doivent être impérativement remis par voie dématérialisée.\\nCette consultation bénéficie du Service DUME.\\nPour retrouver cet avis intégral, accéder au DCE, poser des questions à l'acheteur, déposer un pli, allez sur https://www.marches-publics.info\\nCode NUTS : FR\\nInstance chargée des procédures de recours : Tribunal administratif de Caen, 3, rue Arthur Leduc, BP 25086\\n14050 CaenCedex 4\\nTél : 0231707272 Fax : 0231524217Mel : greffe.ta-caen@juradm.fr\\nPrécisions concernant le(s) délai(s) d'introduction des recours : Cf. le greffe du Tribunal Administratif à l'adresse ci-dessus.\\nVisite fortement recommandée (Cf. contrat - Conditions de consultation)\"}, \"adressesComplt\": {\"admOuTech\": {\"adm\": {\"PersonneMorale\": \"Saint-Lo agglo\", \"adr\": {\"voie\": {\"nomvoie\": \"70 rue du Neufbourg, CS 43708\"}, \"cp\": \"50008\", \"ville\": \"SAINT LO CEDEX\"}, \"coord\": {\"tel\": \"0214290000\", \"mel\": \"service.marches@saint-lo-agglo.fr\", \"url\": \"https://www.marches-publics.info\"}}}, \"rensComplementaires\": {\"PersonneMorale\": \"Saint-Lo agglo\", \"adr\": {\"voie\": {\"nomvoie\": \"70 rue du Neufbourg, CS 43708\"}, \"cp\": \"50008\", \"ville\": \"SAINT LO CEDEX\"}, \"coord\": {\"tel\": \"0214290000\", \"mel\": \"service.marches@saint-lo-agglo.fr\", \"url\": \"https://www.marches-publics.info\"}}}, \"marcheUnique\": \"\", \"infosSup\": \"\\n       \"}}}",
+  "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-125419"
+ },
+ "dspNotice": {
+  "idweb": "26-125552",
+  "id": "26_125552",
+  "contractfolderid": null,
+  "objet": "Mise à disposition et exploitation d’une solution de restauration connectée par équipements réfrigérés pour la CCI région Hauts-de-France",
+  "filename": "26-125552",
+  "famille": "DSP",
+  "code_departement": [
+   "59"
+  ],
+  "code_departement_prestation": null,
+  "famille_libelle": "Délégation de service public",
+  "dateparution": "2026-12-29",
+  "datefindiffusion": "2027-01-13",
+  "datelimitereponse": "2027-01-12T12:00:00+00:00",
+  "nomacheteur": "CHAMBRE DE COMMERCE ET D'INDUSTRIE DE REGION HAUTS-DE-FRANCE",
+  "titulaire": null,
+  "perimetre": "DSP",
+  "type_procedure": "DSP",
+  "soustype_procedure": null,
+  "procedure_libelle": "Procédure NC",
+  "procedure_categorise": "DSP/",
+  "nature": "APPEL_OFFRE",
+  "sousnature": null,
+  "nature_libelle": "Avis de marché",
+  "sousnature_libelle": null,
+  "nature_categorise": "appeloffre/standard",
+  "nature_categorise_libelle": "Avis de marché/",
+  "criteres": null,
+  "marche_public_simplifie": null,
+  "marche_public_simplifie_label": null,
+  "etat": "INITIAL",
+  "descripteur_code": [
+   "304"
+  ],
+  "dc": [
+   "304"
+  ],
+  "descripteur_libelle": [
+   "Repas, traiteur"
+  ],
+  "type_marche": [
+   "SERVICES"
+  ],
+  "type_marche_facette": [
+   "Services"
+  ],
+  "type_avis": [
+   "5",
+   "1",
+   "2"
+  ],
+  "annonce_lie": null,
+  "annonces_anterieures": null,
+  "source_schema": "3.2.5",
+  "gestion": "{\"REFERENCE\": {\"IDWEB\": \"26-125552\", \"TYPE_AVIS\": {\"FAMILLE\": {\"DSP\": \"\"}, \"PERIMETRE\": {\"DSP\": \"\"}, \"NATURE\": {\"APPEL_OFFRE\": \"\"}, \"STATUT\": {\"INITIAL\": \"\"}}}, \"INDEXATION\": {\"SCHEMA\": \"3.2.5\", \"NOMORGANISME\": \"CHAMBRE DE COMMERCE ET D'INDUSTRIE DE REGION HAUTS-DE-FRANCE\", \"TYPE_PROCEDURE\": {\"DSP\": \"\"}, \"DATE_PUBLICATION\": \"2026-12-29\", \"DATE_LIMITE_REPONSE\": \"2027-01-12T12:00:00\", \"DATE_FIN_DIFFUSION\": \"2027-01-13\", \"DESCRIPTEURS\": {\"DESCRIPTEUR\": {\"CODE\": \"304\", \"LIBELLE\": \"Repas, traiteur\"}}, \"NATURE_MARCHE\": {\"SERVICES\": \"\"}, \"DEP_PUBLICATION\": \"59\", \"RESUME_OBJET\": \"Mise à disposition et exploitation d’une solution de restauration connectée par équipements réfrigérés pour la CCI région Hauts-de-France\"}}",
+  "donnees": "{\"DSP\": {\"organisme\": {\"PersonnePhysique\": {\"nom\": \"Régie Technique\"}, \"acheteurPublic\": \"CHAMBRE DE COMMERCE ET D'INDUSTRIE DE REGION HAUTS-DE-FRANCE\", \"adr\": {\"voie\": {\"nomvoie\": \"299 boulevard de leeds cs 90028\"}, \"cp\": \"59031\", \"ville\": \"LILLE\"}, \"coord\": {\"tel\": \"0320637979\", \"mel\": \"regietechnique@hautsdefrance.cci.fr\", \"url\": \"https://hautsdefrance.cci.fr/\"}, \"pointDeContact\": \"régie technique CCI de région Hauts-de-France\", \"urlProfilAcheteur\": \"https://www.marches-publics.gouv.fr/\", \"activitesOrganisme\": {\"activites\": {\"affairesEcoFi\": \"\"}}, \"classificationOrganismeJOUE\": \"5\", \"codeNUTS\": \"FRE\"}, \"initial\": {\"communication\": {\"documentMarche\": {\"accesComplet\": \"\", \"urlDocument\": \"https://www.marches-publics.gouv.fr/\"}, \"infosCompl\": {\"adresseContact\": \"\"}, \"participation\": {\"urlParticipation\": \"https://www.marches-publics.gouv.fr/\", \"adresseContact\": \"\"}}, \"descriptionMarche\": {\"titreMarche\": \"Mise à disposition et exploitation d’une solution de restauration connectée par équipements réfrigérés pour la CCI région Hauts-de-France\", \"numeroReference\": \"CCIR-PATRI-2026-83\", \"CPV\": {\"objetPrincipal\": {\"classPrincipale\": \"55320000\"}}, \"natureMarche\": {\"services\": \"\"}, \"description\": \"Mise à disposition et exploitation d’une solution de restauration connectée par équipements réfrigérés pour la CCI région Hauts-de-France\", \"estimationValeurTotal\": {\"@devise\": \"EUR\", \"valeur\": \"40000\"}, \"divisibleLotNon\": \"\", \"lot\": {\"CPV\": {\"objetComplementaire\": {\"classPrincipale\": \"55320000\"}}, \"lieuCodeNUTS\": {\"codeNUTS\": \"FRE11\"}, \"lieuExecutionLivraison\": \"CCI de région Hauts-de-France, Sise, 299 Boulevard de Leeds, CS 90028, 59031 Lille Cedex\", \"description\": \"La consultation porte sur l’installation, la mise en service et l’exploitation, sur le site de la CCI région Hauts-de-France (299 boulevard de Leeds à Lille), d’une solution autonome de restauration connectée comprenant des modules réfrigérés, un dispositif de commande et de paiement et, le cas échéant, un distributeur automatique.\\nLe titulaire assure à ses frais l’installation, l’approvisionnement, la rotation des produits, l’hygiène, la maintenance, l’assistance aux utilisateurs et le retrait des équipements. Les produits sont vendus directement par le titulaire aux utilisateurs. La CCI ne verse aucune rémunération au titulaire et ne garantit aucun chiffre d’affaires, volume de ventes ou niveau de fréquentation. Elle met à disposition l’emplacement et les fluides strictement nécessaires au fonctionnement des équipements, sans facturation distincte.\", \"criteres\": {\"critereDoc\": \"\"}, \"estimationValeur\": {\"@devise\": \"EUR\", \"valeur\": \"40000\"}, \"dureeLot\": {\"nbMois\": \"24\"}, \"infosComplementaires\": \"Nature : concession de services avec transfert du risque d'exploitation ; rémunération du concessionnaire par les ventes directes aux utilisateurs, sans paiement ni chiffre d'affaires garanti par la CCI.\\nDurée : 24 mois à compter de la notification, installation comprise, sans reconduction.\\nLots : un contrat unique, non alloti. Variantes : non autorisées. Prestations supplémentaires éventuelles : aucune.\\nVisite : facultative, sur rendez-vous auprès de Gilles BOONE, regietechnique@hautsdefrance.cci.fr ; aucune attestation de visite obligatoire.\\nEléments à remettre au titre de la candidature et de l'offre : Conférer article 4 du règlement de consultation\\nCritères d'attribution : Conférer article 6 du règlement de la consultation\\nModalités de remise de l'offre : Conférer article 5 du règlement de consultation\"}}, \"situation\": {\"situationPropre\": \"Conférer article 4 règlement de consultation\", \"capaEcoFiDoc\": {\"oui\": \"\"}, \"capaTechDoc\": {\"oui\": \"\"}, \"marcheReserve\": {\"marcheReserveNON\": \"\"}}, \"AMP\": {\"oui\": \"\"}, \"renseignementsAdm\": {\"receptionInteret\": \"2027-01-12T12:00:00\", \"langue\": {\"langEC\": \"fr\"}}, \"renseignementsCompl\": {\"recurrentNon\": \"\", \"webCommande\": {\"non\": \"\"}, \"webFacturation\": {\"non\": \"\"}, \"webPaiement\": {\"oui\": \"\"}, \"introductionRecoursPrecisions\": \"Conférer article 7 du règlement de consultation\"}, \"infoCompl\": \"Contact : Pour tout renseignement complémentaire, les candidats peuvent adresser leurs demandes à l'adresse générique de la Régie Technique : regietechnique@hautsdefrance.cci.fr\\nDossier de consultation des entreprises disponible sur : https://www.marches-publics.gouv.fr/ via la référence : CCIR-PATRI-2026-83\\nContrairement à ce qui est indiqué à l'article 1.3 du présent avis de publicité (phrase imposée par l'avis), les offres ne pourront pas être remises depuis le profil acheteur. Les modalités de remise des offres sont inscrites à l'article 5 du règlement de consultation.\"}}}",
+  "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-125552"
+ },
+ "orphanCorrection": {
+  "idweb": "26-125337",
+  "id": "26_125337",
+  "contractfolderid": null,
+  "objet": "REALISATION DE L’ETUDE DE DANGERS DU BARRAGE DE DZOUMOGNÉ",
+  "filename": "26-125337",
+  "famille": "MAPA",
+  "code_departement": [
+   "976"
+  ],
+  "code_departement_prestation": null,
+  "famille_libelle": "Marchés <90 k€ (MAPA)",
+  "dateparution": "2026-12-29",
+  "datefindiffusion": "2027-01-28",
+  "datelimitereponse": null,
+  "nomacheteur": "Les Eaux de Mayotte (976)",
+  "titulaire": null,
+  "perimetre": "MAPA",
+  "type_procedure": "PROCEDURE_ADAPTE",
+  "soustype_procedure": null,
+  "procedure_libelle": "Procédure Adaptée",
+  "procedure_categorise": "PROCEDURE_ADAPTE/",
+  "nature": "RECTIFICATIF",
+  "sousnature": null,
+  "nature_libelle": "Rectificatif",
+  "sousnature_libelle": "Rectificatif",
+  "nature_categorise": "rectificatif/standard",
+  "nature_categorise_libelle": "Rectificatif/",
+  "criteres": null,
+  "marche_public_simplifie": null,
+  "marche_public_simplifie_label": null,
+  "etat": "RECTIFICATIF",
+  "descripteur_code": [
+   "31"
+  ],
+  "dc": [
+   "31"
+  ],
+  "descripteur_libelle": [
+   "Barrage"
+  ],
+  "type_marche": null,
+  "type_marche_facette": null,
+  "type_avis": null,
+  "annonce_lie": [
+   "26-123781"
+  ],
+  "annonces_anterieures": null,
+  "source_schema": "3.2.5",
+  "gestion": "{\"REFERENCE\": {\"IDWEB\": \"26-125337\", \"TYPE_AVIS\": {\"FAMILLE\": {\"MAPA\": \"\"}, \"PERIMETRE\": {\"MAPA\": \"\"}, \"NATURE\": {\"RECTIFICATIF\": \"\"}, \"STATUT\": {\"RECTIFICATIF\": \"\"}}, \"ANNONCE_ANTERIEUR\": {\"IDWEB\": \"26-123781\"}}, \"INDEXATION\": {\"SCHEMA\": \"3.2.5\", \"NOMORGANISME\": \"Les Eaux de Mayotte (976)\", \"TYPE_PROCEDURE\": {\"PROCEDURE_ADAPTE\": \"\"}, \"DATE_PUBLICATION\": \"2026-12-29\", \"DATE_FIN_DIFFUSION\": \"2027-01-28\", \"DESCRIPTEURS\": {\"DESCRIPTEUR\": {\"CODE\": \"31\", \"LIBELLE\": \"Barrage\"}}, \"NATURE_MARCHE\": \"\", \"DEP_PUBLICATION\": \"976\", \"RESUME_OBJET\": \"REALISATION DE L’ETUDE DE DANGERS DU BARRAGE DE DZOUMOGNÉ\"}}",
+  "donnees": "{\"MAPA\": {\"organisme\": {\"correspondantPRM\": {\"nom\": \"Monsieur, Saïd, Maanrifa IBRAHIMA, le Président\"}, \"acheteurPublic\": \"Les Eaux de Mayotte (976)\", \"adr\": {\"voie\": {\"nomvoie\": \"ZI KAWENI BP 289\"}, \"cp\": \"97600\", \"ville\": \"Mamoudzou\"}, \"coord\": {\"tel\": \"+33 269621111\", \"mel\": \"zaharia.toilibou@eauxdemayotte.yt\"}}, \"rectificatif\": {\"avisInitial\": {\"idWeb\": \"26-123781\"}, \"description\": {\"objet\": \"REALISATION DE L'ETUDE DE DANGER DU BARRAGE DE DZOUMOGNE\"}, \"procedure\": {\"procedureAdaptee\": \"\"}, \"infosRectif\": {\"rubDelais\": \"ReceptionOffres\", \"lireDate\": \"2027-01-29T12:00:00\"}}}}",
+  "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-125337"
+ },
+ "cancellation": {
+  "idweb": "26-124171",
+  "id": "26_124171",
+  "contractfolderid": null,
+  "objet": "M.2026-46 Maintenance Préventive et Corrective des équipements de levage et des fermetures automatiques de la Communauté d'Agglomération de la Provence Verte",
+  "filename": "26-124171",
+  "famille": "FNS",
+  "code_departement": [
+   "83"
+  ],
+  "code_departement_prestation": null,
+  "famille_libelle": "Marchés entre 90 k€ et seuils européens",
+  "dateparution": "2026-12-22",
+  "datefindiffusion": "2027-02-22",
+  "datelimitereponse": null,
+  "nomacheteur": "CA Provence Verte",
+  "titulaire": null,
+  "perimetre": "FNSimple",
+  "type_procedure": null,
+  "soustype_procedure": null,
+  "procedure_libelle": "Procédure NC",
+  "procedure_categorise": "/",
+  "nature": "ANNULATION",
+  "sousnature": null,
+  "nature_libelle": "Avis d'annulation",
+  "sousnature_libelle": null,
+  "nature_categorise": "Annulation/",
+  "nature_categorise_libelle": "Annulation/",
+  "criteres": null,
+  "marche_public_simplifie": null,
+  "marche_public_simplifie_label": null,
+  "etat": "INITIAL",
+  "descripteur_code": [
+   "196"
+  ],
+  "dc": [
+   "196"
+  ],
+  "descripteur_libelle": [
+   "Maintenance"
+  ],
+  "type_marche": [
+   "SERVICES"
+  ],
+  "type_marche_facette": [
+   "Services"
+  ],
+  "type_avis": null,
+  "annonce_lie": [
+   "26-118973"
+  ],
+  "annonces_anterieures": null,
+  "source_schema": "3.2.5",
+  "gestion": "{\"REFERENCE\": {\"IDWEB\": \"26-124171\", \"TYPE_AVIS\": {\"FAMILLE\": {\"FNS\": \"\"}, \"PERIMETRE\": {\"FNSimple\": \"\"}, \"NATURE\": {\"ANNULATION\": \"\"}, \"STATUT\": {\"INITIAL\": \"\"}}, \"ANNONCE_ANTERIEUR\": {\"IDWEB\": \"26-118973\"}}, \"INDEXATION\": {\"SCHEMA\": \"3.2.5\", \"NOMORGANISME\": \"CA Provence Verte\", \"DATE_PUBLICATION\": \"2026-12-22\", \"DATE_FIN_DIFFUSION\": \"2027-02-22\", \"DESCRIPTEURS\": {\"DESCRIPTEUR\": {\"CODE\": \"196\", \"LIBELLE\": \"Maintenance\"}}, \"NATURE_MARCHE\": {\"SERVICES\": \"\"}, \"DEP_PUBLICATION\": \"83\", \"RESUME_OBJET\": \"M.2026-46 Maintenance Préventive et Corrective des équipements de levage et des fermetures automatiques de la Communauté d'Agglomération de la Provence Verte\"}}",
+  "donnees": "{\"FNSimple\": {\"organisme\": {\"nomOfficiel\": \"CA Provence Verte\", \"typeIdentificationNational\": {\"siret\": \"\"}, \"codeIdentificationNational\": \"20006810400013\", \"ville\": \"Brignoles\", \"cp\": \"83170\", \"grpCommandes\": {\"non\": \"\"}}, \"annulation\": {\"avisInitial\": {\"idWeb\": \"26-118973\"}, \"natureMarche\": {\"intitule\": \"M.2026-46 Maintenance Préventive et Corrective des équipements de levage et des fermetures automatiques de la Communauté d'Agglomération de la Provence Verte\", \"natureMarche\": {\"services\": \"\"}, \"description\": \"L'accord-cadre a pour objet la réalisation de prestations de maintenance préventive et corrective des équipements de levage de la Communauté d'Agglomération de la Provence Verte. Les prestations comprennent notamment les visites d'entretien périodiques, le dépannage, la réparation, le remplacement des pièces d'usure ainsi que le respect des obligations réglementaires de contrôle et de sécurité applicables à ces équipements. Le marché est décomposé en 2 lots :\\r\\n- Lot 1 : Maintenance préventive et corrective des ascenseurs, monte-charges et élévateurs pour personnes à mobilité réduite (EPMR)\\r\\n- Lot 2 : Maintenance préventive et corrective des portes, portails et rideaux automatiques.\\r\\nPour les deux lots, il s'agit d'un marché à prix mixtes comportant :\\r\\n- Une part globale et forfaitaire dévolu à la maintenance préventive systématique correspondant au montant des prestations identifiées dans la décomposition du prix global et forfaitaire ;\\r\\n- Une part unitaire dévolu à la maintenance corrective correspondant aux prestations pouvant être exécutées ponctuellement en cours de marché soit sur la base du bordereau de prix unitaire soit, pour les prix non prévus au bordereau des prix et pour lesquels le montant cumulé par intervention et par équipement dépasse 50 euros HT hors consommables, sur la base des prix \\\" catalogues \\\" ou \\\" tarifs professionnels \\\" validés par l'agglomération. La part unitaire est exécutée sous la forme d'un accord-cadre mono-attributaire à bons de commande en application des articles R.2162-1 et R.2162-2, R.2162-4 2°alinéa, R.2162-13 et R.2162-14 du Code la commande publique, avec les montants minimum et maximum annuels de commande suivants :\\r\\n- Lot 1 :\\r\\n- Montant minimum annuel :  0.00 euros H.T\\r\\n- Montant maximum annuel :  35 000.00 euros H.T\\r\\n- Lot 2 : \\r\\n- Montant minimum annuel :  0.00 euros H.T\\r\\n- Montant maximum annuel :  15 000.00 euros H.T\", \"criteresAttrib\": \"Prix : 50 % - Valeur technique 40% - Volet environnemental 10%\"}, \"infosAnnulation\": \"La procédure de passation (lots 1 et 2) est déclarée sans suite pour un motif d'intérêt général tiré de la nécessité de redéfinir précisément le périmètre et les conditions d'exécution du marché : l'acheteur doit procéder à un recensement complet des équipements, vérifier l'articulation avec les contrats actuellement en vigueur et redéfinir, le cas échéant, les pièces techniques et financières de la consultation.\"}}}",
+  "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-124171"
+ }
+}

@@ -1,6 +1,8 @@
 package eu.tenderintel.admin;
 
 import eu.tenderintel.ingestion.IngestionJobs;
+import eu.tenderintel.ingestion.boamp.BoampIngestionJobs;
+import eu.tenderintel.ingestion.boamp.BoampIngestionService;
 import eu.tenderintel.ingestion.bzp.BzpIngestionJobs;
 import eu.tenderintel.ingestion.bzp.BzpIngestionService;
 
@@ -43,14 +45,16 @@ class AdminController {
     private final ReferenceImportJobs referenceJobs;
     private final TedIngestionJobs tedJobs;
     private final BzpIngestionJobs bzpJobs;
+    private final BoampIngestionJobs boampJobs;
     private final IngestionJobs ingestionJobs;
 
     AdminController(AdminService admin, ReferenceImportJobs referenceJobs, TedIngestionJobs tedJobs,
-            BzpIngestionJobs bzpJobs, IngestionJobs ingestionJobs) {
+            BzpIngestionJobs bzpJobs, BoampIngestionJobs boampJobs, IngestionJobs ingestionJobs) {
         this.admin = admin;
         this.referenceJobs = referenceJobs;
         this.tedJobs = tedJobs;
         this.bzpJobs = bzpJobs;
+        this.boampJobs = boampJobs;
         this.ingestionJobs = ingestionJobs;
     }
 
@@ -129,13 +133,26 @@ class AdminController {
         return new JobStarted(bzpJobs.startWindow(from, to, "admin:" + CurrentUser.id()));
     }
 
+    @PostMapping("/boamp/ingest")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    @Operation(summary = "Import ogłoszeń BOAMP (Francja) z zakresu dat publikacji (zadanie w tle, maks. 31 dni)")
+    JobStarted ingestBoamp(@RequestParam @org.springframework.format.annotation.DateTimeFormat(
+                    iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate from,
+            @RequestParam @org.springframework.format.annotation.DateTimeFormat(
+                    iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate to) {
+        return new JobStarted(boampJobs.startWindow(from, to, "admin:" + CurrentUser.id()));
+    }
+
     @PostMapping("/ingestion-jobs/{id}/retry")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    @Operation(summary = "Ponowienie zadania importu (TED lub BZP) dla tego samego zakresu dat")
+    @Operation(summary = "Ponowienie zadania importu (TED, BZP lub BOAMP) dla tego samego zakresu dat")
     JobStarted retryJob(@PathVariable UUID id) {
         String source = ingestionJobs.sourceOf(id);
         if (BzpIngestionService.SOURCE_CODE.equals(source)) {
             return new JobStarted(bzpJobs.retry(id));
+        }
+        if (BoampIngestionService.SOURCE_CODE.equals(source)) {
+            return new JobStarted(boampJobs.retry(id));
         }
         return new JobStarted(tedJobs.retry(id));
     }

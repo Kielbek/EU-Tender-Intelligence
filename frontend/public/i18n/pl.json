@@ -30,7 +30,7 @@
     "company": "Profil firmy",
     "accountSection": "Konto",
     "breadcrumbs": "Ścieżka",
-    "dataSource": "Dane o przetargach: TED (Urząd Publikacji UE) i BZP (Urząd Zamówień Publicznych)",
+    "dataSource": "Dane o przetargach: TED (Urząd Publikacji UE), BZP (Polska) i BOAMP (Francja)",
     "notifications": "Powiadomienia",
     "billing": "Plan i płatności",
     "tagline": "Zamówienia publiczne UE",
@@ -75,7 +75,8 @@
       "CLAUDE_API": "Claude (Anthropic) – analiza AI",
       "EMAIL_SMTP": "Poczta e-mail (SMTP)",
       "STRIPE": "Płatności Stripe",
-      "BZP_NOTICE_API": "API ogłoszeń BZP (e-Zamówienia)"
+      "BZP_NOTICE_API": "API ogłoszeń BZP (e-Zamówienia)",
+      "BOAMP_API": "API BOAMP (Francja, DILA)"
     },
     "error": {
       "title": "Nie udało się pobrać statusu",
@@ -179,12 +180,12 @@
       "eyebrow": "Zamówienia publiczne w całej UE",
       "title": "Znajdź przetargi, które naprawdę pasują do Twojej firmy.",
       "points": {
-        "1": "Ogłoszenia z TED (cała UE) i BZP (Polska) w jednym miejscu, odświeżane automatycznie.",
+        "1": "Ogłoszenia z TED (cała UE) oraz krajowe z BZP (Polska) i BOAMP (Francja) w jednym miejscu, odświeżane automatycznie.",
         "2": "Wynik dopasowania 0–100 z wyjaśnieniem: branża, odległość od siedziby, wartość, słowa kluczowe.",
         "3": "Analiza dokumentacji przez AI z cytatami ze źródła – bez zgadywania.",
         "4": "Ceny i zwycięzcy z ogłoszeń o udzieleniu – zobacz, z kim konkurujesz."
       },
-      "sources": "Dane: TED (Urząd Publikacji UE) i BZP (Urząd Zamówień Publicznych)."
+      "sources": "Dane: TED (Urząd Publikacji UE), BZP (Urząd Zamówień Publicznych), BOAMP (DILA, Francja)."
     }
   },
   "account": {
@@ -428,7 +429,9 @@
       "innovation": "Partnerstwo innowacyjne",
       "oth-single": "Inny tryb jednoetapowy",
       "oth-mult": "Inny tryb wieloetapowy",
-      "pl-basic": "Tryb podstawowy"
+      "pl-basic": "Tryb podstawowy",
+      "fr-adapted": "Procedura uproszczona (Francja, MAPA)",
+      "fr-dsp": "Koncesja na usługi publiczne (Francja, DSP)"
     },
     "changeKind": {
       "PRIOR_INFORMATION": "Wstępne ogłoszenie informacyjne",
@@ -499,7 +502,8 @@
     "crumb": "Szczegóły przetargu",
     "sourceName": {
       "TED": "TED – Tenders Electronic Daily",
-      "PL_EZAMOWIENIA": "Biuletyn Zamówień Publicznych (e-Zamówienia)"
+      "PL_EZAMOWIENIA": "Biuletyn Zamówień Publicznych (e-Zamówienia)",
+      "FR_BOAMP": "BOAMP – Biuletyn ogłoszeń zamówień publicznych (Francja)"
     },
     "noticeShort": "Ogłoszenie",
     "deadlineShort": "Termin ofert"
@@ -611,10 +615,10 @@
     "noMatches": "Brak pasujących pozycji",
     "apply": "Zastosuj filtry",
     "allTenders": "Wszystkie postępowania",
-    "allTendersHint": "Przeglądaj i analizuj zamówienia publiczne z TED i BZP.",
+    "allTendersHint": "Przeglądaj i analizuj zamówienia publiczne z TED, BZP i BOAMP.",
     "resultsWord": "wyników",
     "resultsWordOne": "wynik",
-    "sourceNote": "Źródła: TED, BZP",
+    "sourceNote": "Źródła: TED, BZP, BOAMP",
     "showing": "Wyświetlanie {{from}}–{{to}} z {{total}}",
     "strip": {
       "sources": "TED + Biuletyn Zamówień Publicznych",
@@ -664,7 +668,7 @@
     "updatesWatched": "Zmiany w obserwowanych przetargach",
     "updatesAll": "Najnowsze zmiany na platformie (nie obserwujesz jeszcze przetargów)",
     "updatesEmpty": "Brak zmian.",
-    "freshness": "Dane z TED i BZP, ostatnia aktualizacja: {{time}}",
+    "freshness": "Dane z TED, BZP i BOAMP, ostatnia aktualizacja: {{time}}",
     "freshnessNever": "Import ogłoszeń jeszcze się nie zakończył.",
     "seeAll": "Wszystkie",
     "kpi": "Wskaźniki",
@@ -674,7 +678,7 @@
     "dueSoon": "Termin w ciągu 7 dni",
     "dueSoonHint": "otwarte postępowania",
     "watchedCount": "aktywne: {{n}} · suma wartości",
-    "noticesHint": "TED i BZP, ostatnie 30 dni",
+    "noticesHint": "TED, BZP i BOAMP, ostatnie 30 dni",
     "upcomingHint": "obserwowane przez zespół",
     "bestMatches": "Najlepsze przetargi dla Twojej firmy",
     "bestMatchesHint": "otwarte z dopasowaniem 60+: {{n}}",
@@ -1273,7 +1277,7 @@
     "tooLittle": "Za mało danych",
     "noAwards": "Brak rozstrzygnięć w tym zakresie.",
     "offersN": "ofert: {{n}}",
-    "scope": "Na podstawie ogłoszeń o wyniku z TED i BZP od {{since}}",
+    "scope": "Na podstawie ogłoszeń o wyniku z TED, BZP i BOAMP od {{since}}",
     "dataSince": "większość rozstrzygnięć w bazie od {{date}}",
     "freeWindow": "w planie Free 3 ostatnie miesiące, w płatnych 24.",
     "stats": {
@@ -1340,7 +1344,7 @@
       "placeholder": "Nazwa firmy lub zamawiającego, NIP…",
       "companies": "Firmy",
       "authorities": "Zamawiający",
-      "searchHint": "Firmy to wykonawcy, którzy wygrali przetargi opublikowane w TED lub BZP.",
+      "searchHint": "Firmy to wykonawcy, którzy wygrali przetargi opublikowane w TED, BZP lub BOAMP.",
       "wins": "wygrane: {{n}}",
       "tenders": "przetargi: {{n}}",
       "watched": "Obserwowani konkurenci",
@@ -1350,7 +1354,7 @@
       "winsIn": "Wygrane ({{m}} mies.)",
       "searchHintAuthorities": "Zamawiający to instytucje publikujące przetargi – wpisz pełną nazwę (bez skrótów) albo NIP/REGON."
     },
-    "vatNote": "Kwoty: TED – netto, BZP – ceny ofert brutto (z VAT); stosunek ceny do wartości szacunkowej liczymy tylko z ogłoszeń TED (netto do netto).",
+    "vatNote": "Kwoty: TED i BOAMP – netto, BZP – ceny ofert brutto (z VAT); stosunek ceny do wartości szacunkowej liczymy tylko z kwot netto.",
     "winsN": "wygrane: {{n}}"
   },
   "matchSettings": {

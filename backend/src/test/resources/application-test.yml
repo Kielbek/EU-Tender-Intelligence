@@ -19,6 +19,12 @@ app:
     pause-between-pages: PT0S
     # Tests never call the real BZP API.
     search-url: http://127.0.0.1:9/disabled
+  boamp:
+    schedule-enabled: false
+    initial-backfill-days: 0
+    pause-between-pages: PT0S
+    # Tests never call the real BOAMP API.
+    records-url: http://127.0.0.1:9/disabled
   # Billing tests use FakeStripeGateway; these ids only map prices to plans (amounts are test values).
   stripe:
     secret-key: sk_test_not_a_real_key

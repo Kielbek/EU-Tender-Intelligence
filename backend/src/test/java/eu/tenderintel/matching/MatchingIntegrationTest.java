@@ -49,6 +49,10 @@ class MatchingIntegrationTest {
     @BeforeEach
     void fixtures() {
         TenderFixtures.insert(jdbc);
+        // Matching skips tenders past their deadline: keep the open fixtures open whatever the date (T2 stays within
+        // the 60 days of the preparation-time check below).
+        jdbc.update("update tenders set submission_deadline = now() + interval '30 days' where id in (?::uuid, ?::uuid)",
+                TenderFixtures.T1, TenderFixtures.T2);
     }
 
     private String org(Session s) throws Exception {
@@ -252,7 +256,7 @@ class MatchingIntegrationTest {
         assertThat(list.get("items").toString()).contains(TenderFixtures.T2).contains("KEYWORD_MATCH")
                 .contains("WITHIN_DISTANCE");
 
-        // Too little time to prepare: T2 closes on 2026-11-20 – with 60 days required it is left out of the list.
+        // Too little time to prepare: T2 closes in 30 days – with 60 days required it is left out of the list.
         mvc.perform(put(profile).with(ola.bearer()).contentType(MediaType.APPLICATION_JSON)
                 .content(body.replace("\"maxDistanceKm\":150", "\"maxDistanceKm\":300")
                         .replace("\"minDaysToDeadline\":null", "\"minDaysToDeadline\":60"))).andExpect(status().isOk());

@@ -113,6 +113,10 @@ app:
     schedule-enabled: ${BZP_SCHEDULE_ENABLED:true}
     # The BZP API blocks clients that request too fast (403); keep a pause between pages.
     pause-between-pages: ${BZP_PAUSE_BETWEEN_PAGES:PT1.5S}
+  boamp:
+    records-url: ${BOAMP_RECORDS_URL:https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records}
+    initial-backfill-days: ${BOAMP_INITIAL_BACKFILL_DAYS:7}
+    schedule-enabled: ${BOAMP_SCHEDULE_ENABLED:true}
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
   ai:
