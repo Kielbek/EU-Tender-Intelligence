@@ -34,7 +34,10 @@
     "notifications": "Notifications",
     "billing": "Plan and billing",
     "tagline": "EU public procurement",
-    "competitors": "Competitors"
+    "competitors": "Competitors",
+    "soon": "soon",
+    "upgradeTitle": "Free plan",
+    "upgradeShort": "See plans – more alerts and AI analyses"
   },
   "language": {
     "label": "Interface language",
@@ -171,6 +174,17 @@
       "submit": "Set password",
       "done": "Your password was changed and all sessions were signed out.",
       "login": "Sign in"
+    },
+    "brand": {
+      "eyebrow": "Public procurement across the EU",
+      "title": "Find the tenders that really fit your company.",
+      "points": {
+        "1": "Notices from TED (all of the EU) and BZP (Poland) in one place, refreshed automatically.",
+        "2": "A 0–100 match score with reasons: sector, distance from your base, value, keywords.",
+        "3": "AI analysis of tender documents with quotes from the source – no guessing.",
+        "4": "Prices and winners from award notices – see who you compete with."
+      },
+      "sources": "Data: TED (Publications Office of the EU) and BZP (Polish Public Procurement Office)."
     }
   },
   "account": {

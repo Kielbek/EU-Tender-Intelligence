@@ -34,7 +34,10 @@
     "notifications": "Powiadomienia",
     "billing": "Plan i płatności",
     "tagline": "Zamówienia publiczne UE",
-    "competitors": "Konkurencja"
+    "competitors": "Konkurencja",
+    "soon": "wkrótce",
+    "upgradeTitle": "Plan Free",
+    "upgradeShort": "Zobacz plany – więcej alertów i analiz AI"
   },
   "language": {
     "label": "Język interfejsu",
@@ -171,6 +174,17 @@
       "submit": "Ustaw hasło",
       "done": "Hasło zostało zmienione. Wszystkie sesje zostały wylogowane.",
       "login": "Zaloguj się"
+    },
+    "brand": {
+      "eyebrow": "Zamówienia publiczne w całej UE",
+      "title": "Znajdź przetargi, które naprawdę pasują do Twojej firmy.",
+      "points": {
+        "1": "Ogłoszenia z TED (cała UE) i BZP (Polska) w jednym miejscu, odświeżane automatycznie.",
+        "2": "Wynik dopasowania 0–100 z wyjaśnieniem: branża, odległość od siedziby, wartość, słowa kluczowe.",
+        "3": "Analiza dokumentacji przez AI z cytatami ze źródła – bez zgadywania.",
+        "4": "Ceny i zwycięzcy z ogłoszeń o udzieleniu – zobacz, z kim konkurujesz."
+      },
+      "sources": "Dane: TED (Urząd Publikacji UE) i BZP (Urząd Zamówień Publicznych)."
     }
   },
   "account": {

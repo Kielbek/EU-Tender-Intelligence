@@ -89,7 +89,7 @@ const COLLAPSE_KEY = 'eti.sidebar.collapsed';
     LucideChevronDown,
     LucideChevronRight,
     LucideCreditCard,
-      LucideLandmark,
+    LucideLandmark,
     LucideLayoutDashboard,
     LucideLogOut,
     LucideMenu,

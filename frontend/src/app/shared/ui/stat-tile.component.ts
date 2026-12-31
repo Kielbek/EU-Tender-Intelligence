@@ -9,17 +9,18 @@ import { LucideArrowDown, LucideArrowUp } from '@lucide/angular';
   selector: 'eti-stat-tile',
   imports: [LucideArrowUp, LucideArrowDown],
   template: `
-    <div class="eti-card flex h-full flex-col px-4 pt-4 pb-4 sm:px-[22px] sm:pt-5 sm:pb-[18px]">
-      <p class="text-[14px] leading-snug font-semibold tracking-[-0.01em] text-ink sm:text-[16px]">{{ label() }}</p>
+    <div class="eti-card flex h-full flex-col px-4 pt-4 pb-4 transition-[box-shadow,border-color] duration-200 group-hover:border-border-strong group-hover:shadow-lift sm:px-[22px] sm:pt-5 sm:pb-5">
+      <p class="text-[13px] leading-snug font-semibold tracking-[-0.005em] text-ink-soft sm:text-[13.5px]">{{ label() }}</p>
       @if (description()) {
-        <p class="mt-1 hidden text-[13px] text-ink-muted sm:block">{{ description() }}</p>
+        <p class="mt-1 hidden text-[12.5px] leading-relaxed text-ink-muted sm:block">{{ description() }}</p>
       }
-      <div class="mt-auto pt-4 sm:pt-5">
-        <p class="eti-kpi truncate !text-[26px] sm:!text-[34px]">{{ value() }}</p>
+      <div class="mt-auto pt-4 sm:pt-6">
+        <p class="eti-kpi truncate !text-[26px] sm:!text-[36px]">{{ value() }}</p>
         @if (trend() !== null) {
           <p class="mt-2 flex flex-wrap items-center gap-x-1 text-[12px] text-ink-muted sm:mt-2.5 sm:text-[13px]">
-            <span class="inline-flex items-center gap-0.5 font-medium" [class.text-success]="trend()! >= 0"
-                  [class.text-danger]="trend()! < 0">
+            <span class="inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 font-semibold"
+                  [class.text-success]="trend()! >= 0" [class.bg-success-soft]="trend()! >= 0"
+                  [class.text-danger]="trend()! < 0" [class.bg-danger-soft]="trend()! < 0">
               @if (trend()! >= 0) {
                 <svg lucideArrowUp class="size-3.5" aria-hidden="true"></svg>
               } @else {

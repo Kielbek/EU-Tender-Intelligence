@@ -39,24 +39,24 @@
     }
     <!-- KPIs -->
     <section [attr.aria-label]="'dashboard.kpi' | transloco" class="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
-      <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="rounded-[var(--radius-card)] transition-shadow hover:shadow-[0_0_0_1px_var(--color-border-strong)]">
+      <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="group block rounded-[var(--radius-card)]">
         <eti-stat-tile [label]="'dashboard.openTenders' | transloco" [description]="'dashboard.openTendersDesc' | transloco"
                        [value]="fmtInt()(d.openTenders)" [hint]="'dashboard.inCountries' | transloco: { n: d.openCountries }" />
       </a>
       <eti-stat-tile [label]="'dashboard.newTenders' | transloco" [description]="'dashboard.newTendersDesc' | transloco"
                      [value]="fmtInt()(d.newLast7Days)" [trend]="newTrend()" [trendLabel]="'dashboard.vsPreviousWeek' | transloco"
                      [hint]="'dashboard.newTendersHint' | transloco" [locale]="lang" />
-      <a routerLink="/search" [queryParams]="dueSoonQuery()" class="rounded-[var(--radius-card)] transition-shadow hover:shadow-[0_0_0_1px_var(--color-border-strong)]">
+      <a routerLink="/search" [queryParams]="dueSoonQuery()" class="group block rounded-[var(--radius-card)]">
         <eti-stat-tile [label]="'dashboard.dueSoon' | transloco" [description]="'dashboard.dueSoonDesc' | transloco"
                        [value]="fmtInt()(d.dueWithin7Days)" [hint]="'dashboard.dueSoonHint' | transloco" />
       </a>
       @if (d.hasProfile) {
-        <a routerLink="/matches" class="rounded-[var(--radius-card)] transition-shadow hover:shadow-[0_0_0_1px_var(--color-border-strong)]">
+        <a routerLink="/matches" class="group block rounded-[var(--radius-card)]">
           <eti-stat-tile [label]="'dashboard.goodMatches' | transloco" [description]="'dashboard.goodMatchesDesc' | transloco"
                          [value]="fmtInt()(d.goodMatches)" [hint]="'dashboard.goodMatchesHint' | transloco" />
         </a>
       } @else {
-        <a routerLink="/watchlist" class="rounded-[var(--radius-card)] transition-shadow hover:shadow-[0_0_0_1px_var(--color-border-strong)]">
+        <a routerLink="/watchlist" class="group block rounded-[var(--radius-card)]">
           <eti-stat-tile [label]="'dashboard.watchedValue' | transloco" [description]="'dashboard.watchedValueDesc' | transloco"
                          [value]="watchedValue(d)" [hint]="'dashboard.watchedCount' | transloco: { n: d.watchedActive }" />
         </a>
