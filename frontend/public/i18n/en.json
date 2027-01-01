@@ -670,6 +670,15 @@
     "emptyHint": "Set filters in the search and save them – get back to the results in one click and turn on alerts."
   },
   "dashboard": {
+    "mobile": {
+      "updated": "Updated {{time}}",
+      "openTenders": "Open tenders",
+      "newTenders": "New in 7 days",
+      "dueSoon": "Due in 7 days",
+      "goodMatches": "Matches",
+      "watchedValue": "Watched value",
+      "matches": "Top matches"
+    },
     "title": "Market overview",
     "greeting": "Hello, {{name}}",
     "openTenders": "Open tenders",
