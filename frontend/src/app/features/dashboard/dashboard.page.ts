@@ -1,3 +1,4 @@
+import { LucideSearch, LucideBookmark, LucideFiles, LucideTrendingUp, LucideClock, LucideTarget, LucideWallet } from '@lucide/angular';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -31,9 +32,11 @@ const CONTRACT_TYPES = ['WORKS', 'SERVICES', 'SUPPLIES', 'MIXED', 'UNKNOWN'] as 
 
 @Component({
   selector: 'eti-dashboard-page',
-  imports: [EmptyStateComponent, RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, CardHeaderComponent,
+  imports: [LucideSearch, LucideBookmark, LucideFiles, LucideTrendingUp, LucideClock, LucideTarget, LucideWallet,
+    EmptyStateComponent, RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, CardHeaderComponent,
     ColumnChartComponent, DeadlineComponent, DonutChartComponent, MatchScoreComponent, ProgressListComponent,
     SegmentedBarComponent, SkeletonComponent, StatTileComponent, OnboardingComponent, TenderMapComponent],
+  styleUrl: './dashboard.page.css',
   templateUrl: './dashboard.page.html',
 })
 export class DashboardPage {

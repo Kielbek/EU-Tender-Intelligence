@@ -1,0 +1,43 @@
+:host {
+  display: block;
+  --radius-card: 16px;
+  --color-ink-muted: #566984;
+}
+
+.overview {
+  background:
+    repeating-radial-gradient(ellipse 52% 310% at 92% -130%, transparent 0 11px, #abdfff17 12px, transparent 13px),
+    linear-gradient(110deg, var(--color-navy-950), #16366c 64%, #2055ad);
+  box-shadow: 0 6px 18px #102e601a;
+}
+
+.overview .eti-btn-secondary {
+  color: white;
+  border-color: #ffffff52;
+  background: #ffffff0f;
+}
+
+.overview .eti-btn-secondary:hover {
+  background: #ffffff24;
+}
+
+.overview .eti-btn-primary {
+  background: white;
+  border-color: white;
+  color: var(--color-navy-900);
+}
+
+.overview .eti-btn-primary:hover {
+  background: var(--color-accent-soft);
+}
+
+.overview a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+section > eti-card-header {
+  display: block;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
