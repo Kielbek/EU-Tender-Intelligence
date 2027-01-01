@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Iepirkumu meklēšana",
-    "subtitle": "Paziņojumi no TED (ES un citas valstis) un Polijas publisko iepirkumu biļetena (Polijas nacionālie iepirkumi).",
+    "subtitle": "Paziņojumi no TED (visa ES) un nacionālie paziņojumi no Polijas, Francijas, Spānijas, Vācijas, Latvijas, Grieķijas un Igaunijas vienuviet, automātiski atjaunināti.",
     "q": "Meklēt nosaukumā un aprakstā",
     "qPlaceholder": "piem., skolas būvniecība, ERP programmatūra",
     "submit": "Meklēt",
@@ -638,7 +638,7 @@
     "sourceNote": "Avoti: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} no {{total}}",
     "strip": {
-      "sources": "TED + Polijas publisko iepirkumu biļetens",
+      "sources": "TED + 7 nacionālie portāli",
       "fulltext": "Meklē nosaukumos un aprakstos (neatkarīgi no diakritiskajām zīmēm)",
       "cpv": "Izmantojiet CPV filtru, lai sašaurinātu nozari"
     },

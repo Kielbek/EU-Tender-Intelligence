@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Søg udbud",
-    "subtitle": "Bekendtgørelser fra TED (EU og andre lande) og Polens bulletin for offentlige udbud (nationale udbud i Polen).",
+    "subtitle": "Bekendtgørelser fra TED (hele EU) og nationale fra Polen, Frankrig, Spanien, Tyskland, Letland, Grækenland og Estland samlet ét sted, opdateret automatisk.",
     "q": "Søg i titel og beskrivelse",
     "qPlaceholder": "f.eks. skolebyggeri, ERP-software",
     "submit": "Søg",
@@ -638,7 +638,7 @@
     "sourceNote": "Kilder: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} af {{total}}",
     "strip": {
-      "sources": "TED + Polens bulletin for offentlige udbud",
+      "sources": "TED + 7 nationale portaler",
       "fulltext": "Søger i titler og beskrivelser (uafhængigt af accenter)",
       "cpv": "Brug CPV-filtret til at indsnævre branchen"
     },

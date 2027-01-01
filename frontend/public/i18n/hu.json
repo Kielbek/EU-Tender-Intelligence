@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Közbeszerzések keresése",
-    "subtitle": "Hirdetmények a TED-ből (EU és más országok) és a Lengyel Közbeszerzési Értesítőből (lengyel nemzeti közbeszerzések).",
+    "subtitle": "A TED (teljes EU) és Lengyelország, Franciaország, Spanyolország, Németország, Lettország, Görögország és Észtország nemzeti hirdetményei egy helyen, automatikusan frissítve.",
     "q": "Keresés címben és leírásban",
     "qPlaceholder": "pl. iskolaépítés, ERP-szoftver",
     "submit": "Keresés",
@@ -638,7 +638,7 @@
     "sourceNote": "Források: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} / {{total}}",
     "strip": {
-      "sources": "TED + Lengyel Közbeszerzési Értesítő",
+      "sources": "TED + 7 nemzeti portál",
       "fulltext": "Keres a címekben és leírásokban (ékezetektől függetlenül)",
       "cpv": "Az ágazat szűkítéséhez használja a CPV-szűrőt"
     },

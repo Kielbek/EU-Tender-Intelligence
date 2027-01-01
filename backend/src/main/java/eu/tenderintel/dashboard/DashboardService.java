@@ -51,6 +51,9 @@ public class DashboardService {
             List<Stage> pipeline,
             /* tenders first published per day, last 14 days (trend = last 7 vs previous 7) */
             List<DayCount> newPerDay,
+            /* true only when every notice source was already imported for the whole 14 days: otherwise a source
+               connected last week would show up as a fake jump in new tenders */
+            boolean newTrendComparable,
             /* first-steps checklist: what the organization has already done */
             Onboarding onboarding) {
     }
@@ -162,6 +165,16 @@ public class DashboardService {
                   on v.day = d::date
                 order by 1
                 """, (rs, i) -> new DayCount(rs.getObject(1, LocalDate.class), rs.getLong(2)));
+        Boolean newTrendComparable = jdbc.queryForObject("""
+                select not exists (
+                    select 1 from data_sources d
+                    where d.status = 'ACTIVE'
+                      and d.adapter_type not in ('NOT_IMPLEMENTED', 'ECB_EUROFXREF', 'CPV_SPARQL')
+                      and not exists (select 1 from ingestion_jobs j
+                                      where j.data_source_id = d.id and j.status = 'SUCCEEDED'
+                                        and j.window_from <= ((now() at time zone 'Europe/Brussels')::date - 13)
+                                                             at time zone 'Europe/Brussels'))
+                """, Boolean.class);
         Onboarding onboarding = jdbc.queryForObject("""
                 select exists (select 1 from saved_tenders where organization_id = ?),
                        exists (select 1 from saved_searches where organization_id = ?),
@@ -172,7 +185,7 @@ public class DashboardService {
                 rs.getBoolean(4)), orgId, orgId, orgId, orgId, orgId);
         return new Summary(hasProfile, good, top, open, openCountries, dueSoon, newTenders, watchedCount, (BigDecimal) watched.get("v"),
                 ((Number) watched.get("no_value")).longValue(), upcoming, cpv, countries, perDay, updates, scope,
-                last == null ? null : last.toInstant(), byType, pipeline, newPerDay, onboarding);
+                last == null ? null : last.toInstant(), byType, pipeline, newPerDay, Boolean.TRUE.equals(newTrendComparable), onboarding);
     }
 
     private long count(String sql) {

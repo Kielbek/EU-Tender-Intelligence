@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Wyszukiwarka przetargów",
-    "subtitle": "Ogłoszenia z TED (państwa UE i inne kraje) oraz z Biuletynu Zamówień Publicznych (przetargi krajowe w Polsce).",
+    "subtitle": "Ogłoszenia z TED (cała UE) oraz krajowe z Polski, Francji, Hiszpanii, Niemiec, Łotwy, Grecji i Estonii w jednym miejscu, odświeżane automatycznie.",
     "q": "Szukaj w tytule i opisie",
     "qPlaceholder": "np. budowa szkoły, oprogramowanie ERP",
     "submit": "Szukaj",
@@ -638,7 +638,7 @@
     "sourceNote": "Źródła: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "Wyświetlanie {{from}}–{{to}} z {{total}}",
     "strip": {
-      "sources": "TED + Biuletyn Zamówień Publicznych",
+      "sources": "TED + 7 portali krajowych",
       "fulltext": "Szukanie w tytule i opisie (bez względu na polskie znaki)",
       "cpv": "Wpisz kod CPV w filtrach, by zawęzić branżę"
     },

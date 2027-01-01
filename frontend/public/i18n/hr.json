@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Pretraživanje natječaja",
-    "subtitle": "Obavijesti iz TED-a (EU i druge zemlje) i Biltena javne nabave Poljske (poljska nacionalna nabava).",
+    "subtitle": "Obavijesti iz TED-a (cijeli EU) i nacionalne obavijesti iz Poljske, Francuske, Španjolske, Njemačke, Latvije, Grčke i Estonije na jednom mjestu, automatski ažurirane.",
     "q": "Pretraži naslov i opis",
     "qPlaceholder": "npr. izgradnja škole, ERP softver",
     "submit": "Traži",
@@ -638,7 +638,7 @@
     "sourceNote": "Izvori: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} od {{total}}",
     "strip": {
-      "sources": "TED + Bilten javne nabave Poljske",
+      "sources": "TED + 7 nacionalnih portala",
       "fulltext": "Pretražuje naslove i opise (neovisno o dijakritičkim znakovima)",
       "cpv": "Koristite CPV filtar za sužavanje djelatnosti"
     },

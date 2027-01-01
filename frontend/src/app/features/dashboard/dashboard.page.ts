@@ -88,8 +88,9 @@ export class DashboardPage {
 
   /** New tenders in the last 7 days vs the 7 days before; null when there is nothing to compare with. */
   protected readonly newTrend = computed(() => {
-    const days = this.data()?.newPerDay ?? [];
-    if (days.length < 14) {
+    const data = this.data();
+    const days = data?.newPerDay ?? [];
+    if (!data?.newTrendComparable || days.length < 14) {
       return null;
     }
     const last = days.slice(-7).reduce((a, d) => a + d.count, 0);

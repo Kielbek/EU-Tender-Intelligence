@@ -21,9 +21,9 @@
       <span class="eti-brand-mark flex size-8 items-center justify-center rounded-lg text-white" aria-hidden="true">
         <svg lucideLandmark class="size-[18px]"></svg>
       </span>
-      <span class="min-w-0">
+      <span class="min-w-0 flex-1">
         <span class="block text-[14.5px] font-semibold tracking-[-0.02em] text-white">Tender Intelligence</span>
-        <span class="mt-0.5 block text-[9px] font-medium tracking-[0.16em] text-white/45 uppercase">{{ 'nav.tagline' | transloco }}</span>
+        <span class="mt-0.5 block truncate text-[9px] font-medium tracking-[0.06em] text-white/45 uppercase" [title]="'nav.tagline' | transloco">{{ 'nav.tagline' | transloco }}</span>
       </span>
     </a>
     <div class="mx-5 h-px bg-white/[0.07]" aria-hidden="true"></div>
@@ -81,17 +81,6 @@
         </div>
       }
 
-      <div class="mt-7">
-        <p class="px-3 py-1 text-[10px] font-semibold tracking-[0.14em] text-white/38 uppercase">{{ 'nav.roadmap' | transloco }}</p>
-        <ul class="mt-2">
-          @for (item of roadmap; track item) {
-            <li class="flex items-center gap-2 px-3 py-2 text-[13px] text-white/35">
-              {{ 'nav.roadmapItems.' + item | transloco }}
-              <span class="rounded-full border border-white/10 px-1.5 text-[9px] font-semibold tracking-wide text-white/45 uppercase">{{ 'nav.soon' | transloco }}</span>
-            </li>
-          }
-        </ul>
-      </div>
 
     </nav>
 
@@ -143,7 +132,7 @@
 
       <form role="search" class="hidden min-w-0 flex-1 sm:block" (ngSubmit)="search()">
         <label for="global-search" class="sr-only">{{ 'nav.globalSearch' | transloco }}</label>
-        <div class="relative w-full max-w-[340px]">
+        <div class="relative w-full max-w-[440px]">
           <svg lucideSearch class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-faint" aria-hidden="true"></svg>
           <input #globalSearch id="global-search" name="q" type="search" [(ngModel)]="globalQuery" maxlength="200"
                  class="h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface pr-14 pl-9 text-[13px] text-ink shadow-xs placeholder:text-ink-faint transition-[border-color,box-shadow] hover:border-border-strong focus:border-accent focus:ring-4 focus:ring-accent/12 focus:outline-none"

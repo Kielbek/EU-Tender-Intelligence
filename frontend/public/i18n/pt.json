@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Pesquisa de concursos",
-    "subtitle": "Anúncios do TED (UE e outros países) e do Boletim polaco de contratação pública (concursos nacionais na Polónia).",
+    "subtitle": "Anúncios do TED (toda a UE) e nacionais da Polónia, França, Espanha, Alemanha, Letónia, Grécia e Estónia num só lugar, atualizados automaticamente.",
     "q": "Pesquisar no título e na descrição",
     "qPlaceholder": "p. ex. construção de escola, software ERP",
     "submit": "Pesquisar",
@@ -638,7 +638,7 @@
     "sourceNote": "Fontes: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} de {{total}}",
     "strip": {
-      "sources": "TED + Boletim polaco de contratação pública",
+      "sources": "TED + 7 portais nacionais",
       "fulltext": "Pesquisa em títulos e descrições (sem distinguir acentos)",
       "cpv": "Use o filtro CPV para restringir o setor"
     },

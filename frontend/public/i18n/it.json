@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Ricerca gare",
-    "subtitle": "Avvisi da TED (UE e altri paesi) e dal Bollettino polacco degli appalti pubblici (gare nazionali in Polonia).",
+    "subtitle": "Avvisi da TED (tutta l’UE) e nazionali di Polonia, Francia, Spagna, Germania, Lettonia, Grecia ed Estonia in un unico posto, aggiornati automaticamente.",
     "q": "Cerca nel titolo e nella descrizione",
     "qPlaceholder": "es. costruzione di una scuola, software ERP",
     "submit": "Cerca",
@@ -638,7 +638,7 @@
     "sourceNote": "Fonti: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} di {{total}}",
     "strip": {
-      "sources": "TED + Bollettino polacco degli appalti pubblici",
+      "sources": "TED + 7 portali nazionali",
       "fulltext": "Cerca in titoli e descrizioni (senza distinzione di accenti)",
       "cpv": "Usa il filtro CPV per restringere il settore"
     },

@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Cuardach tairiscintí",
-    "subtitle": "Fógraí ó TED (an AE agus tíortha eile) agus ó Fheasachán Soláthair Phoiblí na Polainne (soláthar náisiúnta na Polainne).",
+    "subtitle": "Fógraí ó TED (an AE ar fad) agus fógraí náisiúnta ón bPolainn, ón bhFrainc, ón Spáinn, ón nGearmáin, ón Laitvia, ón nGréig agus ón Eastóin in aon áit amháin, nuashonraithe go huathoibríoch.",
     "q": "Cuardaigh sa teideal agus sa chur síos",
     "qPlaceholder": "m.sh. tógáil scoile, bogearraí ERP",
     "submit": "Cuardaigh",
@@ -638,7 +638,7 @@
     "sourceNote": "Foinsí: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} de {{total}}",
     "strip": {
-      "sources": "TED + Feasachán Soláthair Phoiblí na Polainne",
+      "sources": "TED + 7 dtairseach náisiúnta",
       "fulltext": "Cuardaíonn sé i dteidil agus i gcur síos (beag beann ar shínte fada)",
       "cpv": "Úsáid an scagaire CPV chun an earnáil a chaolú"
     },

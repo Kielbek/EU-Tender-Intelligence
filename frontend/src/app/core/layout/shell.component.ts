@@ -138,7 +138,6 @@ export class ShellComponent {
       .map((p) => p[0]!.toUpperCase())
       .join(''),
   );
-  protected readonly roadmap = ['assistant'] as const;
   protected readonly orgOptions = computed<SelectOption[]>(() =>
     this.org.memberships().map((m) => ({ value: m.id, label: m.name })),
   );

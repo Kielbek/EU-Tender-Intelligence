@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Căutare licitații",
-    "subtitle": "Anunțuri din TED (UE și alte țări) și din Buletinul achizițiilor publice din Polonia (achiziții naționale poloneze).",
+    "subtitle": "Anunțuri din TED (toată UE) și anunțuri naționale din Polonia, Franța, Spania, Germania, Letonia, Grecia și Estonia, într-un singur loc, actualizate automat.",
     "q": "Căutați în titlu și descriere",
     "qPlaceholder": "de ex. construcție școală, software ERP",
     "submit": "Caută",
@@ -638,7 +638,7 @@
     "sourceNote": "Surse: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} din {{total}}",
     "strip": {
-      "sources": "TED + Buletinul achizițiilor publice din Polonia",
+      "sources": "TED + 7 portaluri naționale",
       "fulltext": "Caută în titluri și descrieri (indiferent de diacritice)",
       "cpv": "Folosiți filtrul CPV pentru a restrânge sectorul"
     },

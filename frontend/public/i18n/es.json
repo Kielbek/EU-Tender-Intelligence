@@ -33,7 +33,7 @@
     "dataSource": "Datos de licitaciones: TED (Oficina de Publicaciones de la UE) y portales nacionales: BZP (Polonia), BOAMP (Francia), PLACSP (España), Bekanntmachungsservice (Alemania), IUB (Letonia), ΚΗΜΔΗΣ (Grecia), RHR (Estonia)",
     "notifications": "Notificaciones",
     "billing": "Plan y facturación",
-    "tagline": "Contratación pública en la UE",
+    "tagline": "Contratación pública UE",
     "competitors": "Competidores",
     "soon": "pronto",
     "upgradeTitle": "Plan gratuito",
@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Búsqueda de licitaciones",
-    "subtitle": "Anuncios de TED (UE y otros países) y del Boletín de Contratación Pública de Polonia (licitaciones nacionales en Polonia).",
+    "subtitle": "Anuncios de TED (toda la UE) y nacionales de Polonia, Francia, España, Alemania, Letonia, Grecia y Estonia en un solo lugar, actualizados automáticamente.",
     "q": "Buscar en título y descripción",
     "qPlaceholder": "p. ej. construcción de un colegio, software ERP",
     "submit": "Buscar",
@@ -638,7 +638,7 @@
     "sourceNote": "Fuentes: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} de {{total}}",
     "strip": {
-      "sources": "TED + Boletín de Contratación Pública de Polonia",
+      "sources": "TED + 7 portales nacionales",
       "fulltext": "Busca en títulos y descripciones (sin distinguir acentos)",
       "cpv": "Use el filtro CPV para acotar el sector"
     },

@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Tender search",
-    "subtitle": "Notices from TED (EU and other countries) and the Polish Public Procurement Bulletin (national tenders in Poland).",
+    "subtitle": "Notices from TED (all of the EU) plus national ones from Poland, France, Spain, Germany, Latvia, Greece and Estonia in one place, refreshed automatically.",
     "q": "Search title and description",
     "qPlaceholder": "e.g. school construction, ERP software",
     "submit": "Search",
@@ -638,7 +638,7 @@
     "sourceNote": "Sources: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "Showing {{from}}–{{to}} of {{total}}",
     "strip": {
-      "sources": "TED + Polish Public Procurement Bulletin",
+      "sources": "TED + 7 national portals",
       "fulltext": "Searches titles and descriptions (accent-insensitive)",
       "cpv": "Use the CPV filter to narrow the industry"
     },

@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Iskanje razpisov",
-    "subtitle": "Obvestila iz TED (EU in druge države) in Biltena javnih naročil Poljske (poljska nacionalna naročila).",
+    "subtitle": "Obvestila iz TED (vsa EU) in nacionalna obvestila iz Poljske, Francije, Španije, Nemčije, Latvije, Grčije in Estonije na enem mestu, samodejno posodobljena.",
     "q": "Iščite po naslovu in opisu",
     "qPlaceholder": "npr. gradnja šole, programska oprema ERP",
     "submit": "Išči",
@@ -638,7 +638,7 @@
     "sourceNote": "Viri: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} od {{total}}",
     "strip": {
-      "sources": "TED + Bilten javnih naročil Poljske",
+      "sources": "TED + 7 nacionalnih portalov",
       "fulltext": "Išče po naslovih in opisih (ne glede na naglasna znamenja)",
       "cpv": "Za zožitev dejavnosti uporabite filter CPV"
     },

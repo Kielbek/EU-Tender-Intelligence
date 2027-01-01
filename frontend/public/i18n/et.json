@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Hangete otsing",
-    "subtitle": "Teated TEDist (EL ja muud riigid) ning Poola riigihangete bülletäänist (Poola riiklikud hanked).",
+    "subtitle": "Teated TEDist (kogu EL) ning Poola, Prantsusmaa, Hispaania, Saksamaa, Läti, Kreeka ja Eesti riiklikud teated ühes kohas, automaatselt uuendatud.",
     "q": "Otsi pealkirjast ja kirjeldusest",
     "qPlaceholder": "nt kooli ehitus, ERP-tarkvara",
     "submit": "Otsi",
@@ -638,7 +638,7 @@
     "sourceNote": "Allikad: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} / {{total}}",
     "strip": {
-      "sources": "TED + Poola riigihangete bülletään",
+      "sources": "TED + 7 riiklikku portaali",
       "fulltext": "Otsib pealkirjadest ja kirjeldustest (diakriitikast olenemata)",
       "cpv": "Tegevusala kitsendamiseks kasutage CPV-filtrit"
     },

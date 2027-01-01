@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Vyhledávání zakázek",
-    "subtitle": "Oznámení z TED (EU a další země) a polského věstníku veřejných zakázek (národní zakázky v Polsku).",
+    "subtitle": "Oznámení z TED (celá EU) a národní z Polska, Francie, Španělska, Německa, Lotyšska, Řecka a Estonska na jednom místě, automaticky aktualizovaná.",
     "q": "Hledat v názvu a popisu",
     "qPlaceholder": "např. stavba školy, software ERP",
     "submit": "Hledat",
@@ -638,7 +638,7 @@
     "sourceNote": "Zdroje: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} z {{total}}",
     "strip": {
-      "sources": "TED + polský věstník veřejných zakázek",
+      "sources": "TED + 7 národních portálů",
       "fulltext": "Hledá v názvech a popisech (bez ohledu na diakritiku)",
       "cpv": "Obor zúžíte filtrem CPV"
     },

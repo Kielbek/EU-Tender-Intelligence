@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Tarjouskilpailujen haku",
-    "subtitle": "Ilmoitukset TED:stä (EU ja muut maat) ja Puolan julkisten hankintojen tiedotteesta (kansalliset hankinnat Puolassa).",
+    "subtitle": "Ilmoitukset TED:stä (koko EU) sekä kansalliset ilmoitukset Puolasta, Ranskasta, Espanjasta, Saksasta, Latviasta, Kreikasta ja Virosta yhdessä paikassa, automaattisesti päivitettyinä.",
     "q": "Hae otsikosta ja kuvauksesta",
     "qPlaceholder": "esim. koulun rakentaminen, ERP-ohjelmisto",
     "submit": "Hae",
@@ -638,7 +638,7 @@
     "sourceNote": "Lähteet: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}}/{{total}}",
     "strip": {
-      "sources": "TED + Puolan julkisten hankintojen tiedote",
+      "sources": "TED + 7 kansallista portaalia",
       "fulltext": "Hakee otsikoista ja kuvauksista (aksenteista riippumatta)",
       "cpv": "Rajaa toimialaa CPV-suodattimella"
     },

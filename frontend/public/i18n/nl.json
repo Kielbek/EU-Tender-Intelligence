@@ -33,7 +33,7 @@
     "dataSource": "Aanbestedingsgegevens: TED (Publicatiebureau van de EU) en nationale portalen: BZP (Polen), BOAMP (Frankrijk), PLACSP (Spanje), Bekanntmachungsservice (Duitsland), IUB (Letland), ΚΗΜΔΗΣ (Griekenland), RHR (Estland)",
     "notifications": "Meldingen",
     "billing": "Abonnement en facturering",
-    "tagline": "Overheidsopdrachten in de EU",
+    "tagline": "Aanbestedingen in de EU",
     "competitors": "Concurrenten",
     "soon": "binnenkort",
     "upgradeTitle": "Gratis abonnement",
@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Aanbestedingen zoeken",
-    "subtitle": "Aankondigingen uit TED (EU en andere landen) en het Poolse aanbestedingsbulletin (nationale aanbestedingen in Polen).",
+    "subtitle": "Aankondigingen uit TED (de hele EU) en nationale uit Polen, Frankrijk, Spanje, Duitsland, Letland, Griekenland en Estland op één plek, automatisch bijgewerkt.",
     "q": "Zoeken in titel en beschrijving",
     "qPlaceholder": "bijv. schoolbouw, ERP-software",
     "submit": "Zoeken",
@@ -638,7 +638,7 @@
     "sourceNote": "Bronnen: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} van {{total}}",
     "strip": {
-      "sources": "TED + Pools aanbestedingsbulletin",
+      "sources": "TED + 7 nationale portalen",
       "fulltext": "Zoekt in titels en beschrijvingen (ongevoelig voor accenten)",
       "cpv": "Gebruik het CPV-filter om de sector te verfijnen"
     },

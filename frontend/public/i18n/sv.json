@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Sök upphandlingar",
-    "subtitle": "Annonser från TED (EU och andra länder) och Polens bulletin för offentlig upphandling (nationella upphandlingar i Polen).",
+    "subtitle": "Annonser från TED (hela EU) och nationella från Polen, Frankrike, Spanien, Tyskland, Lettland, Grekland och Estland på ett ställe, uppdateras automatiskt.",
     "q": "Sök i rubrik och beskrivning",
     "qPlaceholder": "t.ex. skolbygge, affärssystem",
     "submit": "Sök",
@@ -638,7 +638,7 @@
     "sourceNote": "Källor: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} av {{total}}",
     "strip": {
-      "sources": "TED + Polens bulletin för offentlig upphandling",
+      "sources": "TED + 7 nationella portaler",
       "fulltext": "Söker i rubriker och beskrivningar (oberoende av accenter)",
       "cpv": "Använd CPV-filtret för att smalna av branschen"
     },

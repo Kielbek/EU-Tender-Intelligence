@@ -176,6 +176,8 @@ export interface DashboardSummary {
   byContractType: Bucket[];
   pipeline: { status: WatchStatus; count: number; valueEur: number }[];
   newPerDay: { day: string; count: number }[];
+  /** False while a notice source has not yet been imported for the whole 14 days (no fair comparison). */
+  newTrendComparable: boolean;
   onboarding: { profile: boolean; watched: boolean; savedSearch: boolean; aiAnalysis: boolean; teammate: boolean };
 }
 

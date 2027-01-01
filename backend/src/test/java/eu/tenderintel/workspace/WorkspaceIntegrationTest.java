@@ -170,6 +170,12 @@ class WorkspaceIntegrationTest {
                 .andExpect(jsonPath("$.recentUpdates[0].changeKind").value("CHANGE"))
                 .andExpect(jsonPath("$.recentUpdates[0].changedFields[0]").value("submissionDeadline"))
                 .andExpect(jsonPath("$.topCpvDivisions[?(@.key=='45000000')].label").value("Roboty budowlane"));
+        // A notice source connected less than 14 days ago makes the week-on-week change meaningless.
+        jdbc.update("insert into data_sources (id, code, name, adapter_type, status) values (gen_random_uuid(), ?, ?, "
+                + "'TEST_FEED', 'ACTIVE') on conflict (code) do nothing", "WS_NEW_FEED", "New feed");
+        mvc.perform(get("/api/v1/organizations/" + org + "/dashboard").with(carol.bearer()))
+                .andExpect(jsonPath("$.newTrendComparable").value(false));
+        jdbc.update("delete from data_sources where code = 'WS_NEW_FEED'");
         Session stranger = api.registerVerifyLogin("stranger-" + System.nanoTime() + "@ws.test");
         mvc.perform(get("/api/v1/organizations/" + org + "/dashboard").with(stranger.bearer()))
                 .andExpect(status().isNotFound());

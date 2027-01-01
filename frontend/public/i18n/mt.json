@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Tfittxija ta' sejħiet",
-    "subtitle": "Avviżi mit-TED (l-UE u pajjiżi oħra) u mill-Bullettin tal-Akkwist Pubbliku tal-Polonja (akkwist nazzjonali Pollakk).",
+    "subtitle": "Avviżi mit-TED (l-UE kollha) u nazzjonali mill-Polonja, Franza, Spanja, il-Ġermanja, il-Latvja, il-Greċja u l-Estonja f'post wieħed, aġġornati awtomatikament.",
     "q": "Fittex fit-titolu u d-deskrizzjoni",
     "qPlaceholder": "eż. bini ta' skola, softwer ERP",
     "submit": "Fittex",
@@ -638,7 +638,7 @@
     "sourceNote": "Sorsi: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} minn {{total}}",
     "strip": {
-      "sources": "TED + Bullettin tal-Akkwist Pubbliku tal-Polonja",
+      "sources": "TED + 7 portali nazzjonali",
       "fulltext": "Ifittex fit-titoli u d-deskrizzjonijiet (irrispettivament mill-aċċenti)",
       "cpv": "Uża l-filtru CPV biex tnaqqas is-settur"
     },

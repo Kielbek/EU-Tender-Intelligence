@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Recherche d’appels d’offres",
-    "subtitle": "Avis de TED (UE et autres pays) et du Bulletin polonais des marchés publics (marchés nationaux en Pologne).",
+    "subtitle": "Les avis de TED (toute l’UE) et les avis nationaux de Pologne, France, Espagne, Allemagne, Lettonie, Grèce et Estonie au même endroit, actualisés automatiquement.",
     "q": "Rechercher dans le titre et la description",
     "qPlaceholder": "p. ex. construction d’école, logiciel ERP",
     "submit": "Rechercher",
@@ -638,7 +638,7 @@
     "sourceNote": "Sources : TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} sur {{total}}",
     "strip": {
-      "sources": "TED + Bulletin polonais des marchés publics",
+      "sources": "TED + 7 portails nationaux",
       "fulltext": "Recherche dans les titres et descriptions (sans tenir compte des accents)",
       "cpv": "Utilisez le filtre CPV pour préciser le secteur"
     },

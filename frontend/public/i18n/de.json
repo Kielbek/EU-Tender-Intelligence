@@ -33,7 +33,7 @@
     "dataSource": "Ausschreibungsdaten: TED (Amt für Veröffentlichungen der EU) und nationale Portale: BZP (Polen), BOAMP (Frankreich), PLACSP (Spanien), Bekanntmachungsservice (Deutschland), IUB (Lettland), ΚΗΜΔΗΣ (Griechenland), RHR (Estland)",
     "notifications": "Benachrichtigungen",
     "billing": "Tarif und Abrechnung",
-    "tagline": "Öffentliche Aufträge in der EU",
+    "tagline": "EU-weite Ausschreibungen",
     "competitors": "Wettbewerber",
     "soon": "bald",
     "upgradeTitle": "Kostenloser Tarif",
@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Ausschreibungssuche",
-    "subtitle": "Bekanntmachungen aus TED (EU und weitere Länder) und dem polnischen Amtsblatt für öffentliche Aufträge (nationale Ausschreibungen in Polen).",
+    "subtitle": "Bekanntmachungen aus TED (gesamte EU) sowie nationale aus Polen, Frankreich, Spanien, Deutschland, Lettland, Griechenland und Estland an einem Ort, automatisch aktualisiert.",
     "q": "Titel und Beschreibung durchsuchen",
     "qPlaceholder": "z. B. Schulbau, ERP-Software",
     "submit": "Suchen",
@@ -638,7 +638,7 @@
     "sourceNote": "Quellen: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} von {{total}}",
     "strip": {
-      "sources": "TED + polnisches Amtsblatt für öffentliche Aufträge",
+      "sources": "TED + 7 nationale Portale",
       "fulltext": "Durchsucht Titel und Beschreibungen (unabhängig von Akzenten)",
       "cpv": "Nutzen Sie den CPV-Filter, um die Branche einzugrenzen"
     },

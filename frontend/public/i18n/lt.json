@@ -559,7 +559,7 @@
   },
   "search": {
     "title": "Pirkimų paieška",
-    "subtitle": "Skelbimai iš TED (ES ir kitos šalys) ir Lenkijos viešųjų pirkimų biuletenio (Lenkijos nacionaliniai pirkimai).",
+    "subtitle": "Skelbimai iš TED (visa ES) ir nacionaliniai skelbimai iš Lenkijos, Prancūzijos, Ispanijos, Vokietijos, Latvijos, Graikijos ir Estijos vienoje vietoje, atnaujinami automatiškai.",
     "q": "Ieškoti pavadinime ir aprašyme",
     "qPlaceholder": "pvz., mokyklos statyba, ERP programinė įranga",
     "submit": "Ieškoti",
@@ -638,7 +638,7 @@
     "sourceNote": "Šaltiniai: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "{{from}}–{{to}} iš {{total}}",
     "strip": {
-      "sources": "TED + Lenkijos viešųjų pirkimų biuletenis",
+      "sources": "TED + 7 nacionaliniai portalai",
       "fulltext": "Ieško pavadinimuose ir aprašymuose (nepaisant diakritinių ženklų)",
       "cpv": "Sričiai susiaurinti naudokite BVPŽ filtrą"
     },
