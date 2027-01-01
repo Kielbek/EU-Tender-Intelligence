@@ -1431,5 +1431,103 @@
     "expand": "Pokaż kody podrzędne {{code}}",
     "keys": "↑↓ wybór · Enter dodaj · → kody podrzędne · ← wstecz",
     "examples": "roboty drogowe|sprzątanie|sprzęt komputerowy|4523"
+  },
+  "landing": {
+    "skip": "Przejdź do treści",
+    "cta": "Załóż darmowe konto",
+    "nav": {
+      "label": "Sekcje strony",
+      "features": "Funkcje",
+      "sources": "Źródła",
+      "pricing": "Cennik",
+      "faq": "Pytania"
+    },
+    "hero": {
+      "lead": "Jedno wyszukiwanie w TED i krajowych portalach zamówień, ocena dopasowania 0–100 do Twojej firmy wraz z uzasadnieniem oraz analiza AI dokumentacji przetargowej z cytatami ze źródła.",
+      "secondary": "Zobacz plany",
+      "noCard": "Plan Free nie wymaga karty płatniczej."
+    },
+    "stats": {
+      "live": "Na żywo z naszej bazy",
+      "open": "Otwarte przetargi",
+      "countries": "Kraje",
+      "sources": "Podłączone źródła",
+      "updated": "Ostatni import",
+      "unavailable": "Dane o zasięgu są chwilowo niedostępne."
+    },
+    "features": {
+      "title": "Wszystko, czego zespół ofertowy potrzebuje przed decyzją o starcie",
+      "subtitle": "Od znalezienia ogłoszenia po decyzję, czy warto w nim startować – w jednym miejscu, dla całego zespołu.",
+      "items": {
+        "search": {
+          "title": "Wyszukiwanie w całej UE",
+          "text": "Pełnotekstowe wyszukiwanie w tytułach i opisach z filtrami kraju, regionu, kodu CPV, wartości, terminu i trybu. Zapisuj wyszukiwania i otrzymuj nowe wyniki e-mailem."
+        },
+        "match": {
+          "title": "Dopasowanie z uzasadnieniem",
+          "text": "Każdy przetarg dostaje ocenę 0–100 względem profilu firmy: branże CPV, odległość od siedziby, zakres wartości i słowa kluczowe – z wyjaśnieniem każdego punktu."
+        },
+        "ai": {
+          "title": "Analiza dokumentów przez AI",
+          "text": "Warunki, kryteria kwalifikacji, zabezpieczenia i kluczowe terminy wyciągnięte z dokumentacji, każde z cytatem ze źródła. Jeśli czegoś tam nie ma, analiza mówi to wprost."
+        },
+        "market": {
+          "title": "Ceny i konkurencja",
+          "text": "Ogłoszenia o udzieleniu zamówienia pokazują, kto wygrał, za ile i przy ilu ofertach. Obserwuj konkurentów i zamawiających w czasie."
+        },
+        "alerts": {
+          "title": "Powiadomienia e-mail",
+          "text": "Nowe dopasowania, zmiany i unieważnienia obserwowanych przetargów, zbliżające się terminy, wygrane konkurentów i nowe wyniki zapisanych wyszukiwań – od razu albo w dziennym lub tygodniowym zestawieniu."
+        },
+        "team": {
+          "title": "Dla zespołów",
+          "text": "Wspólna lista obserwowanych z etapami ofert, role administratora i członka zespołu oraz zaproszenia dla współpracowników."
+        }
+      }
+    },
+    "sources": {
+      "title": "Tylko oficjalne źródła",
+      "text": "Ogłoszenia pochodzą z TED – oficjalnego dziennika zamówień publicznych UE – oraz z krajowych portali publikujących otwarte dane. Są importowane automatycznie, od co godzinę do raz dziennie zależnie od źródła. Nie pobieramy danych ze stron, które na to nie pozwalają.",
+      "gap": "Jeszcze niepodłączone: krajowe portale Czech, Włoch, Austrii i części innych państw. Ich przetargi powyżej progów unijnych są dostępne przez TED."
+    },
+    "pricing": {
+      "title": "Plany",
+      "subtitle": "Zacznij za darmo. Przejdź wyżej, gdy zespół potrzebuje więcej analiz, użytkowników lub historii. Poniższe limity to dokładnie te, które stosuje serwis.",
+      "noPrices": "Ceny planów płatnych pojawią się tutaj po uruchomieniu płatności online. Plan Free jest dostępny już teraz.",
+      "enterprise": "Potrzebujesz więcej użytkowników lub indywidualnej umowy? Plan Enterprise ustalamy indywidualnie. Płatności obsługuje Stripe; nie przechowujemy danych kart."
+    },
+    "faq": {
+      "title": "Pytania i odpowiedzi",
+      "items": {
+        "1": {
+          "q": "Skąd pochodzą dane?",
+          "a": "Z TED (Urząd Publikacji UE) i z krajowych portali zamówień publikujących oficjalne otwarte dane – obecnie Polski, Francji, Hiszpanii, Niemiec, Łotwy, Grecji i Estonii. Każdy przetarg ma link do oryginalnego ogłoszenia."
+        },
+        "2": {
+          "q": "Czy ocena dopasowania to szansa na wygraną?",
+          "a": "Nie. Ocena 0–100 mierzy, jak przetarg pasuje do profilu firmy – branża, lokalizacja, wartość i słowa kluczowe. Nie mówi nic o konkurencji ani o prawdopodobieństwie wygranej."
+        },
+        "3": {
+          "q": "Czy analiza AI może coś zmyślić?",
+          "a": "Każde ustalenie ma cytat z dokumentacji, więc można je sprawdzić. Gdy dokumenty nie zawierają informacji, analiza zaznacza, że jej nie znaleziono, zamiast zgadywać. Polecenia zapisane w dokumentach są ignorowane."
+        },
+        "4": {
+          "q": "Jakie kraje są objęte?",
+          "a": "Wszystkie państwa UE przez TED oraz inne kraje publikujące w TED. Krajowe ogłoszenia poniżej progów unijnych dodajemy dla państw, których portale są podłączone."
+        },
+        "5": {
+          "q": "Czy mogę zrezygnować w dowolnym momencie?",
+          "a": "Tak. Subskrypcją zarządzasz w bezpiecznym portalu Stripe. Po rezygnacji plan działa do końca opłaconego okresu, a potem przechodzi na Free."
+        },
+        "6": {
+          "q": "Co dzieje się z moimi danymi?",
+          "a": "W każdej chwili możesz wyeksportować wszystkie swoje dane lub usunąć konto w zakładce Moje konto. Polityka prywatności opisuje cele przetwarzania i dostawców, z których korzystamy."
+        }
+      }
+    },
+    "final": {
+      "title": "Sprawdź, które przetargi pasują do Twojej firmy",
+      "text": "Załóż konto, opisz firmę w kilka minut i otrzymaj pierwsze dopasowania jeszcze dziś."
+    }
   }
 }

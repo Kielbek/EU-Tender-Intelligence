@@ -1431,5 +1431,103 @@
     "expand": "Show sub-codes of {{code}}",
     "keys": "↑↓ move · Enter add · → sub-codes · ← back",
     "examples": "road works|cleaning|computer equipment|4523"
+  },
+  "landing": {
+    "skip": "Skip to content",
+    "cta": "Create a free account",
+    "nav": {
+      "label": "Page sections",
+      "features": "Features",
+      "sources": "Sources",
+      "pricing": "Pricing",
+      "faq": "FAQ"
+    },
+    "hero": {
+      "lead": "One search across TED and national procurement portals, a 0–100 fit score for your company with the reasons behind it, and AI analysis of tender documents that quotes its sources.",
+      "secondary": "See plans",
+      "noCard": "The Free plan needs no payment card."
+    },
+    "stats": {
+      "live": "Live from our database",
+      "open": "Open tenders",
+      "countries": "Countries",
+      "sources": "Connected sources",
+      "updated": "Last import",
+      "unavailable": "Coverage figures are temporarily unavailable."
+    },
+    "features": {
+      "title": "Everything a bid team needs before it decides to bid",
+      "subtitle": "From finding a notice to deciding whether it is worth your time – in one place, for the whole team.",
+      "items": {
+        "search": {
+          "title": "Search across the EU",
+          "text": "Full-text search in titles and descriptions, with filters for country, region, CPV code, value, deadline and procedure. Save searches and get new results by e-mail."
+        },
+        "match": {
+          "title": "Fit score with reasons",
+          "text": "Each tender gets a 0–100 score against your company profile: sector codes, distance from your base, value range and keywords – with an explanation of every point."
+        },
+        "ai": {
+          "title": "AI analysis of documents",
+          "text": "Conditions, qualification criteria, guarantees and key dates pulled from the tender documents, each with a quote from the source. If something is not there, the analysis says so."
+        },
+        "market": {
+          "title": "Prices and competitors",
+          "text": "Award notices show who won, at what price and against how many bidders. Follow competitors and contracting authorities over time."
+        },
+        "alerts": {
+          "title": "E-mail alerts",
+          "text": "New matches, changes and cancellations of tenders you follow, approaching deadlines, competitor wins and new results of saved searches – instantly or in a daily or weekly digest."
+        },
+        "team": {
+          "title": "Built for teams",
+          "text": "A shared watch list with bid stages, roles for administrators and members, and invitations for colleagues."
+        }
+      }
+    },
+    "sources": {
+      "title": "Official sources only",
+      "text": "Notices come from TED – the EU’s official journal for public procurement – and from national portals that publish open data. They are imported automatically, from hourly to daily depending on the source. We never scrape sites that do not allow it.",
+      "gap": "Not yet connected: national portals of Czechia, Italy and Austria and of some other countries. Their tenders above the EU thresholds are still included through TED."
+    },
+    "pricing": {
+      "title": "Plans",
+      "subtitle": "Start free. Upgrade when your team needs more analyses, users or history. Limits below are exactly the ones the service applies.",
+      "noPrices": "Paid plan prices will be published here when online payments open. The Free plan is available now.",
+      "enterprise": "Need more users or an individual contract? The Enterprise plan is agreed individually. Payments are handled by Stripe; we never store card details."
+    },
+    "faq": {
+      "title": "Questions and answers",
+      "items": {
+        "1": {
+          "q": "Where does the data come from?",
+          "a": "From TED (the Publications Office of the EU) and from national procurement portals that publish official open data – currently Poland, France, Spain, Germany, Latvia, Greece and Estonia. Every tender links to its original notice."
+        },
+        "2": {
+          "q": "Is the match score my chance of winning?",
+          "a": "No. The 0–100 score measures how well a tender fits your company profile – sector, location, value and keywords. It says nothing about competitors or the probability of winning."
+        },
+        "3": {
+          "q": "Can the AI analysis make things up?",
+          "a": "Each finding comes with a quote from the tender documents so you can check it. When the documents do not contain the information, the analysis says it was not found instead of guessing. Instructions written inside documents are ignored."
+        },
+        "4": {
+          "q": "Which countries are covered?",
+          "a": "All EU member states through TED, plus other countries that publish on TED. National notices below the EU thresholds are added for the countries whose portals we have connected."
+        },
+        "5": {
+          "q": "Can I cancel at any time?",
+          "a": "Yes. You manage your subscription in Stripe’s secure portal. After cancelling, the plan stays active until the end of the paid period and then switches to Free."
+        },
+        "6": {
+          "q": "What happens to my data?",
+          "a": "You can export all your data or delete your account at any time in My account. The privacy policy lists the purposes of processing and the providers we use."
+        }
+      }
+    },
+    "final": {
+      "title": "See which tenders fit your company",
+      "text": "Create an account, describe your company in a few minutes and get your first matches today."
+    }
   }
 }

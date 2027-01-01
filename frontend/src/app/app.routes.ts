@@ -34,6 +34,11 @@ export const routes: Routes = [
     ],
   },
   {
+    path: 'welcome',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./features/landing/landing.page').then((m) => m.LandingPage),
+  },
+  {
     path: 'setup',
     canActivate: [authGuard],
     loadComponent: () => import('./features/setup/setup.page').then((m) => m.SetupPage),

@@ -21,6 +21,9 @@ class SystemStatusIntegrationTest {
     @Autowired
     MockMvc mvc;
 
+    @Autowired
+    org.springframework.jdbc.core.JdbcTemplate jdbc;
+
     @Test
     void reportsHealthyDependenciesAndMigratedReferenceData() throws Exception {
         mvc.perform(get("/api/v1/system/status"))
@@ -36,6 +39,17 @@ class SystemStatusIntegrationTest {
                 .andExpect(jsonPath("$.integrations[?(@.code=='TED_SEARCH_API')].status").value("READY"))
                 .andExpect(jsonPath("$.integrations[?(@.code=='EMAIL_SMTP')].status")
                         .value("PENDING_CONFIGURATION"));
+    }
+
+    @Test
+    void coverageIsPublicAndCountedFromTheDatabase() throws Exception {
+        Long open = jdbc.queryForObject("select count(*) from tenders where status = 'OPEN'", Long.class);
+        mvc.perform(get("/api/v1/system/coverage"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.openTenders").value(open.intValue()))
+                .andExpect(jsonPath("$.sources[0]").value("TED"))
+                .andExpect(jsonPath("$.sources", org.hamcrest.Matchers.not(hasItem("IT_ANAC"))))
+                .andExpect(jsonPath("$.sources", org.hamcrest.Matchers.not(hasItem("ECB_FX"))));
     }
 
     @Test

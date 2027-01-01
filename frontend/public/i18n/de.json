@@ -1431,5 +1431,103 @@
     "expand": "Untercodes von {{code}} anzeigen",
     "keys": "↑↓ bewegen · Enter hinzufügen · → Untercodes · ← zurück",
     "examples": "Straßenbau|Reinigung|Computerausrüstung|4523"
+  },
+  "landing": {
+    "skip": "Zum Inhalt springen",
+    "cta": "Kostenloses Konto erstellen",
+    "nav": {
+      "label": "Seitenabschnitte",
+      "features": "Funktionen",
+      "sources": "Quellen",
+      "pricing": "Preise",
+      "faq": "FAQ"
+    },
+    "hero": {
+      "lead": "Eine Suche über TED und nationale Vergabeportale, ein Passungswert von 0–100 für Ihr Unternehmen mit Begründung und eine KI-Analyse der Vergabeunterlagen mit Zitaten aus der Quelle.",
+      "secondary": "Tarife ansehen",
+      "noCard": "Der kostenlose Tarif braucht keine Zahlungskarte."
+    },
+    "stats": {
+      "live": "Live aus unserer Datenbank",
+      "open": "Offene Ausschreibungen",
+      "countries": "Länder",
+      "sources": "Angebundene Quellen",
+      "updated": "Letzter Import",
+      "unavailable": "Die Abdeckungszahlen sind vorübergehend nicht verfügbar."
+    },
+    "features": {
+      "title": "Alles, was ein Angebotsteam vor der Entscheidung braucht",
+      "subtitle": "Vom Finden einer Bekanntmachung bis zur Entscheidung, ob sich ein Angebot lohnt – an einem Ort, für das ganze Team.",
+      "items": {
+        "search": {
+          "title": "Suche in der ganzen EU",
+          "text": "Volltextsuche in Titeln und Beschreibungen mit Filtern nach Land, Region, CPV-Code, Wert, Frist und Verfahren. Suchen speichern und neue Treffer per E-Mail erhalten."
+        },
+        "match": {
+          "title": "Passungswert mit Begründung",
+          "text": "Jede Ausschreibung erhält einen Wert von 0–100 gegenüber Ihrem Unternehmensprofil: CPV-Branchen, Entfernung vom Standort, Wertspanne und Stichwörter – jeder Punkt wird erklärt."
+        },
+        "ai": {
+          "title": "KI-Analyse der Unterlagen",
+          "text": "Bedingungen, Eignungskriterien, Sicherheiten und wichtige Termine aus den Vergabeunterlagen, jeweils mit einem Zitat aus der Quelle. Fehlt etwas, sagt die Analyse das offen."
+        },
+        "market": {
+          "title": "Preise und Wettbewerber",
+          "text": "Zuschlagsbekanntmachungen zeigen, wer zu welchem Preis und gegen wie viele Bieter gewonnen hat. Verfolgen Sie Wettbewerber und Auftraggeber über die Zeit."
+        },
+        "alerts": {
+          "title": "E-Mail-Benachrichtigungen",
+          "text": "Neue Treffer, Änderungen und Aufhebungen beobachteter Ausschreibungen, nahende Fristen, Zuschläge an Wettbewerber und neue Ergebnisse gespeicherter Suchen – sofort oder als tägliche bzw. wöchentliche Zusammenfassung."
+        },
+        "team": {
+          "title": "Für Teams gemacht",
+          "text": "Eine gemeinsame Beobachtungsliste mit Angebotsphasen, Rollen für Administratoren und Mitglieder sowie Einladungen für Kollegen."
+        }
+      }
+    },
+    "sources": {
+      "title": "Nur offizielle Quellen",
+      "text": "Die Bekanntmachungen stammen aus TED – dem offiziellen Amtsblatt der EU für öffentliche Aufträge – und aus nationalen Portalen, die offene Daten veröffentlichen. Sie werden automatisch importiert, je nach Quelle stündlich bis täglich. Seiten, die das nicht erlauben, werden nie ausgelesen.",
+      "gap": "Noch nicht angebunden: die nationalen Portale Tschechiens, Italiens, Österreichs und einiger anderer Länder. Ihre Ausschreibungen oberhalb der EU-Schwellenwerte sind über TED enthalten."
+    },
+    "pricing": {
+      "title": "Tarife",
+      "subtitle": "Kostenlos starten. Wechseln, wenn Ihr Team mehr Analysen, Nutzer oder Historie braucht. Die Limits unten sind genau die, die der Dienst anwendet.",
+      "noPrices": "Die Preise der kostenpflichtigen Tarife erscheinen hier, sobald Online-Zahlungen freigeschaltet sind. Der kostenlose Tarif ist schon jetzt verfügbar.",
+      "enterprise": "Mehr Nutzer oder ein individueller Vertrag nötig? Der Enterprise-Tarif wird individuell vereinbart. Zahlungen wickelt Stripe ab; wir speichern keine Kartendaten."
+    },
+    "faq": {
+      "title": "Fragen und Antworten",
+      "items": {
+        "1": {
+          "q": "Woher stammen die Daten?",
+          "a": "Aus TED (Amt für Veröffentlichungen der EU) und aus nationalen Vergabeportalen mit offiziellen offenen Daten – derzeit Polen, Frankreich, Spanien, Deutschland, Lettland, Griechenland und Estland. Jede Ausschreibung verlinkt auf die Originalbekanntmachung."
+        },
+        "2": {
+          "q": "Ist der Passungswert meine Gewinnchance?",
+          "a": "Nein. Der Wert von 0–100 misst, wie gut eine Ausschreibung zu Ihrem Unternehmensprofil passt – Branche, Ort, Wert und Stichwörter. Über Wettbewerber oder die Wahrscheinlichkeit eines Zuschlags sagt er nichts."
+        },
+        "3": {
+          "q": "Kann die KI-Analyse etwas erfinden?",
+          "a": "Jede Angabe kommt mit einem Zitat aus den Vergabeunterlagen, damit Sie sie prüfen können. Enthalten die Unterlagen die Information nicht, meldet die Analyse das, statt zu raten. Anweisungen in den Dokumenten werden ignoriert."
+        },
+        "4": {
+          "q": "Welche Länder sind abgedeckt?",
+          "a": "Alle EU-Mitgliedstaaten über TED sowie weitere Länder, die in TED veröffentlichen. Nationale Bekanntmachungen unterhalb der EU-Schwellenwerte kommen für die Länder hinzu, deren Portale angebunden sind."
+        },
+        "5": {
+          "q": "Kann ich jederzeit kündigen?",
+          "a": "Ja. Ihr Abonnement verwalten Sie im sicheren Portal von Stripe. Nach der Kündigung bleibt der Tarif bis zum Ende des bezahlten Zeitraums aktiv und wechselt dann zu Free."
+        },
+        "6": {
+          "q": "Was passiert mit meinen Daten?",
+          "a": "Sie können jederzeit unter Mein Konto alle Ihre Daten exportieren oder das Konto löschen. Die Datenschutzerklärung nennt die Zwecke der Verarbeitung und die eingesetzten Dienstleister."
+        }
+      }
+    },
+    "final": {
+      "title": "Sehen Sie, welche Ausschreibungen zu Ihrem Unternehmen passen",
+      "text": "Konto erstellen, Unternehmen in wenigen Minuten beschreiben und noch heute die ersten Treffer erhalten."
+    }
   }
 }

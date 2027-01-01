@@ -1431,5 +1431,103 @@
     "expand": "Visa underkoder till {{code}}",
     "keys": "↑↓ flytta · Enter lägg till · → underkoder · ← tillbaka",
     "examples": "vägarbeten|städning|datorutrustning|4523"
+  },
+  "landing": {
+    "skip": "Hoppa till innehållet",
+    "cta": "Skapa ett gratis konto",
+    "nav": {
+      "label": "Sidans avsnitt",
+      "features": "Funktioner",
+      "sources": "Källor",
+      "pricing": "Priser",
+      "faq": "Frågor"
+    },
+    "hero": {
+      "lead": "En sökning i TED och nationella upphandlingsportaler, ett matchningsvärde på 0–100 för ditt företag med motivering och AI-analys av upphandlingsdokumenten med citat från källan.",
+      "secondary": "Se abonnemang",
+      "noCard": "Gratisabonnemanget kräver inget betalkort."
+    },
+    "stats": {
+      "live": "Live från vår databas",
+      "open": "Öppna upphandlingar",
+      "countries": "Länder",
+      "sources": "Anslutna källor",
+      "updated": "Senaste import",
+      "unavailable": "Täckningssiffrorna är tillfälligt otillgängliga."
+    },
+    "features": {
+      "title": "Allt ett anbudsteam behöver innan det bestämmer sig för att lämna anbud",
+      "subtitle": "Från att hitta ett meddelande till beslutet om det är värt att lämna anbud – på ett ställe, för hela teamet.",
+      "items": {
+        "search": {
+          "title": "Sök i hela EU",
+          "text": "Fritextsökning i titlar och beskrivningar med filter för land, region, CPV-kod, värde, sista dag och förfarande. Spara sökningar och få nya träffar via e-post."
+        },
+        "match": {
+          "title": "Matchning med motivering",
+          "text": "Varje upphandling får ett värde på 0–100 mot företagsprofilen: CPV-branscher, avstånd från säte, värdeintervall och nyckelord – med en förklaring av varje poäng."
+        },
+        "ai": {
+          "title": "AI-analys av dokument",
+          "text": "Villkor, kvalificeringskrav, säkerheter och viktiga datum ur upphandlingsdokumenten, vart och ett med ett citat från källan. Saknas något säger analysen det rakt ut."
+        },
+        "market": {
+          "title": "Priser och konkurrenter",
+          "text": "Meddelanden om tilldelning visar vem som vann, till vilket pris och mot hur många anbudsgivare. Följ konkurrenter och upphandlande myndigheter över tid."
+        },
+        "alerts": {
+          "title": "E-postaviseringar",
+          "text": "Nya matchningar, ändringar och avbrytanden av bevakade upphandlingar, sista dagar som närmar sig, konkurrenters vinster och nya resultat av sparade sökningar – direkt eller i en daglig eller veckovis sammanställning."
+        },
+        "team": {
+          "title": "Byggt för team",
+          "text": "En gemensam bevakningslista med anbudsfaser, roller för administratörer och medlemmar samt inbjudningar till kolleger."
+        }
+      }
+    },
+    "sources": {
+      "title": "Bara officiella källor",
+      "text": "Meddelandena kommer från TED – EU:s officiella tidning för offentlig upphandling – och från nationella portaler som publicerar öppna data. De importeras automatiskt, från varje timme till en gång per dag beroende på källa. Vi skrapar aldrig webbplatser som inte tillåter det.",
+      "gap": "Ännu inte anslutna: de nationella portalerna i Tjeckien, Italien, Österrike och några andra länder. Deras upphandlingar över EU:s tröskelvärden finns med via TED."
+    },
+    "pricing": {
+      "title": "Abonnemang",
+      "subtitle": "Börja gratis. Uppgradera när teamet behöver fler analyser, användare eller mer historik. Gränserna nedan är exakt de som tjänsten tillämpar.",
+      "noPrices": "Priserna för betalabonnemang publiceras här när onlinebetalning öppnar. Gratisabonnemanget finns redan nu.",
+      "enterprise": "Behöver ni fler användare eller ett eget avtal? Enterprise-abonnemanget avtalas individuellt. Betalningar hanteras av Stripe; vi sparar inga kortuppgifter."
+    },
+    "faq": {
+      "title": "Frågor och svar",
+      "items": {
+        "1": {
+          "q": "Var kommer uppgifterna ifrån?",
+          "a": "Från TED (EU:s publikationsbyrå) och från nationella upphandlingsportaler som publicerar officiella öppna data – för närvarande Polen, Frankrike, Spanien, Tyskland, Lettland, Grekland och Estland. Varje upphandling länkar till det ursprungliga meddelandet."
+        },
+        "2": {
+          "q": "Är matchningsvärdet min chans att vinna?",
+          "a": "Nej. Värdet 0–100 mäter hur väl en upphandling passar företagsprofilen – bransch, plats, värde och nyckelord. Det säger ingenting om konkurrenter eller sannolikheten att vinna."
+        },
+        "3": {
+          "q": "Kan AI-analysen hitta på saker?",
+          "a": "Varje fynd har ett citat ur upphandlingsdokumenten så att du kan kontrollera det. När dokumenten inte innehåller uppgiften anger analysen att den inte hittades i stället för att gissa. Instruktioner som står i dokumenten ignoreras."
+        },
+        "4": {
+          "q": "Vilka länder täcks?",
+          "a": "Alla EU:s medlemsstater via TED samt andra länder som publicerar i TED. Nationella meddelanden under EU:s tröskelvärden läggs till för de länder vars portaler är anslutna."
+        },
+        "5": {
+          "q": "Kan jag säga upp när som helst?",
+          "a": "Ja. Du hanterar abonnemanget i Stripes säkra portal. Efter uppsägning gäller abonnemanget till slutet av den betalda perioden och övergår sedan till Free."
+        },
+        "6": {
+          "q": "Vad händer med mina uppgifter?",
+          "a": "Du kan när som helst exportera alla dina uppgifter eller radera ditt konto under Mitt konto. Integritetspolicyn anger ändamålen med behandlingen och de leverantörer vi använder."
+        }
+      }
+    },
+    "final": {
+      "title": "Se vilka upphandlingar som passar ditt företag",
+      "text": "Skapa ett konto, beskriv företaget på några minuter och få dina första matchningar redan i dag."
+    }
   }
 }

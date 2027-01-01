@@ -1431,5 +1431,103 @@
     "expand": "Ver subcódigos de {{code}}",
     "keys": "↑↓ mover · Intro añadir · → subcódigos · ← atrás",
     "examples": "obras de carretera|limpieza|equipos informáticos|4523"
+  },
+  "landing": {
+    "skip": "Saltar al contenido",
+    "cta": "Crear una cuenta gratuita",
+    "nav": {
+      "label": "Secciones de la página",
+      "features": "Funciones",
+      "sources": "Fuentes",
+      "pricing": "Precios",
+      "faq": "Preguntas"
+    },
+    "hero": {
+      "lead": "Una sola búsqueda en TED y en los portales nacionales de contratación, una puntuación de ajuste de 0 a 100 para su empresa con sus motivos y un análisis con IA de los pliegos que cita sus fuentes.",
+      "secondary": "Ver planes",
+      "noCard": "El plan gratuito no requiere tarjeta de pago."
+    },
+    "stats": {
+      "live": "En directo desde nuestra base de datos",
+      "open": "Licitaciones abiertas",
+      "countries": "Países",
+      "sources": "Fuentes conectadas",
+      "updated": "Última importación",
+      "unavailable": "Las cifras de cobertura no están disponibles temporalmente."
+    },
+    "features": {
+      "title": "Todo lo que un equipo de ofertas necesita antes de decidir presentarse",
+      "subtitle": "Desde encontrar un anuncio hasta decidir si merece la pena – en un solo lugar y para todo el equipo.",
+      "items": {
+        "search": {
+          "title": "Búsqueda en toda la UE",
+          "text": "Búsqueda de texto completo en títulos y descripciones, con filtros por país, región, código CPV, valor, plazo y procedimiento. Guarde búsquedas y reciba los nuevos resultados por correo."
+        },
+        "match": {
+          "title": "Ajuste con explicación",
+          "text": "Cada licitación recibe una puntuación de 0 a 100 frente al perfil de su empresa: códigos CPV, distancia a su sede, rango de valor y palabras clave – con la explicación de cada punto."
+        },
+        "ai": {
+          "title": "Análisis de pliegos con IA",
+          "text": "Condiciones, criterios de solvencia, garantías y fechas clave extraídos de los pliegos, cada uno con una cita de la fuente. Si algo no aparece, el análisis lo dice claramente."
+        },
+        "market": {
+          "title": "Precios y competidores",
+          "text": "Los anuncios de adjudicación muestran quién ganó, a qué precio y frente a cuántos licitadores. Siga a competidores y órganos de contratación a lo largo del tiempo."
+        },
+        "alerts": {
+          "title": "Avisos por correo",
+          "text": "Nuevas coincidencias, cambios y anulaciones de las licitaciones que sigue, plazos próximos, adjudicaciones a competidores y nuevos resultados de búsquedas guardadas – al instante o en un resumen diario o semanal."
+        },
+        "team": {
+          "title": "Pensado para equipos",
+          "text": "Una lista de seguimiento compartida con fases de la oferta, roles de administrador y miembro, e invitaciones para compañeros."
+        }
+      }
+    },
+    "sources": {
+      "title": "Solo fuentes oficiales",
+      "text": "Los anuncios proceden de TED – el diario oficial de la UE para la contratación pública – y de portales nacionales que publican datos abiertos. Se importan automáticamente, desde cada hora hasta una vez al día según la fuente. Nunca extraemos datos de sitios que no lo permiten.",
+      "gap": "Aún sin conectar: los portales nacionales de Chequia, Italia, Austria y algunos otros países. Sus licitaciones por encima de los umbrales de la UE se incluyen a través de TED."
+    },
+    "pricing": {
+      "title": "Planes",
+      "subtitle": "Empiece gratis. Cambie de plan cuando su equipo necesite más análisis, usuarios o historial. Los límites de abajo son exactamente los que aplica el servicio.",
+      "noPrices": "Los precios de los planes de pago se publicarán aquí cuando se abran los pagos en línea. El plan gratuito ya está disponible.",
+      "enterprise": "¿Necesita más usuarios o un contrato a medida? El plan Enterprise se acuerda individualmente. Los pagos los gestiona Stripe; no guardamos datos de tarjetas."
+    },
+    "faq": {
+      "title": "Preguntas y respuestas",
+      "items": {
+        "1": {
+          "q": "¿De dónde vienen los datos?",
+          "a": "De TED (Oficina de Publicaciones de la UE) y de portales nacionales de contratación que publican datos abiertos oficiales – actualmente Polonia, Francia, España, Alemania, Letonia, Grecia y Estonia. Cada licitación enlaza con su anuncio original."
+        },
+        "2": {
+          "q": "¿La puntuación de ajuste es mi probabilidad de ganar?",
+          "a": "No. La puntuación de 0 a 100 mide cuánto encaja una licitación con el perfil de su empresa – sector, ubicación, valor y palabras clave. No dice nada sobre los competidores ni sobre la probabilidad de ganar."
+        },
+        "3": {
+          "q": "¿Puede el análisis con IA inventarse cosas?",
+          "a": "Cada hallazgo incluye una cita de los pliegos para que pueda comprobarlo. Cuando los documentos no contienen la información, el análisis indica que no se encontró en lugar de adivinar. Las instrucciones escritas dentro de los documentos se ignoran."
+        },
+        "4": {
+          "q": "¿Qué países se cubren?",
+          "a": "Todos los Estados miembros de la UE a través de TED, y otros países que publican en TED. Los anuncios nacionales por debajo de los umbrales de la UE se añaden para los países cuyos portales están conectados."
+        },
+        "5": {
+          "q": "¿Puedo cancelar en cualquier momento?",
+          "a": "Sí. Gestiona su suscripción en el portal seguro de Stripe. Tras cancelar, el plan sigue activo hasta el final del periodo pagado y después pasa a Free."
+        },
+        "6": {
+          "q": "¿Qué pasa con mis datos?",
+          "a": "Puede exportar todos sus datos o eliminar su cuenta en cualquier momento desde Mi cuenta. La política de privacidad indica los fines del tratamiento y los proveedores que utilizamos."
+        }
+      }
+    },
+    "final": {
+      "title": "Descubra qué licitaciones encajan con su empresa",
+      "text": "Cree una cuenta, describa su empresa en pocos minutos y reciba hoy mismo sus primeras coincidencias."
+    }
   }
 }

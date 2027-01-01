@@ -1431,5 +1431,103 @@
     "expand": "Subcodes van {{code}} tonen",
     "keys": "↑↓ verplaatsen · Enter toevoegen · → subcodes · ← terug",
     "examples": "wegenbouw|schoonmaak|computerapparatuur|4523"
+  },
+  "landing": {
+    "skip": "Naar de inhoud",
+    "cta": "Gratis account aanmaken",
+    "nav": {
+      "label": "Paginaonderdelen",
+      "features": "Functies",
+      "sources": "Bronnen",
+      "pricing": "Prijzen",
+      "faq": "Vragen"
+    },
+    "hero": {
+      "lead": "Eén zoekopdracht in TED en nationale aanbestedingsportalen, een passingsscore van 0–100 voor uw bedrijf met de redenen erbij, en AI-analyse van aanbestedingsstukken met citaten uit de bron.",
+      "secondary": "Abonnementen bekijken",
+      "noCard": "Voor het gratis abonnement is geen betaalkaart nodig."
+    },
+    "stats": {
+      "live": "Live uit onze database",
+      "open": "Open aanbestedingen",
+      "countries": "Landen",
+      "sources": "Gekoppelde bronnen",
+      "updated": "Laatste import",
+      "unavailable": "De dekkingscijfers zijn tijdelijk niet beschikbaar."
+    },
+    "features": {
+      "title": "Alles wat een tenderteam nodig heeft voordat het besluit in te schrijven",
+      "subtitle": "Van het vinden van een aankondiging tot het besluit of inschrijven loont – op één plek, voor het hele team.",
+      "items": {
+        "search": {
+          "title": "Zoeken in de hele EU",
+          "text": "Zoeken in de volledige tekst van titels en beschrijvingen, met filters op land, regio, CPV-code, waarde, termijn en procedure. Sla zoekopdrachten op en ontvang nieuwe resultaten per e-mail."
+        },
+        "match": {
+          "title": "Passingsscore met uitleg",
+          "text": "Elke aanbesteding krijgt een score van 0–100 ten opzichte van uw bedrijfsprofiel: CPV-codes, afstand tot uw vestiging, waardebereik en trefwoorden – met uitleg bij elk punt."
+        },
+        "ai": {
+          "title": "AI-analyse van documenten",
+          "text": "Voorwaarden, geschiktheidseisen, zekerheden en belangrijke data uit de aanbestedingsstukken, elk met een citaat uit de bron. Staat iets er niet in, dan zegt de analyse dat."
+        },
+        "market": {
+          "title": "Prijzen en concurrenten",
+          "text": "Gunningsaankondigingen laten zien wie won, tegen welke prijs en tegen hoeveel inschrijvers. Volg concurrenten en aanbestedende diensten door de tijd."
+        },
+        "alerts": {
+          "title": "E-mailmeldingen",
+          "text": "Nieuwe matches, wijzigingen en intrekkingen van gevolgde aanbestedingen, naderende termijnen, gunningen aan concurrenten en nieuwe resultaten van opgeslagen zoekopdrachten – direct of in een dagelijks of wekelijks overzicht."
+        },
+        "team": {
+          "title": "Gemaakt voor teams",
+          "text": "Een gedeelde volglijst met inschrijvingsfasen, rollen voor beheerders en leden, en uitnodigingen voor collega’s."
+        }
+      }
+    },
+    "sources": {
+      "title": "Alleen officiële bronnen",
+      "text": "Aankondigingen komen uit TED – het officiële publicatieblad van de EU voor overheidsopdrachten – en uit nationale portalen die open data publiceren. Ze worden automatisch geïmporteerd, van elk uur tot eens per dag afhankelijk van de bron. We scrapen nooit sites die dat niet toestaan.",
+      "gap": "Nog niet gekoppeld: de nationale portalen van Tsjechië, Italië, Oostenrijk en enkele andere landen. Hun aanbestedingen boven de EU-drempels zijn wel opgenomen via TED."
+    },
+    "pricing": {
+      "title": "Abonnementen",
+      "subtitle": "Begin gratis. Stap over wanneer uw team meer analyses, gebruikers of historie nodig heeft. De limieten hieronder zijn precies die de dienst toepast.",
+      "noPrices": "De prijzen van betaalde abonnementen verschijnen hier zodra online betalen opengaat. Het gratis abonnement is nu al beschikbaar.",
+      "enterprise": "Meer gebruikers of een eigen contract nodig? Het Enterprise-abonnement wordt individueel afgesproken. Betalingen lopen via Stripe; wij bewaren geen kaartgegevens."
+    },
+    "faq": {
+      "title": "Vragen en antwoorden",
+      "items": {
+        "1": {
+          "q": "Waar komen de gegevens vandaan?",
+          "a": "Uit TED (Publicatiebureau van de EU) en uit nationale aanbestedingsportalen die officiële open data publiceren – momenteel Polen, Frankrijk, Spanje, Duitsland, Letland, Griekenland en Estland. Elke aanbesteding linkt naar de oorspronkelijke aankondiging."
+        },
+        "2": {
+          "q": "Is de passingsscore mijn kans om te winnen?",
+          "a": "Nee. De score van 0–100 meet hoe goed een aanbesteding past bij uw bedrijfsprofiel – sector, locatie, waarde en trefwoorden. Over concurrenten of de kans op gunning zegt hij niets."
+        },
+        "3": {
+          "q": "Kan de AI-analyse dingen verzinnen?",
+          "a": "Elke bevinding komt met een citaat uit de aanbestedingsstukken, zodat u die kunt controleren. Staat de informatie niet in de documenten, dan meldt de analyse dat in plaats van te gokken. Instructies in documenten worden genegeerd."
+        },
+        "4": {
+          "q": "Welke landen worden gedekt?",
+          "a": "Alle EU-lidstaten via TED, plus andere landen die in TED publiceren. Nationale aankondigingen onder de EU-drempels worden toegevoegd voor de landen waarvan de portalen gekoppeld zijn."
+        },
+        "5": {
+          "q": "Kan ik op elk moment opzeggen?",
+          "a": "Ja. U beheert uw abonnement in het beveiligde portaal van Stripe. Na opzegging blijft het abonnement actief tot het einde van de betaalde periode en gaat daarna over op Free."
+        },
+        "6": {
+          "q": "Wat gebeurt er met mijn gegevens?",
+          "a": "U kunt op elk moment al uw gegevens exporteren of uw account verwijderen via Mijn account. Het privacybeleid vermeldt de doelen van de verwerking en de leveranciers die we gebruiken."
+        }
+      }
+    },
+    "final": {
+      "title": "Bekijk welke aanbestedingen bij uw bedrijf passen",
+      "text": "Maak een account aan, beschrijf uw bedrijf in een paar minuten en ontvang vandaag nog uw eerste matches."
+    }
   }
 }

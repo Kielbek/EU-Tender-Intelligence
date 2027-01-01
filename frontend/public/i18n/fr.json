@@ -1431,5 +1431,103 @@
     "expand": "Afficher les sous-codes de {{code}}",
     "keys": "↑↓ déplacer · Entrée ajouter · → sous-codes · ← retour",
     "examples": "travaux routiers|nettoyage|matériel informatique|4523"
+  },
+  "landing": {
+    "skip": "Aller au contenu",
+    "cta": "Créer un compte gratuit",
+    "nav": {
+      "label": "Sections de la page",
+      "features": "Fonctionnalités",
+      "sources": "Sources",
+      "pricing": "Tarifs",
+      "faq": "FAQ"
+    },
+    "hero": {
+      "lead": "Une seule recherche dans TED et les portails nationaux de marchés publics, un score d’adéquation de 0 à 100 pour votre entreprise avec ses raisons, et une analyse IA des documents de consultation qui cite ses sources.",
+      "secondary": "Voir les offres",
+      "noCard": "L’offre gratuite ne demande aucune carte de paiement."
+    },
+    "stats": {
+      "live": "En direct de notre base",
+      "open": "Appels d’offres ouverts",
+      "countries": "Pays",
+      "sources": "Sources connectées",
+      "updated": "Dernier import",
+      "unavailable": "Les chiffres de couverture sont momentanément indisponibles."
+    },
+    "features": {
+      "title": "Tout ce dont une équipe a besoin avant de décider de répondre",
+      "subtitle": "De la découverte d’un avis à la décision d’y répondre ou non – au même endroit, pour toute l’équipe.",
+      "items": {
+        "search": {
+          "title": "Recherche dans toute l’UE",
+          "text": "Recherche plein texte dans les titres et descriptions, avec filtres par pays, région, code CPV, montant, date limite et procédure. Enregistrez vos recherches et recevez les nouveaux résultats par e-mail."
+        },
+        "match": {
+          "title": "Score d’adéquation expliqué",
+          "text": "Chaque appel d’offres reçoit un score de 0 à 100 selon le profil de votre entreprise : codes CPV, distance de votre siège, fourchette de montant et mots-clés – chaque point est expliqué."
+        },
+        "ai": {
+          "title": "Analyse IA des documents",
+          "text": "Conditions, critères de sélection, garanties et dates clés extraits des documents, chacun avec une citation de la source. Si une information manque, l’analyse le dit clairement."
+        },
+        "market": {
+          "title": "Prix et concurrents",
+          "text": "Les avis d’attribution montrent qui a gagné, à quel prix et face à combien de soumissionnaires. Suivez concurrents et acheteurs dans le temps."
+        },
+        "alerts": {
+          "title": "Alertes par e-mail",
+          "text": "Nouvelles correspondances, modifications et annulations des appels d’offres suivis, dates limites proches, marchés remportés par vos concurrents et nouveaux résultats des recherches enregistrées – immédiatement ou en récapitulatif quotidien ou hebdomadaire."
+        },
+        "team": {
+          "title": "Pensé pour les équipes",
+          "text": "Une liste de suivi partagée avec les étapes de réponse, des rôles administrateur et membre, et des invitations pour vos collègues."
+        }
+      }
+    },
+    "sources": {
+      "title": "Uniquement des sources officielles",
+      "text": "Les avis proviennent de TED – le journal officiel de l’UE pour les marchés publics – et de portails nationaux qui publient des données ouvertes. Ils sont importés automatiquement, de toutes les heures à une fois par jour selon la source. Nous n’aspirons jamais de sites qui ne l’autorisent pas.",
+      "gap": "Pas encore connectés : les portails nationaux de la Tchéquie, de l’Italie, de l’Autriche et de quelques autres pays. Leurs marchés au-dessus des seuils européens restent inclus via TED."
+    },
+    "pricing": {
+      "title": "Offres",
+      "subtitle": "Commencez gratuitement. Passez à l’offre supérieure quand votre équipe a besoin de plus d’analyses, d’utilisateurs ou d’historique. Les limites ci-dessous sont exactement celles appliquées par le service.",
+      "noPrices": "Les prix des offres payantes seront publiés ici à l’ouverture des paiements en ligne. L’offre gratuite est déjà disponible.",
+      "enterprise": "Besoin de plus d’utilisateurs ou d’un contrat sur mesure ? L’offre Enterprise se négocie individuellement. Les paiements sont gérés par Stripe ; nous ne conservons aucune donnée de carte."
+    },
+    "faq": {
+      "title": "Questions et réponses",
+      "items": {
+        "1": {
+          "q": "D’où viennent les données ?",
+          "a": "De TED (Office des publications de l’UE) et de portails nationaux de marchés publics publiant des données ouvertes officielles – actuellement la Pologne, la France, l’Espagne, l’Allemagne, la Lettonie, la Grèce et l’Estonie. Chaque appel d’offres renvoie à son avis d’origine."
+        },
+        "2": {
+          "q": "Le score d’adéquation est-il ma chance de gagner ?",
+          "a": "Non. Le score de 0 à 100 mesure à quel point un appel d’offres correspond au profil de votre entreprise – secteur, lieu, montant et mots-clés. Il ne dit rien des concurrents ni de la probabilité de gagner."
+        },
+        "3": {
+          "q": "L’analyse IA peut-elle inventer des choses ?",
+          "a": "Chaque constat est accompagné d’une citation des documents pour que vous puissiez le vérifier. Quand les documents ne contiennent pas l’information, l’analyse indique qu’elle est introuvable au lieu de deviner. Les instructions écrites dans les documents sont ignorées."
+        },
+        "4": {
+          "q": "Quels pays sont couverts ?",
+          "a": "Tous les États membres de l’UE via TED, ainsi que d’autres pays qui publient sur TED. Les avis nationaux sous les seuils européens sont ajoutés pour les pays dont les portails sont connectés."
+        },
+        "5": {
+          "q": "Puis-je résilier à tout moment ?",
+          "a": "Oui. Vous gérez votre abonnement dans le portail sécurisé de Stripe. Après résiliation, l’offre reste active jusqu’à la fin de la période payée, puis passe à Free."
+        },
+        "6": {
+          "q": "Que deviennent mes données ?",
+          "a": "Vous pouvez à tout moment exporter toutes vos données ou supprimer votre compte dans Mon compte. La politique de confidentialité indique les finalités du traitement et les prestataires utilisés."
+        }
+      }
+    },
+    "final": {
+      "title": "Découvrez les appels d’offres faits pour votre entreprise",
+      "text": "Créez un compte, décrivez votre entreprise en quelques minutes et recevez vos premières correspondances dès aujourd’hui."
+    }
   }
 }

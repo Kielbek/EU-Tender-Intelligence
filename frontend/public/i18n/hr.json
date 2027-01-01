@@ -1431,5 +1431,103 @@
     "expand": "Prikaži podkodove za {{code}}",
     "keys": "↑↓ pomicanje · Enter dodaj · → podkodovi · ← natrag",
     "examples": "radovi na cestama|čišćenje|računalna oprema|4523"
+  },
+  "landing": {
+    "skip": "Prijeđi na sadržaj",
+    "cta": "Otvori besplatni račun",
+    "nav": {
+      "label": "Dijelovi stranice",
+      "features": "Značajke",
+      "sources": "Izvori",
+      "pricing": "Cjenik",
+      "faq": "Pitanja"
+    },
+    "hero": {
+      "lead": "Jedno pretraživanje TED-a i nacionalnih portala javne nabave, ocjena podudaranja 0–100 za vašu tvrtku s obrazloženjem te analiza dokumentacije o nabavi umjetnom inteligencijom s citatima iz izvora.",
+      "secondary": "Pogledaj pakete",
+      "noCard": "Paket Free ne traži platnu karticu."
+    },
+    "stats": {
+      "live": "Uživo iz naše baze",
+      "open": "Otvoreni natječaji",
+      "countries": "Zemlje",
+      "sources": "Povezani izvori",
+      "updated": "Zadnji uvoz",
+      "unavailable": "Podaci o pokrivenosti trenutačno nisu dostupni."
+    },
+    "features": {
+      "title": "Sve što ponudbenom timu treba prije odluke o sudjelovanju",
+      "subtitle": "Od pronalaska obavijesti do odluke isplati li se sudjelovati – na jednom mjestu, za cijeli tim.",
+      "items": {
+        "search": {
+          "title": "Pretraživanje cijele EU",
+          "text": "Pretraživanje cijelog teksta naslova i opisa s filtrima po zemlji, regiji, CPV kodu, vrijednosti, roku i postupku. Spremite pretraživanja i primajte nove rezultate e-poštom."
+        },
+        "match": {
+          "title": "Podudaranje s obrazloženjem",
+          "text": "Svaki natječaj dobiva ocjenu 0–100 prema profilu tvrtke: CPV djelatnosti, udaljenost od sjedišta, raspon vrijednosti i ključne riječi – uz objašnjenje svakog boda."
+        },
+        "ai": {
+          "title": "Analiza dokumenata umjetnom inteligencijom",
+          "text": "Uvjeti, kriteriji sposobnosti, jamstva i ključni rokovi izdvojeni iz dokumentacije, svaki s citatom iz izvora. Ako nečega nema, analiza to jasno kaže."
+        },
+        "market": {
+          "title": "Cijene i konkurencija",
+          "text": "Obavijesti o dodjeli ugovora pokazuju tko je pobijedio, po kojoj cijeni i protiv koliko ponuditelja. Pratite konkurente i naručitelje kroz vrijeme."
+        },
+        "alerts": {
+          "title": "Obavijesti e-poštom",
+          "text": "Nova podudaranja, izmjene i poništenja praćenih natječaja, rokovi koji se približavaju, pobjede konkurenata i novi rezultati spremljenih pretraživanja – odmah ili u dnevnom odnosno tjednom pregledu."
+        },
+        "team": {
+          "title": "Za timove",
+          "text": "Zajednički popis praćenih natječaja s fazama ponude, ulogama administratora i člana te pozivnicama za kolege."
+        }
+      }
+    },
+    "sources": {
+      "title": "Samo službeni izvori",
+      "text": "Obavijesti dolaze iz TED-a – službenog lista EU za javnu nabavu – i s nacionalnih portala koji objavljuju otvorene podatke. Uvoze se automatski, ovisno o izvoru od svakog sata do jednom dnevno. Nikad ne prikupljamo podatke sa stranica koje to ne dopuštaju.",
+      "gap": "Još nisu povezani: nacionalni portali Češke, Italije, Austrije i nekih drugih zemalja. Njihovi natječaji iznad pragova EU uključeni su putem TED-a."
+    },
+    "pricing": {
+      "title": "Paketi",
+      "subtitle": "Počnite besplatno. Prijeđite na viši paket kad timu zatreba više analiza, korisnika ili povijesti. Ograničenja u nastavku točno su ona koja usluga primjenjuje.",
+      "noPrices": "Cijene plaćenih paketa objavit ćemo ovdje kad se otvore mrežna plaćanja. Paket Free dostupan je već sada.",
+      "enterprise": "Trebate više korisnika ili pojedinačni ugovor? Paket Enterprise dogovara se pojedinačno. Plaćanja obrađuje Stripe; ne pohranjujemo podatke o karticama."
+    },
+    "faq": {
+      "title": "Pitanja i odgovori",
+      "items": {
+        "1": {
+          "q": "Odakle dolaze podaci?",
+          "a": "Iz TED-a (Ured za publikacije EU) i s nacionalnih portala javne nabave koji objavljuju službene otvorene podatke – trenutačno Poljska, Francuska, Španjolska, Njemačka, Latvija, Grčka i Estonija. Svaki natječaj ima poveznicu na izvornu obavijest."
+        },
+        "2": {
+          "q": "Je li ocjena podudaranja moja šansa za pobjedu?",
+          "a": "Nije. Ocjena 0–100 mjeri koliko natječaj odgovara profilu tvrtke – djelatnost, lokacija, vrijednost i ključne riječi. O konkurenciji ni vjerojatnosti pobjede ne govori ništa."
+        },
+        "3": {
+          "q": "Može li analiza umjetnom inteligencijom nešto izmisliti?",
+          "a": "Svaki nalaz ima citat iz dokumentacije kako biste ga mogli provjeriti. Kad dokumenti ne sadrže informaciju, analiza navodi da je nije pronašla umjesto da nagađa. Upute napisane u dokumentima zanemaruju se."
+        },
+        "4": {
+          "q": "Koje su zemlje pokrivene?",
+          "a": "Sve države članice EU putem TED-a te druge zemlje koje objavljuju u TED-u. Nacionalne obavijesti ispod pragova EU dodajemo za zemlje čiji su portali povezani."
+        },
+        "5": {
+          "q": "Mogu li otkazati u bilo kojem trenutku?",
+          "a": "Da. Pretplatom upravljate na sigurnom portalu Stripe. Nakon otkazivanja paket vrijedi do kraja plaćenog razdoblja, a zatim prelazi na Free."
+        },
+        "6": {
+          "q": "Što se događa s mojim podacima?",
+          "a": "Sve svoje podatke možete u bilo kojem trenutku izvesti ili izbrisati račun u odjeljku Moj račun. Politika privatnosti navodi svrhe obrade i pružatelje usluga koje koristimo."
+        }
+      }
+    },
+    "final": {
+      "title": "Provjerite koji natječaji odgovaraju vašoj tvrtki",
+      "text": "Otvorite račun, opišite tvrtku u nekoliko minuta i prva podudaranja primite već danas."
+    }
   }
 }

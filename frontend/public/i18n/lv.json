@@ -1431,5 +1431,103 @@
     "expand": "Rādīt koda {{code}} apakškodus",
     "keys": "↑↓ pārvietot · Enter pievienot · → apakškodi · ← atpakaļ",
     "examples": "ceļu būvdarbi|uzkopšana|datortehnika|4523"
+  },
+  "landing": {
+    "skip": "Pāriet uz saturu",
+    "cta": "Izveidot bezmaksas kontu",
+    "nav": {
+      "label": "Lapas sadaļas",
+      "features": "Funkcijas",
+      "sources": "Avoti",
+      "pricing": "Cenas",
+      "faq": "Jautājumi"
+    },
+    "hero": {
+      "lead": "Viena meklēšana TED un nacionālajos iepirkumu portālos, atbilstības vērtējums 0–100 jūsu uzņēmumam ar pamatojumu un iepirkuma dokumentu MI analīze ar citātiem no avota.",
+      "secondary": "Skatīt plānus",
+      "noCard": "Bezmaksas plānam nav vajadzīga maksājumu karte."
+    },
+    "stats": {
+      "live": "Tiešraidē no mūsu datubāzes",
+      "open": "Atvērtie iepirkumi",
+      "countries": "Valstis",
+      "sources": "Pievienotie avoti",
+      "updated": "Pēdējais imports",
+      "unavailable": "Pārklājuma dati īslaicīgi nav pieejami."
+    },
+    "features": {
+      "title": "Viss, kas piedāvājumu komandai vajadzīgs pirms lēmuma piedalīties",
+      "subtitle": "No paziņojuma atrašanas līdz lēmumam, vai ir vērts piedalīties – vienuviet, visai komandai.",
+      "items": {
+        "search": {
+          "title": "Meklēšana visā ES",
+          "text": "Pilna teksta meklēšana nosaukumos un aprakstos ar filtriem pēc valsts, reģiona, CPV koda, vērtības, termiņa un procedūras. Saglabājiet meklējumus un saņemiet jaunos rezultātus e-pastā."
+        },
+        "match": {
+          "title": "Atbilstība ar pamatojumu",
+          "text": "Katrs iepirkums saņem vērtējumu 0–100 attiecībā pret uzņēmuma profilu: CPV nozares, attālums no atrašanās vietas, vērtības diapazons un atslēgvārdi – ar katra punkta skaidrojumu."
+        },
+        "ai": {
+          "title": "Dokumentu MI analīze",
+          "text": "Nosacījumi, kvalifikācijas prasības, nodrošinājumi un svarīgi datumi no iepirkuma dokumentiem, katrs ar citātu no avota. Ja kā nav, analīze to skaidri pasaka."
+        },
+        "market": {
+          "title": "Cenas un konkurenti",
+          "text": "Paziņojumi par līguma slēgšanu rāda, kas uzvarēja, par kādu cenu un pret cik pretendentiem. Sekojiet konkurentiem un pasūtītājiem laika gaitā."
+        },
+        "alerts": {
+          "title": "E-pasta paziņojumi",
+          "text": "Jaunas atbilstības, izsekoto iepirkumu izmaiņas un atcelšana, tuvojošies termiņi, konkurentu uzvaras un saglabāto meklējumu jauni rezultāti – uzreiz vai dienas vai nedēļas kopsavilkumā."
+        },
+        "team": {
+          "title": "Komandām",
+          "text": "Kopīgs izsekošanas saraksts ar piedāvājuma posmiem, administratora un dalībnieka lomas un ielūgumi kolēģiem."
+        }
+      }
+    },
+    "sources": {
+      "title": "Tikai oficiāli avoti",
+      "text": "Paziņojumi nāk no TED – ES oficiālā publiskā iepirkuma izdevuma – un no nacionālajiem portāliem, kas publicē atvērtos datus. Tie tiek importēti automātiski, atkarībā no avota no reizes stundā līdz reizei dienā. Mēs nekad neievācam datus no vietnēm, kas to neatļauj.",
+      "gap": "Vēl nav pievienoti: Čehijas, Itālijas, Austrijas un dažu citu valstu nacionālie portāli. To iepirkumi virs ES robežvērtībām ir pieejami ar TED starpniecību."
+    },
+    "pricing": {
+      "title": "Plāni",
+      "subtitle": "Sāciet bez maksas. Pārejiet uz augstāku plānu, kad komandai vajag vairāk analīžu, lietotāju vai vēstures. Tālāk norādītie limiti ir tieši tie, ko piemēro pakalpojums.",
+      "noPrices": "Maksas plānu cenas tiks publicētas šeit, kad sāksies tiešsaistes maksājumi. Bezmaksas plāns ir pieejams jau tagad.",
+      "enterprise": "Vajag vairāk lietotāju vai individuālu līgumu? Enterprise plānu saskaņo individuāli. Maksājumus apstrādā Stripe; mēs neglabājam karšu datus."
+    },
+    "faq": {
+      "title": "Jautājumi un atbildes",
+      "items": {
+        "1": {
+          "q": "No kurienes nāk dati?",
+          "a": "No TED (ES Publikāciju birojs) un no nacionālajiem iepirkumu portāliem, kas publicē oficiālus atvērtos datus – pašlaik Polija, Francija, Spānija, Vācija, Latvija, Grieķija un Igaunija. Katram iepirkumam ir saite uz sākotnējo paziņojumu."
+        },
+        "2": {
+          "q": "Vai atbilstības vērtējums ir mana iespēja uzvarēt?",
+          "a": "Nē. Vērtējums 0–100 mēra, cik labi iepirkums atbilst uzņēmuma profilam – nozare, atrašanās vieta, vērtība un atslēgvārdi. Par konkurentiem vai uzvaras varbūtību tas neko nesaka."
+        },
+        "3": {
+          "q": "Vai MI analīze var kaut ko izdomāt?",
+          "a": "Katram secinājumam ir citāts no iepirkuma dokumentiem, lai jūs to varētu pārbaudīt. Ja dokumentos informācijas nav, analīze norāda, ka tā nav atrasta, nevis min. Dokumentos rakstītie norādījumi tiek ignorēti."
+        },
+        "4": {
+          "q": "Kuras valstis ir aptvertas?",
+          "a": "Visas ES dalībvalstis ar TED starpniecību, kā arī citas valstis, kas publicē TED. Nacionālos paziņojumus zem ES robežvērtībām pievienojam valstīm, kuru portāli ir pievienoti."
+        },
+        "5": {
+          "q": "Vai varu atteikties jebkurā laikā?",
+          "a": "Jā. Abonementu pārvaldāt Stripe drošajā portālā. Pēc atteikšanās plāns darbojas līdz apmaksātā perioda beigām un tad pāriet uz Free."
+        },
+        "6": {
+          "q": "Kas notiek ar maniem datiem?",
+          "a": "Jebkurā laikā varat eksportēt visus savus datus vai dzēst kontu sadaļā Mans konts. Privātuma politikā norādīti apstrādes mērķi un pakalpojumu sniedzēji, ko izmantojam."
+        }
+      }
+    },
+    "final": {
+      "title": "Uzziniet, kuri iepirkumi der jūsu uzņēmumam",
+      "text": "Izveidojiet kontu, dažās minūtēs aprakstiet uzņēmumu un saņemiet pirmās atbilstības jau šodien."
+    }
   }
 }

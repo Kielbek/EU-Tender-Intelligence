@@ -1,0 +1,213 @@
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:shadow-lift">{{ 'landing.skip' | transloco }}</a>
+
+<header class="sticky top-0 z-30 border-b border-border/70 bg-canvas/85 backdrop-blur-xl backdrop-saturate-150">
+  <div class="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
+    <a routerLink="/" class="flex items-center gap-2.5">
+      <span class="eti-brand-mark flex size-8 items-center justify-center rounded-lg text-white" aria-hidden="true">
+        <svg lucideLandmark class="size-[18px]"></svg>
+      </span>
+      <span class="hidden text-[15px] font-semibold tracking-[-0.02em] text-ink min-[420px]:inline">Tender Intelligence</span>
+    </a>
+    <nav class="ml-6 hidden items-center gap-1 md:flex" [attr.aria-label]="'landing.nav.label' | transloco">
+      <a href="#features" class="eti-btn-ghost">{{ 'landing.nav.features' | transloco }}</a>
+      <a href="#sources" class="eti-btn-ghost">{{ 'landing.nav.sources' | transloco }}</a>
+      <a href="#pricing" class="eti-btn-ghost">{{ 'landing.nav.pricing' | transloco }}</a>
+      <a href="#faq" class="eti-btn-ghost">{{ 'landing.nav.faq' | transloco }}</a>
+    </nav>
+    <div class="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-2">
+      <eti-language-switcher [compact]="true" />
+      <a routerLink="/auth/login" class="eti-btn-ghost hidden sm:inline-flex">{{ 'auth.login.submit' | transloco }}</a>
+      <a routerLink="/auth/register" class="eti-btn-primary">
+        <span class="sm:hidden">{{ 'auth.register.submit' | transloco }}</span><span class="hidden sm:inline">{{ 'landing.cta' | transloco }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="eti-sidebar relative overflow-hidden text-white">
+    <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+      <div>
+        <p class="text-[13px] font-medium text-white/60">{{ 'auth.brand.eyebrow' | transloco }}</p>
+        <h1 class="mt-4 max-w-xl text-[34px] leading-[1.1] font-semibold tracking-[-0.035em] sm:text-[46px]">{{ 'auth.brand.title' | transloco }}</h1>
+        <p class="mt-5 max-w-xl text-[15.5px] leading-relaxed text-white/70">{{ 'landing.hero.lead' | transloco }}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a routerLink="/auth/register" class="eti-btn-primary h-11 px-5 text-[14px]">
+            {{ 'landing.cta' | transloco }}<svg lucideArrowRight class="size-4" aria-hidden="true"></svg>
+          </a>
+          <a href="#pricing" class="inline-flex h-11 items-center rounded-[var(--radius-control)] border border-white/20 px-5 text-[14px] font-medium text-white transition-colors hover:bg-white/[0.06]">
+            {{ 'landing.hero.secondary' | transloco }}
+          </a>
+        </div>
+        <p class="mt-4 text-[12.5px] text-white/50">{{ 'landing.hero.noCard' | transloco }}</p>
+      </div>
+
+      <!-- Live coverage, counted from the database. -->
+      <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-7" aria-live="polite">
+        <p class="flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-white/50 uppercase">
+          <span class="size-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>{{ 'landing.stats.live' | transloco }}
+        </p>
+        @if (coverage(); as c) {
+          <dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-6">
+            <div>
+              <dt class="text-[12.5px] text-white/55">{{ 'landing.stats.open' | transloco }}</dt>
+              <dd class="eti-num mt-1 text-[30px] font-semibold tracking-[-0.04em]">{{ num(c.openTenders) }}</dd>
+            </div>
+            <div>
+              <dt class="text-[12.5px] text-white/55">{{ 'landing.stats.countries' | transloco }}</dt>
+              <dd class="eti-num mt-1 text-[30px] font-semibold tracking-[-0.04em]">{{ num(c.countries) }}</dd>
+            </div>
+            <div>
+              <dt class="text-[12.5px] text-white/55">{{ 'landing.stats.sources' | transloco }}</dt>
+              <dd class="eti-num mt-1 text-[30px] font-semibold tracking-[-0.04em]">{{ num(c.sources.length) }}</dd>
+            </div>
+            <div>
+              <dt class="text-[12.5px] text-white/55">{{ 'landing.stats.updated' | transloco }}</dt>
+              <dd class="mt-2 text-[14px] font-medium">{{ c.lastImportAt ? (c.lastImportAt | userDateTime: lang()) : '—' }}</dd>
+            </div>
+          </dl>
+        } @else {
+          <p class="mt-5 text-[13px] text-white/55">{{ 'landing.stats.unavailable' | transloco }}</p>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="scroll-mt-20 py-16 sm:py-24" aria-labelledby="features-title">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 id="features-title" class="max-w-2xl text-[26px] leading-tight font-semibold tracking-[-0.03em] text-ink sm:text-[32px]">{{ 'landing.features.title' | transloco }}</h2>
+      <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-muted">{{ 'landing.features.subtitle' | transloco }}</p>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        @for (f of features; track f) {
+          <li class="eti-card p-6">
+            <span class="flex size-10 items-center justify-center rounded-lg bg-accent-soft text-accent" aria-hidden="true">
+              @switch (f) {
+                @case ('search') { <svg lucideSearch class="size-5"></svg> }
+                @case ('match') { <svg lucideTarget class="size-5"></svg> }
+                @case ('ai') { <svg lucideFileSearch class="size-5"></svg> }
+                @case ('market') { <svg lucideChartColumn class="size-5"></svg> }
+                @case ('alerts') { <svg lucideBell class="size-5"></svg> }
+                @case ('team') { <svg lucideUsers class="size-5"></svg> }
+              }
+            </span>
+            <h3 class="mt-4 text-[15.5px] font-semibold tracking-[-0.015em] text-ink">{{ 'landing.features.items.' + f + '.title' | transloco }}</h3>
+            <p class="mt-2 text-[13.5px] leading-relaxed text-ink-muted">{{ 'landing.features.items.' + f + '.text' | transloco }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section id="sources" class="scroll-mt-20 border-y border-border bg-surface py-16 sm:py-20" aria-labelledby="sources-title">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
+      <div>
+        <h2 id="sources-title" class="text-[26px] leading-tight font-semibold tracking-[-0.03em] text-ink sm:text-[32px]">{{ 'landing.sources.title' | transloco }}</h2>
+        <p class="mt-3 text-[15px] leading-relaxed text-ink-muted">{{ 'landing.sources.text' | transloco }}</p>
+        <p class="eti-note mt-5">{{ 'landing.sources.gap' | transloco }}</p>
+      </div>
+      @if (coverage(); as c) {
+        <ul class="grid content-start gap-2 sm:grid-cols-2">
+          @for (s of c.sources; track s) {
+            <li class="flex items-start gap-2.5 rounded-[var(--radius-control)] border border-border px-3.5 py-3 text-[13px] text-ink">
+              <svg lucideCheck class="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true"></svg>{{ 'tender.sourceName.' + s | transloco }}
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </section>
+
+  <!-- Pricing: limits are the ones the backend enforces; prices come from Stripe. -->
+  <section id="pricing" class="scroll-mt-20 py-16 sm:py-24" aria-labelledby="pricing-title">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 id="pricing-title" class="text-[26px] leading-tight font-semibold tracking-[-0.03em] text-ink sm:text-[32px]">{{ 'landing.pricing.title' | transloco }}</h2>
+      <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-muted">{{ 'landing.pricing.subtitle' | transloco }}</p>
+      @if (plans() && !plans()!.configured) {
+        <p class="eti-note mt-5 max-w-2xl">{{ 'landing.pricing.noPrices' | transloco }}</p>
+      }
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        @for (p of visiblePlans(); track p.code) {
+          <article class="eti-card flex flex-col p-6" [attr.aria-labelledby]="'lp-plan-' + p.code">
+            <h3 [id]="'lp-plan-' + p.code" class="text-lg font-bold text-ink">{{ 'billing.plan.' + p.code | transloco }}</h3>
+            <p class="mt-1 text-sm text-ink-muted sm:min-h-10">{{ 'billing.planDesc.' + p.code | transloco }}</p>
+            <div class="mt-3 empty:hidden sm:min-h-14 sm:empty:block">
+              @if (p.code === 'FREE') {
+                <p class="text-2xl font-bold text-ink">{{ 'billing.free' | transloco }}</p>
+              } @else if (price(p); as pr) {
+                <p><span class="eti-num text-2xl font-bold text-ink">{{ pr.amount }}</span> <span class="text-sm text-ink-muted">{{ pr.per }}</span></p>
+                <p class="text-xs text-ink-muted">{{ pr.note }}</p>
+              }
+            </div>
+            <ul class="mt-3 flex-1 space-y-1.5 text-sm text-ink">
+              @for (f of planFeatures(p); track f) {
+                <li class="flex gap-2"><svg lucideCheck class="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true"></svg>{{ f }}</li>
+              }
+            </ul>
+            <a routerLink="/auth/register" class="mt-5 w-full" [class.eti-btn-primary]="p.code === 'FREE'" [class.eti-btn-secondary]="p.code !== 'FREE'">
+              @if (p.code === 'FREE') {
+                {{ 'landing.cta' | transloco }}
+              } @else {
+                {{ 'billing.choose' | transloco: { plan: ('billing.plan.' + p.code | transloco) } }}
+              }
+            </a>
+          </article>
+        }
+      </div>
+      <p class="mt-4 flex items-start gap-2 text-xs text-ink-muted">
+        <svg lucideShieldCheck class="mt-px size-4 shrink-0" aria-hidden="true"></svg>{{ 'landing.pricing.enterprise' | transloco }}
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="scroll-mt-20 border-t border-border bg-surface py-16 sm:py-24" aria-labelledby="faq-title">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 id="faq-title" class="text-[26px] leading-tight font-semibold tracking-[-0.03em] text-ink sm:text-[32px]">{{ 'landing.faq.title' | transloco }}</h2>
+      <div class="mt-8 divide-y divide-border border-y border-border">
+        @for (i of faq; track i) {
+          @let open = openFaq() === i;
+          <div>
+            <h3>
+              <button type="button" class="flex w-full items-center justify-between gap-4 py-4 text-left text-[15px] font-semibold text-ink"
+                      [attr.aria-expanded]="open" [attr.aria-controls]="'faq-a-' + i" [id]="'faq-q-' + i" (click)="toggleFaq(i)">
+                {{ 'landing.faq.items.' + i + '.q' | transloco }}
+                <svg lucideChevronDown class="size-4 shrink-0 text-ink-muted transition-transform" [class.rotate-180]="open" aria-hidden="true"></svg>
+              </button>
+            </h3>
+            <div [id]="'faq-a-' + i" role="region" [attr.aria-labelledby]="'faq-q-' + i" [hidden]="!open">
+              <p class="pb-5 text-[14px] leading-relaxed text-ink-muted">{{ 'landing.faq.items.' + i + '.a' | transloco }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing call to action -->
+  <section class="eti-sidebar text-white">
+    <div class="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h2 class="text-[24px] font-semibold tracking-[-0.03em] sm:text-[28px]">{{ 'landing.final.title' | transloco }}</h2>
+        <p class="mt-2 text-[14.5px] text-white/65">{{ 'landing.final.text' | transloco }}</p>
+      </div>
+      <a routerLink="/auth/register" class="eti-btn-primary h-11 px-5 text-[14px]">
+        {{ 'landing.cta' | transloco }}<svg lucideArrowRight class="size-4" aria-hidden="true"></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-canvas">
+  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-[12.5px] text-ink-muted sm:px-6 md:flex-row md:items-start md:justify-between">
+    <p class="max-w-2xl leading-relaxed">{{ 'auth.brand.sources' | transloco }}</p>
+    <p class="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1">
+      <span>© {{ year }} EU Tender Intelligence</span>
+      <a routerLink="/legal/terms" class="eti-link">{{ 'legal.terms' | transloco }}</a>
+      <a routerLink="/legal/privacy" class="eti-link">{{ 'legal.privacy' | transloco }}</a>
+      <a routerLink="/auth/login" class="eti-link">{{ 'auth.login.submit' | transloco }}</a>
+    </p>
+  </div>
+</footer>

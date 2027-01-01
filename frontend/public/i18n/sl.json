@@ -1431,5 +1431,103 @@
     "expand": "Prikaži podkode za {{code}}",
     "keys": "↑↓ premik · Enter dodaj · → podkode · ← nazaj",
     "examples": "cestna dela|čiščenje|računalniška oprema|4523"
+  },
+  "landing": {
+    "skip": "Skoči na vsebino",
+    "cta": "Ustvari brezplačen račun",
+    "nav": {
+      "label": "Deli strani",
+      "features": "Funkcije",
+      "sources": "Viri",
+      "pricing": "Cenik",
+      "faq": "Vprašanja"
+    },
+    "hero": {
+      "lead": "Eno iskanje v TED in nacionalnih portalih javnih naročil, ocena ujemanja 0–100 za vaše podjetje z razlogi ter analiza razpisne dokumentacije z umetno inteligenco s citati iz vira.",
+      "secondary": "Oglejte si pakete",
+      "noCard": "Paket Free ne zahteva plačilne kartice."
+    },
+    "stats": {
+      "live": "V živo iz naše baze",
+      "open": "Odprta naročila",
+      "countries": "Države",
+      "sources": "Povezani viri",
+      "updated": "Zadnji uvoz",
+      "unavailable": "Podatki o pokritosti trenutno niso na voljo."
+    },
+    "features": {
+      "title": "Vse, kar ponudbena ekipa potrebuje, preden se odloči za ponudbo",
+      "subtitle": "Od iskanja objave do odločitve, ali se splača oddati ponudbo – na enem mestu, za vso ekipo.",
+      "items": {
+        "search": {
+          "title": "Iskanje po vsej EU",
+          "text": "Iskanje po celotnem besedilu naslovov in opisov s filtri po državi, regiji, kodi CPV, vrednosti, roku in postopku. Shranite iskanja in nove zadetke prejemajte po e-pošti."
+        },
+        "match": {
+          "title": "Ujemanje z utemeljitvijo",
+          "text": "Vsako naročilo dobi oceno 0–100 glede na profil podjetja: dejavnosti CPV, oddaljenost od sedeža, razpon vrednosti in ključne besede – z razlago vsake točke."
+        },
+        "ai": {
+          "title": "Analiza dokumentov z UI",
+          "text": "Pogoji, merila za usposobljenost, zavarovanja in ključni roki iz razpisne dokumentacije, vsak s citatom iz vira. Če česa ni, analiza to jasno pove."
+        },
+        "market": {
+          "title": "Cene in konkurenca",
+          "text": "Obvestila o oddaji naročila pokažejo, kdo je zmagal, po kakšni ceni in proti koliko ponudnikom. Spremljajte konkurente in naročnike skozi čas."
+        },
+        "alerts": {
+          "title": "Obvestila po e-pošti",
+          "text": "Nova ujemanja, spremembe in razveljavitve spremljanih naročil, bližajoči se roki, zmage konkurentov in novi rezultati shranjenih iskanj – takoj ali v dnevnem oziroma tedenskem povzetku."
+        },
+        "team": {
+          "title": "Za ekipe",
+          "text": "Skupni seznam spremljanih naročil s fazami ponudbe, vloge skrbnika in člana ter povabila za sodelavce."
+        }
+      }
+    },
+    "sources": {
+      "title": "Samo uradni viri",
+      "text": "Objave prihajajo iz TED – uradnega lista EU za javna naročila – in iz nacionalnih portalov, ki objavljajo odprte podatke. Uvažajo se samodejno, odvisno od vira od vsako uro do enkrat na dan. Nikoli ne zajemamo podatkov s strani, ki tega ne dovoljujejo.",
+      "gap": "Še niso povezani: nacionalni portali Češke, Italije, Avstrije in nekaterih drugih držav. Njihova naročila nad pragovi EU so vključena prek TED."
+    },
+    "pricing": {
+      "title": "Paketi",
+      "subtitle": "Začnite brezplačno. Nadgradite, ko ekipa potrebuje več analiz, uporabnikov ali zgodovine. Spodnje omejitve so natanko tiste, ki jih storitev uporablja.",
+      "noPrices": "Cene plačljivih paketov bodo objavljene tukaj, ko bodo odprta spletna plačila. Paket Free je na voljo že zdaj.",
+      "enterprise": "Potrebujete več uporabnikov ali individualno pogodbo? Paket Enterprise se dogovori individualno. Plačila obdeluje Stripe; podatkov o karticah ne hranimo."
+    },
+    "faq": {
+      "title": "Vprašanja in odgovori",
+      "items": {
+        "1": {
+          "q": "Od kod prihajajo podatki?",
+          "a": "Iz TED (Urad za publikacije EU) in iz nacionalnih portalov javnih naročil, ki objavljajo uradne odprte podatke – trenutno Poljska, Francija, Španija, Nemčija, Latvija, Grčija in Estonija. Vsako naročilo ima povezavo do izvirne objave."
+        },
+        "2": {
+          "q": "Ali je ocena ujemanja moja možnost za zmago?",
+          "a": "Ne. Ocena 0–100 meri, kako dobro se naročilo ujema s profilom podjetja – dejavnost, lokacija, vrednost in ključne besede. O konkurenci ali verjetnosti zmage ne pove ničesar."
+        },
+        "3": {
+          "q": "Ali si lahko analiza UI kaj izmisli?",
+          "a": "Vsaka ugotovitev ima citat iz razpisne dokumentacije, zato jo lahko preverite. Če dokumenti informacije ne vsebujejo, analiza navede, da je ni našla, namesto da bi ugibala. Navodila, zapisana v dokumentih, se prezrejo."
+        },
+        "4": {
+          "q": "Katere države so pokrite?",
+          "a": "Vse države članice EU prek TED ter druge države, ki objavljajo v TED. Nacionalne objave pod pragovi EU dodajamo za države, katerih portali so povezani."
+        },
+        "5": {
+          "q": "Ali lahko kadar koli prekličem?",
+          "a": "Da. Naročnino upravljate v varnem portalu Stripe. Po preklicu paket velja do konca plačanega obdobja, nato preide na Free."
+        },
+        "6": {
+          "q": "Kaj se zgodi z mojimi podatki?",
+          "a": "Vse svoje podatke lahko kadar koli izvozite ali izbrišete račun v razdelku Moj račun. Politika zasebnosti navaja namene obdelave in ponudnike, ki jih uporabljamo."
+        }
+      }
+    },
+    "final": {
+      "title": "Preverite, katera naročila ustrezajo vašemu podjetju",
+      "text": "Ustvarite račun, v nekaj minutah opišite podjetje in prva ujemanja prejmite še danes."
+    }
   }
 }

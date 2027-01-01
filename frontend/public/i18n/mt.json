@@ -1431,5 +1431,103 @@
     "expand": "Uri s-subkodiċijiet ta' {{code}}",
     "keys": "↑↓ iċċaqlaq · Enter żid · → subkodiċijiet · ← lura",
     "examples": "xogħlijiet tat-toroq|tindif|tagħmir tal-kompjuter|4523"
+  },
+  "landing": {
+    "skip": "Aqbeż għall-kontenut",
+    "cta": "Oħloq kont b’xejn",
+    "nav": {
+      "label": "Taqsimiet tal-paġna",
+      "features": "Funzjonijiet",
+      "sources": "Sorsi",
+      "pricing": "Prezzijiet",
+      "faq": "Mistoqsijiet"
+    },
+    "hero": {
+      "lead": "Tfittxija waħda f’TED u fil-portali nazzjonali tal-akkwist, punteġġ ta’ tqabbil minn 0 sa 100 għall-kumpanija tiegħek bir-raġunijiet, u analiżi bl-IA tad-dokumenti tal-offerta b’kwotazzjonijiet mis-sors.",
+      "secondary": "Ara l-pjanijiet",
+      "noCard": "Il-pjan b’xejn ma jeħtieġx karta tal-ħlas."
+    },
+    "stats": {
+      "live": "Live mid-database tagħna",
+      "open": "Sejħiet miftuħa",
+      "countries": "Pajjiżi",
+      "sources": "Sorsi konnessi",
+      "updated": "L-aħħar importazzjoni",
+      "unavailable": "Iċ-ċifri tal-kopertura mhumiex disponibbli għalissa."
+    },
+    "features": {
+      "title": "Dak kollu li jeħtieġ tim tal-offerti qabel ma jiddeċiedi li jieħu sehem",
+      "subtitle": "Milli ssib avviż sad-deċiżjoni jekk jiswiex – f’post wieħed, għat-tim kollu.",
+      "items": {
+        "search": {
+          "title": "Tfittxija madwar l-UE",
+          "text": "Tfittxija fit-test sħiħ tat-titli u d-deskrizzjonijiet, b’filtri skont il-pajjiż, ir-reġjun, il-kodiċi CPV, il-valur, l-iskadenza u l-proċedura. Issejvja t-tfittxijiet u irċievi r-riżultati l-ġodda bl-email."
+        },
+        "match": {
+          "title": "Tqabbil bir-raġunijiet",
+          "text": "Kull sejħa tieħu punteġġ minn 0 sa 100 skont il-profil tal-kumpanija: setturi CPV, id-distanza mis-sede, il-medda tal-valur u kliem ewlieni – b’spjegazzjoni ta’ kull punt."
+        },
+        "ai": {
+          "title": "Analiżi tad-dokumenti bl-IA",
+          "text": "Kundizzjonijiet, kriterji ta’ kwalifika, garanziji u dati ewlenin meħuda mid-dokumenti tal-offerta, kull wieħed b’kwotazzjoni mis-sors. Jekk xi ħaġa ma tkunx hemm, l-analiżi tgħidha ċar."
+        },
+        "market": {
+          "title": "Prezzijiet u kompetituri",
+          "text": "L-avviżi tal-għoti juru min rebaħ, b’liema prezz u kontra kemm offerenti. Segwi l-kompetituri u l-awtoritajiet kontraenti maż-żmien."
+        },
+        "alerts": {
+          "title": "Twissijiet bl-email",
+          "text": "Tqabbil ġdid, bidliet u kanċellazzjonijiet tas-sejħiet li qed issegwi, skadenzi li qed joqorbu, rebħiet tal-kompetituri u riżultati ġodda tat-tfittxijiet issejvjati – minnufih jew f’sommarju ta’ kuljum jew ta’ kull ġimgħa."
+        },
+        "team": {
+          "title": "Magħmul għat-timijiet",
+          "text": "Lista komuni ta’ segwitu bl-istadji tal-offerta, rwoli ta’ amministratur u membru, u stediniet għall-kollegi."
+        }
+      }
+    },
+    "sources": {
+      "title": "Sorsi uffiċjali biss",
+      "text": "L-avviżi jiġu minn TED – il-ġurnal uffiċjali tal-UE għall-akkwist pubbliku – u minn portali nazzjonali li jippubblikaw data miftuħa. Jiġu importati awtomatikament, minn kull siegħa sa darba kuljum skont is-sors. Qatt ma niġbdu data minn siti li ma jippermettux dan.",
+      "gap": "Għadhom mhux konnessi: il-portali nazzjonali taċ-Ċekja, l-Italja, l-Awstrija u xi pajjiżi oħra. Is-sejħiet tagħhom ’il fuq mil-limiti tal-UE huma inklużi permezz ta’ TED."
+    },
+    "pricing": {
+      "title": "Pjanijiet",
+      "subtitle": "Ibda b’xejn. Aqleb għal pjan ogħla meta t-tim ikollu bżonn aktar analiżi, utenti jew storja. Il-limiti hawn taħt huma eżattament dawk li japplika s-servizz.",
+      "noPrices": "Il-prezzijiet tal-pjanijiet bi ħlas se jiġu ppubblikati hawn meta jinfetħu l-ħlasijiet online. Il-pjan b’xejn diġà disponibbli.",
+      "enterprise": "Għandek bżonn aktar utenti jew kuntratt individwali? Il-pjan Enterprise jiġi miftiehem individwalment. Il-ħlasijiet jimmaniġġjahom Stripe; ma nżommux dettalji tal-karti."
+    },
+    "faq": {
+      "title": "Mistoqsijiet u tweġibiet",
+      "items": {
+        "1": {
+          "q": "Minn fejn tiġi d-data?",
+          "a": "Minn TED (l-Uffiċċju tal-Pubblikazzjonijiet tal-UE) u minn portali nazzjonali tal-akkwist li jippubblikaw data miftuħa uffiċjali – bħalissa l-Polonja, Franza, Spanja, il-Ġermanja, il-Latvja, il-Greċja u l-Estonja. Kull sejħa għandha link għall-avviż oriġinali."
+        },
+        "2": {
+          "q": "Il-punteġġ tat-tqabbil huwa ċ-ċans tiegħi li nirbaħ?",
+          "a": "Le. Il-punteġġ minn 0 sa 100 ikejjel kemm sejħa taqbel mal-profil tal-kumpanija – settur, post, valur u kliem ewlieni. Ma jgħid xejn dwar il-kompetituri jew il-probabbiltà li tirbaħ."
+        },
+        "3": {
+          "q": "L-analiżi bl-IA tista’ tivvinta l-affarijiet?",
+          "a": "Kull sejba tiġi b’kwotazzjoni mid-dokumenti tal-offerta biex tkun tista’ tivverifikaha. Meta d-dokumenti ma jkunx fihom l-informazzjoni, l-analiżi tgħid li ma nstabitx minflok ma taqta’. L-istruzzjonijiet miktuba fid-dokumenti jiġu injorati."
+        },
+        "4": {
+          "q": "Liema pajjiżi huma koperti?",
+          "a": "L-Istati Membri kollha tal-UE permezz ta’ TED, flimkien ma’ pajjiżi oħra li jippubblikaw f’TED. Avviżi nazzjonali taħt il-limiti tal-UE jiżdiedu għall-pajjiżi li l-portali tagħhom huma konnessi."
+        },
+        "5": {
+          "q": "Nista’ nikkanċella meta rrid?",
+          "a": "Iva. L-abbonament timmaniġġjah fil-portal sigur ta’ Stripe. Wara l-kanċellazzjoni, il-pjan jibqa’ attiv sal-aħħar tal-perjodu mħallas u mbagħad jgħaddi għal Free."
+        },
+        "6": {
+          "q": "X’jiġri mid-data tiegħi?",
+          "a": "Tista’ tesporta d-data kollha tiegħek jew tħassar il-kont tiegħek f’kull ħin minn Il-kont tiegħi. Il-politika tal-privatezza telenka l-għanijiet tal-ipproċessar u l-fornituri li nużaw."
+        }
+      }
+    },
+    "final": {
+      "title": "Ara liema sejħiet jaqblu mal-kumpanija tiegħek",
+      "text": "Oħloq kont, iddeskrivi l-kumpanija fi ftit minuti u irċievi l-ewwel tqabbil illum stess."
+    }
   }
 }

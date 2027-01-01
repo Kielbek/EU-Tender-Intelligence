@@ -20,6 +20,7 @@ import { OrgContextService } from '../../core/org/org-context.service';
 import { ApiErrorAlertComponent } from '../../shared/ui/api-error-alert.component';
 import { SkeletonComponent } from '../../shared/ui/skeleton.component';
 import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
+import { planFeatures, planPrice } from './plan-display';
 
 const ENTITLED = ['active', 'trialing', 'past_due'];
 
@@ -128,31 +129,12 @@ export class BillingPage {
 
   protected price(p: PlanInfo): { amount: string; per: string; note: string } | null {
     this.translations();
-    const price = p.prices.find((x) => x.interval === this.interval());
-    if (!price) {
-      return null;
-    }
-    return {
-      amount: moneyMinor(price.unitAmount, price.currency, this.language.current()),
-      per: this.transloco.translate(price.interval === 'YEAR' ? 'billing.perYear' : 'billing.perMonth'),
-      note: price.taxBehavior === 'inclusive' ? this.transloco.translate('billing.gross')
-        : this.transloco.translate('billing.netPlusVat'),
-    };
+    return planPrice(p, this.interval(), this.language.current(), this.transloco);
   }
 
   protected features(p: PlanInfo): string[] {
     this.translations();
-    const t = (k: string, n?: number | null): string => this.transloco.translate('billing.feature.' + k, { n });
-    const l = p.limits;
-    return [
-      l.seats === null ? t('seatsUnlimited') : t('seats', l.seats),
-      t('savedSearches', l.savedSearchesPerUser),
-      t('ai', l.aiAnalysesPerMonth),
-      l.exportsPerMonth === null ? t('exportsUnlimited') : t('exports', l.exportsPerMonth),
-      l.instantEmails ? t('instant') : t('digest'),
-      t('market', l.marketHistoryMonths),
-      t('competitors', l.watchedCompetitors),
-    ];
+    return planFeatures(p, this.transloco);
   }
 
   protected meterLabel(m: Meter): string {

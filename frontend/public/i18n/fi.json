@@ -1431,5 +1431,103 @@
     "expand": "Näytä koodin {{code}} alakoodit",
     "keys": "↑↓ siirrä · Enter lisää · → alakoodit · ← takaisin",
     "examples": "tietyöt|siivous|tietokonelaitteet|4523"
+  },
+  "landing": {
+    "skip": "Siirry sisältöön",
+    "cta": "Luo ilmainen tili",
+    "nav": {
+      "label": "Sivun osiot",
+      "features": "Ominaisuudet",
+      "sources": "Lähteet",
+      "pricing": "Hinnat",
+      "faq": "Kysymykset"
+    },
+    "hero": {
+      "lead": "Yksi haku TEDistä ja kansallisista hankintaportaaleista, yrityksellesi 0–100-sopivuuspisteet perusteluineen sekä tarjouspyyntöasiakirjojen tekoälyanalyysi lainauksin lähteestä.",
+      "secondary": "Katso tilaukset",
+      "noCard": "Ilmainen tilaus ei vaadi maksukorttia."
+    },
+    "stats": {
+      "live": "Suoraan tietokannastamme",
+      "open": "Avoimet hankinnat",
+      "countries": "Maat",
+      "sources": "Liitetyt lähteet",
+      "updated": "Viimeisin tuonti",
+      "unavailable": "Kattavuusluvut eivät ole tilapäisesti saatavilla."
+    },
+    "features": {
+      "title": "Kaikki, mitä tarjoustiimi tarvitsee ennen osallistumispäätöstä",
+      "subtitle": "Ilmoituksen löytämisestä päätökseen, kannattaako tarjota – yhdessä paikassa, koko tiimille.",
+      "items": {
+        "search": {
+          "title": "Haku koko EU:sta",
+          "text": "Kokotekstihaku otsikoista ja kuvauksista suodattimin maan, alueen, CPV-koodin, arvon, määräajan ja menettelyn mukaan. Tallenna haut ja saat uudet tulokset sähköpostiin."
+        },
+        "match": {
+          "title": "Perusteltu sopivuus",
+          "text": "Jokainen hankinta saa 0–100 pistettä yritysprofiiliisi nähden: CPV-toimialat, etäisyys toimipaikasta, arvohaarukka ja avainsanat – jokainen piste selitettynä."
+        },
+        "ai": {
+          "title": "Asiakirjojen tekoälyanalyysi",
+          "text": "Ehdot, soveltuvuusvaatimukset, vakuudet ja tärkeät päivämäärät poimittuina tarjouspyyntöasiakirjoista, kukin lainauksin lähteestä. Jos jotain puuttuu, analyysi kertoo sen suoraan."
+        },
+        "market": {
+          "title": "Hinnat ja kilpailijat",
+          "text": "Jälki-ilmoitukset näyttävät, kuka voitti, millä hinnalla ja kuinka monta tarjoajaa vastaan. Seuraa kilpailijoita ja hankintayksiköitä ajan mittaan."
+        },
+        "alerts": {
+          "title": "Sähköposti-ilmoitukset",
+          "text": "Uudet osumat, seurattujen hankintojen muutokset ja keskeytykset, lähestyvät määräajat, kilpailijoiden voitot ja tallennettujen hakujen uudet tulokset – heti tai päivittäisenä tai viikoittaisena koosteena."
+        },
+        "team": {
+          "title": "Tehty tiimeille",
+          "text": "Yhteinen seurantalista tarjousvaiheineen, ylläpitäjän ja jäsenen roolit sekä kutsut kollegoille."
+        }
+      }
+    },
+    "sources": {
+      "title": "Vain viralliset lähteet",
+      "text": "Ilmoitukset tulevat TEDistä – EU:n julkisten hankintojen virallisesta lehdestä – sekä kansallisista portaaleista, jotka julkaisevat avointa dataa. Ne tuodaan automaattisesti lähteestä riippuen tunneittain tai kerran päivässä. Emme koskaan kaavi sivustoja, jotka eivät sitä salli.",
+      "gap": "Ei vielä liitetty: Tšekin, Italian, Itävallan ja joidenkin muiden maiden kansalliset portaalit. Niiden EU-kynnysarvot ylittävät hankinnat ovat mukana TEDin kautta."
+    },
+    "pricing": {
+      "title": "Tilaukset",
+      "subtitle": "Aloita maksutta. Vaihda ylemmäs, kun tiimi tarvitsee lisää analyyseja, käyttäjiä tai historiaa. Alla olevat rajat ovat täsmälleen ne, joita palvelu soveltaa.",
+      "noPrices": "Maksullisten tilausten hinnat julkaistaan tässä, kun verkkomaksut avautuvat. Ilmainen tilaus on saatavilla jo nyt.",
+      "enterprise": "Tarvitsetko enemmän käyttäjiä tai oman sopimuksen? Enterprise-tilauksesta sovitaan erikseen. Maksut käsittelee Stripe; emme tallenna korttitietoja."
+    },
+    "faq": {
+      "title": "Kysymyksiä ja vastauksia",
+      "items": {
+        "1": {
+          "q": "Mistä tiedot tulevat?",
+          "a": "TEDistä (EU:n julkaisutoimisto) ja kansallisista hankintaportaaleista, jotka julkaisevat virallista avointa dataa – tällä hetkellä Puola, Ranska, Espanja, Saksa, Latvia, Kreikka ja Viro. Jokaisesta hankinnasta on linkki alkuperäiseen ilmoitukseen."
+        },
+        "2": {
+          "q": "Ovatko sopivuuspisteet voittomahdollisuuteni?",
+          "a": "Eivät. Pisteet 0–100 mittaavat, kuinka hyvin hankinta sopii yritysprofiiliin – toimiala, sijainti, arvo ja avainsanat. Ne eivät kerro mitään kilpailijoista tai voiton todennäköisyydestä."
+        },
+        "3": {
+          "q": "Voiko tekoälyanalyysi keksiä asioita?",
+          "a": "Jokaiseen havaintoon liittyy lainaus tarjouspyyntöasiakirjoista, joten voit tarkistaa sen. Kun asiakirjoissa ei ole tietoa, analyysi kertoo, ettei sitä löytynyt, eikä arvaa. Asiakirjoihin kirjoitetut ohjeet jätetään huomiotta."
+        },
+        "4": {
+          "q": "Mitkä maat ovat mukana?",
+          "a": "Kaikki EU:n jäsenvaltiot TEDin kautta sekä muut TEDissä julkaisevat maat. EU-kynnysarvojen alittavat kansalliset ilmoitukset lisätään maista, joiden portaalit on liitetty."
+        },
+        "5": {
+          "q": "Voinko irtisanoa milloin tahansa?",
+          "a": "Kyllä. Hallitset tilausta Stripen suojatussa portaalissa. Irtisanomisen jälkeen tilaus on voimassa maksetun jakson loppuun ja vaihtuu sitten Free-tilaukseksi."
+        },
+        "6": {
+          "q": "Mitä tiedoilleni tapahtuu?",
+          "a": "Voit milloin tahansa viedä kaikki tietosi tai poistaa tilisi kohdassa Oma tili. Tietosuojaseloste kertoo käsittelyn tarkoitukset ja käyttämämme palveluntarjoajat."
+        }
+      }
+    },
+    "final": {
+      "title": "Katso, mitkä hankinnat sopivat yrityksellesi",
+      "text": "Luo tili, kuvaa yrityksesi muutamassa minuutissa ja saat ensimmäiset osumat jo tänään."
+    }
   }
 }

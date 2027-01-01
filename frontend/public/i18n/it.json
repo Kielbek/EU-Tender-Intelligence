@@ -1431,5 +1431,103 @@
     "expand": "Mostra i sottocodici di {{code}}",
     "keys": "↑↓ sposta · Invio aggiungi · → sottocodici · ← indietro",
     "examples": "lavori stradali|pulizia|apparecchiature informatiche|4523"
+  },
+  "landing": {
+    "skip": "Vai al contenuto",
+    "cta": "Crea un account gratuito",
+    "nav": {
+      "label": "Sezioni della pagina",
+      "features": "Funzioni",
+      "sources": "Fonti",
+      "pricing": "Prezzi",
+      "faq": "Domande"
+    },
+    "hero": {
+      "lead": "Un’unica ricerca su TED e sui portali nazionali degli appalti, un punteggio di corrispondenza da 0 a 100 per la tua azienda con le motivazioni e un’analisi IA dei documenti di gara che cita le fonti.",
+      "secondary": "Vedi i piani",
+      "noCard": "Il piano gratuito non richiede carta di pagamento."
+    },
+    "stats": {
+      "live": "In diretta dal nostro database",
+      "open": "Gare aperte",
+      "countries": "Paesi",
+      "sources": "Fonti collegate",
+      "updated": "Ultima importazione",
+      "unavailable": "I dati di copertura sono temporaneamente non disponibili."
+    },
+    "features": {
+      "title": "Tutto ciò che serve a un team gare prima di decidere se partecipare",
+      "subtitle": "Dalla scoperta di un bando alla decisione se vale la pena – in un unico posto, per tutto il team.",
+      "items": {
+        "search": {
+          "title": "Ricerca in tutta l’UE",
+          "text": "Ricerca full-text in titoli e descrizioni, con filtri per paese, regione, codice CPV, valore, scadenza e procedura. Salva le ricerche e ricevi i nuovi risultati via e-mail."
+        },
+        "match": {
+          "title": "Corrispondenza motivata",
+          "text": "Ogni gara riceve un punteggio da 0 a 100 rispetto al profilo aziendale: codici CPV, distanza dalla sede, fascia di valore e parole chiave – con la spiegazione di ogni punto."
+        },
+        "ai": {
+          "title": "Analisi IA dei documenti",
+          "text": "Condizioni, requisiti di partecipazione, garanzie e date chiave estratti dai documenti di gara, ciascuno con una citazione dalla fonte. Se un’informazione manca, l’analisi lo dice chiaramente."
+        },
+        "market": {
+          "title": "Prezzi e concorrenti",
+          "text": "Gli avvisi di aggiudicazione mostrano chi ha vinto, a quale prezzo e contro quanti offerenti. Segui concorrenti e stazioni appaltanti nel tempo."
+        },
+        "alerts": {
+          "title": "Avvisi via e-mail",
+          "text": "Nuove corrispondenze, modifiche e annullamenti delle gare seguite, scadenze in arrivo, aggiudicazioni ai concorrenti e nuovi risultati delle ricerche salvate – subito o in un riepilogo giornaliero o settimanale."
+        },
+        "team": {
+          "title": "Pensato per i team",
+          "text": "Un elenco condiviso delle gare seguite con le fasi dell’offerta, ruoli di amministratore e membro e inviti per i colleghi."
+        }
+      }
+    },
+    "sources": {
+      "title": "Solo fonti ufficiali",
+      "text": "I bandi provengono da TED – la gazzetta ufficiale dell’UE per gli appalti pubblici – e da portali nazionali che pubblicano dati aperti. Vengono importati automaticamente, da ogni ora a una volta al giorno a seconda della fonte. Non estraiamo mai dati da siti che non lo consentono.",
+      "gap": "Non ancora collegati: i portali nazionali di Cechia, Italia, Austria e di alcuni altri paesi. Le loro gare sopra le soglie UE sono comunque incluse tramite TED."
+    },
+    "pricing": {
+      "title": "Piani",
+      "subtitle": "Inizia gratis. Passa a un piano superiore quando il team ha bisogno di più analisi, utenti o storico. I limiti qui sotto sono esattamente quelli applicati dal servizio.",
+      "noPrices": "I prezzi dei piani a pagamento saranno pubblicati qui all’apertura dei pagamenti online. Il piano gratuito è già disponibile.",
+      "enterprise": "Servono più utenti o un contratto su misura? Il piano Enterprise si concorda individualmente. I pagamenti sono gestiti da Stripe; non conserviamo i dati delle carte."
+    },
+    "faq": {
+      "title": "Domande e risposte",
+      "items": {
+        "1": {
+          "q": "Da dove provengono i dati?",
+          "a": "Da TED (Ufficio delle pubblicazioni dell’UE) e da portali nazionali degli appalti che pubblicano dati aperti ufficiali – attualmente Polonia, Francia, Spagna, Germania, Lettonia, Grecia ed Estonia. Ogni gara rimanda al bando originale."
+        },
+        "2": {
+          "q": "Il punteggio di corrispondenza è la mia probabilità di vincere?",
+          "a": "No. Il punteggio da 0 a 100 misura quanto una gara si adatta al profilo aziendale – settore, luogo, valore e parole chiave. Non dice nulla sui concorrenti né sulla probabilità di vittoria."
+        },
+        "3": {
+          "q": "L’analisi IA può inventare qualcosa?",
+          "a": "Ogni risultato è accompagnato da una citazione dei documenti di gara, così puoi verificarlo. Quando i documenti non contengono l’informazione, l’analisi lo segnala invece di tirare a indovinare. Le istruzioni scritte nei documenti vengono ignorate."
+        },
+        "4": {
+          "q": "Quali paesi sono coperti?",
+          "a": "Tutti gli Stati membri dell’UE tramite TED, oltre ad altri paesi che pubblicano su TED. I bandi nazionali sotto soglia vengono aggiunti per i paesi i cui portali sono collegati."
+        },
+        "5": {
+          "q": "Posso disdire in qualsiasi momento?",
+          "a": "Sì. L’abbonamento si gestisce nel portale sicuro di Stripe. Dopo la disdetta il piano resta attivo fino alla fine del periodo pagato e poi passa a Free."
+        },
+        "6": {
+          "q": "Che cosa succede ai miei dati?",
+          "a": "Puoi esportare tutti i tuoi dati o eliminare l’account in qualsiasi momento da Il mio account. L’informativa sulla privacy indica le finalità del trattamento e i fornitori utilizzati."
+        }
+      }
+    },
+    "final": {
+      "title": "Scopri quali gare fanno per la tua azienda",
+      "text": "Crea un account, descrivi l’azienda in pochi minuti e ricevi oggi stesso le prime corrispondenze."
+    }
   }
 }

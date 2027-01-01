@@ -1431,5 +1431,103 @@
     "expand": "Ver subcódigos de {{code}}",
     "keys": "↑↓ mover · Enter adicionar · → subcódigos · ← voltar",
     "examples": "obras rodoviárias|limpeza|equipamento informático|4523"
+  },
+  "landing": {
+    "skip": "Saltar para o conteúdo",
+    "cta": "Criar conta gratuita",
+    "nav": {
+      "label": "Secções da página",
+      "features": "Funcionalidades",
+      "sources": "Fontes",
+      "pricing": "Preços",
+      "faq": "Perguntas"
+    },
+    "hero": {
+      "lead": "Uma única pesquisa no TED e nos portais nacionais de contratação, uma pontuação de adequação de 0 a 100 para a sua empresa com as razões, e análise por IA das peças do procedimento com citações da fonte.",
+      "secondary": "Ver planos",
+      "noCard": "O plano gratuito não exige cartão de pagamento."
+    },
+    "stats": {
+      "live": "Em direto da nossa base de dados",
+      "open": "Concursos abertos",
+      "countries": "Países",
+      "sources": "Fontes ligadas",
+      "updated": "Última importação",
+      "unavailable": "Os números de cobertura estão temporariamente indisponíveis."
+    },
+    "features": {
+      "title": "Tudo o que uma equipa de propostas precisa antes de decidir concorrer",
+      "subtitle": "Desde encontrar um anúncio até decidir se vale a pena – num só lugar, para toda a equipa.",
+      "items": {
+        "search": {
+          "title": "Pesquisa em toda a UE",
+          "text": "Pesquisa de texto integral em títulos e descrições, com filtros por país, região, código CPV, valor, prazo e procedimento. Guarde pesquisas e receba os novos resultados por e-mail."
+        },
+        "match": {
+          "title": "Adequação com justificação",
+          "text": "Cada concurso recebe uma pontuação de 0 a 100 face ao perfil da sua empresa: códigos CPV, distância à sede, intervalo de valor e palavras-chave – com a explicação de cada ponto."
+        },
+        "ai": {
+          "title": "Análise de documentos por IA",
+          "text": "Condições, requisitos de qualificação, cauções e datas-chave extraídos das peças do procedimento, cada um com uma citação da fonte. Se algo não constar, a análise di-lo claramente."
+        },
+        "market": {
+          "title": "Preços e concorrentes",
+          "text": "Os anúncios de adjudicação mostram quem ganhou, por que preço e contra quantos concorrentes. Acompanhe concorrentes e entidades adjudicantes ao longo do tempo."
+        },
+        "alerts": {
+          "title": "Alertas por e-mail",
+          "text": "Novas correspondências, alterações e anulações dos concursos que segue, prazos a aproximar-se, adjudicações a concorrentes e novos resultados de pesquisas guardadas – de imediato ou num resumo diário ou semanal."
+        },
+        "team": {
+          "title": "Feito para equipas",
+          "text": "Uma lista de acompanhamento partilhada com fases da proposta, papéis de administrador e membro, e convites para colegas."
+        }
+      }
+    },
+    "sources": {
+      "title": "Só fontes oficiais",
+      "text": "Os anúncios vêm do TED – o jornal oficial da UE para a contratação pública – e de portais nacionais que publicam dados abertos. São importados automaticamente, de hora a hora até uma vez por dia, consoante a fonte. Nunca recolhemos dados de sites que não o permitem.",
+      "gap": "Ainda não ligados: os portais nacionais da Chéquia, Itália, Áustria e de alguns outros países. Os seus concursos acima dos limiares da UE estão incluídos através do TED."
+    },
+    "pricing": {
+      "title": "Planos",
+      "subtitle": "Comece grátis. Mude de plano quando a equipa precisar de mais análises, utilizadores ou histórico. Os limites abaixo são exatamente os que o serviço aplica.",
+      "noPrices": "Os preços dos planos pagos serão publicados aqui quando os pagamentos online abrirem. O plano gratuito já está disponível.",
+      "enterprise": "Precisa de mais utilizadores ou de um contrato próprio? O plano Enterprise é acordado individualmente. Os pagamentos são tratados pela Stripe; não guardamos dados de cartões."
+    },
+    "faq": {
+      "title": "Perguntas e respostas",
+      "items": {
+        "1": {
+          "q": "De onde vêm os dados?",
+          "a": "Do TED (Serviço das Publicações da UE) e de portais nacionais de contratação que publicam dados abertos oficiais – atualmente Polónia, França, Espanha, Alemanha, Letónia, Grécia e Estónia. Cada concurso tem ligação ao anúncio original."
+        },
+        "2": {
+          "q": "A pontuação de adequação é a minha probabilidade de ganhar?",
+          "a": "Não. A pontuação de 0 a 100 mede quanto um concurso se ajusta ao perfil da empresa – setor, localização, valor e palavras-chave. Nada diz sobre os concorrentes nem sobre a probabilidade de ganhar."
+        },
+        "3": {
+          "q": "A análise por IA pode inventar coisas?",
+          "a": "Cada conclusão vem com uma citação das peças do procedimento, para que a possa verificar. Quando os documentos não contêm a informação, a análise indica que não foi encontrada em vez de adivinhar. As instruções escritas nos documentos são ignoradas."
+        },
+        "4": {
+          "q": "Que países estão abrangidos?",
+          "a": "Todos os Estados-Membros da UE através do TED, além de outros países que publicam no TED. Os anúncios nacionais abaixo dos limiares da UE são acrescentados para os países cujos portais estão ligados."
+        },
+        "5": {
+          "q": "Posso cancelar a qualquer momento?",
+          "a": "Sim. Gere a subscrição no portal seguro da Stripe. Depois de cancelar, o plano mantém-se ativo até ao fim do período pago e passa depois a Free."
+        },
+        "6": {
+          "q": "O que acontece aos meus dados?",
+          "a": "Pode exportar todos os seus dados ou eliminar a conta a qualquer momento em A minha conta. A política de privacidade indica as finalidades do tratamento e os fornecedores que utilizamos."
+        }
+      }
+    },
+    "final": {
+      "title": "Veja que concursos se ajustam à sua empresa",
+      "text": "Crie uma conta, descreva a empresa em poucos minutos e receba hoje as primeiras correspondências."
+    }
   }
 }

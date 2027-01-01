@@ -1431,5 +1431,103 @@
     "expand": "Vis underkoder til {{code}}",
     "keys": "↑↓ flyt · Enter tilføj · → underkoder · ← tilbage",
     "examples": "vejarbejde|rengøring|computerudstyr|4523"
+  },
+  "landing": {
+    "skip": "Gå til indhold",
+    "cta": "Opret gratis konto",
+    "nav": {
+      "label": "Sidens afsnit",
+      "features": "Funktioner",
+      "sources": "Kilder",
+      "pricing": "Priser",
+      "faq": "Spørgsmål"
+    },
+    "hero": {
+      "lead": "Én søgning i TED og nationale udbudsportaler, en match-score på 0–100 for din virksomhed med begrundelser og AI-analyse af udbudsmaterialet med citater fra kilden.",
+      "secondary": "Se abonnementer",
+      "noCard": "Gratisabonnementet kræver intet betalingskort."
+    },
+    "stats": {
+      "live": "Live fra vores database",
+      "open": "Åbne udbud",
+      "countries": "Lande",
+      "sources": "Tilsluttede kilder",
+      "updated": "Seneste import",
+      "unavailable": "Dækningstallene er midlertidigt utilgængelige."
+    },
+    "features": {
+      "title": "Alt, hvad et tilbudsteam har brug for, før det beslutter at byde",
+      "subtitle": "Fra at finde en bekendtgørelse til at beslutte, om det er værd at byde – ét sted, for hele teamet.",
+      "items": {
+        "search": {
+          "title": "Søgning i hele EU",
+          "text": "Fritekstsøgning i titler og beskrivelser med filtre for land, region, CPV-kode, værdi, frist og procedure. Gem søgninger, og få nye resultater på e-mail."
+        },
+        "match": {
+          "title": "Match med begrundelse",
+          "text": "Hvert udbud får en score på 0–100 i forhold til virksomhedsprofilen: CPV-brancher, afstand fra hjemstedet, værdiinterval og nøgleord – med en forklaring af hvert point."
+        },
+        "ai": {
+          "title": "AI-analyse af dokumenter",
+          "text": "Betingelser, egnethedskrav, sikkerhedsstillelser og vigtige datoer fra udbudsmaterialet, hver med et citat fra kilden. Mangler noget, siger analysen det ligeud."
+        },
+        "market": {
+          "title": "Priser og konkurrenter",
+          "text": "Bekendtgørelser om indgåede kontrakter viser, hvem der vandt, til hvilken pris og mod hvor mange tilbudsgivere. Følg konkurrenter og ordregivere over tid."
+        },
+        "alerts": {
+          "title": "E-mailnotifikationer",
+          "text": "Nye match, ændringer og annulleringer af fulgte udbud, frister der nærmer sig, konkurrenters vundne kontrakter og nye resultater af gemte søgninger – straks eller i et dagligt eller ugentligt overblik."
+        },
+        "team": {
+          "title": "Bygget til teams",
+          "text": "En fælles overvågningsliste med tilbudsfaser, roller for administratorer og medlemmer samt invitationer til kolleger."
+        }
+      }
+    },
+    "sources": {
+      "title": "Kun officielle kilder",
+      "text": "Bekendtgørelserne kommer fra TED – EU’s officielle tidende for offentlige udbud – og fra nationale portaler, der offentliggør åbne data. De importeres automatisk, fra hver time til én gang dagligt afhængigt af kilden. Vi scraper aldrig sider, der ikke tillader det.",
+      "gap": "Endnu ikke tilsluttet: de nationale portaler i Tjekkiet, Italien, Østrig og enkelte andre lande. Deres udbud over EU-tærskelværdierne er med via TED."
+    },
+    "pricing": {
+      "title": "Abonnementer",
+      "subtitle": "Start gratis. Opgradér, når teamet har brug for flere analyser, brugere eller historik. Grænserne herunder er præcis dem, tjenesten anvender.",
+      "noPrices": "Priserne på betalte abonnementer offentliggøres her, når onlinebetaling åbner. Gratisabonnementet er tilgængeligt nu.",
+      "enterprise": "Brug for flere brugere eller en individuel aftale? Enterprise-abonnementet aftales individuelt. Betalinger håndteres af Stripe; vi gemmer ingen kortoplysninger."
+    },
+    "faq": {
+      "title": "Spørgsmål og svar",
+      "items": {
+        "1": {
+          "q": "Hvor kommer dataene fra?",
+          "a": "Fra TED (EU’s Publikationskontor) og fra nationale udbudsportaler, der offentliggør officielle åbne data – i øjeblikket Polen, Frankrig, Spanien, Tyskland, Letland, Grækenland og Estland. Hvert udbud linker til den oprindelige bekendtgørelse."
+        },
+        "2": {
+          "q": "Er match-scoren min chance for at vinde?",
+          "a": "Nej. Scoren på 0–100 måler, hvor godt et udbud passer til virksomhedsprofilen – branche, placering, værdi og nøgleord. Den siger intet om konkurrenter eller sandsynligheden for at vinde."
+        },
+        "3": {
+          "q": "Kan AI-analysen finde på ting?",
+          "a": "Hvert fund kommer med et citat fra udbudsmaterialet, så du kan kontrollere det. Når dokumenterne ikke indeholder oplysningen, siger analysen, at den ikke blev fundet, i stedet for at gætte. Instruktioner skrevet i dokumenterne ignoreres."
+        },
+        "4": {
+          "q": "Hvilke lande er dækket?",
+          "a": "Alle EU-medlemsstater via TED samt andre lande, der offentliggør i TED. Nationale bekendtgørelser under EU-tærskelværdierne tilføjes for de lande, hvis portaler er tilsluttet."
+        },
+        "5": {
+          "q": "Kan jeg opsige når som helst?",
+          "a": "Ja. Du administrerer abonnementet i Stripes sikre portal. Efter opsigelse er abonnementet aktivt til udgangen af den betalte periode og skifter derefter til Free."
+        },
+        "6": {
+          "q": "Hvad sker der med mine data?",
+          "a": "Du kan når som helst eksportere alle dine data eller slette din konto under Min konto. Privatlivspolitikken angiver formålene med behandlingen og de leverandører, vi bruger."
+        }
+      }
+    },
+    "final": {
+      "title": "Se, hvilke udbud der passer til din virksomhed",
+      "text": "Opret en konto, beskriv virksomheden på få minutter, og få dine første match allerede i dag."
+    }
   }
 }

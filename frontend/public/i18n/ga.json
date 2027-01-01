@@ -1431,5 +1431,103 @@
     "expand": "Taispeáin fochóid {{code}}",
     "keys": "↑↓ bog · Enter cuir leis · → fochóid · ← siar",
     "examples": "oibreacha bóthair|glanadh|trealamh ríomhaireachta|4523"
+  },
+  "landing": {
+    "skip": "Léim go dtí an t-ábhar",
+    "cta": "Cruthaigh cuntas saor in aisce",
+    "nav": {
+      "label": "Codanna den leathanach",
+      "features": "Gnéithe",
+      "sources": "Foinsí",
+      "pricing": "Praghsanna",
+      "faq": "Ceisteanna"
+    },
+    "hero": {
+      "lead": "Cuardach amháin in TED agus i dtairseacha náisiúnta soláthair, scór oiriúnachta 0–100 do do chuideachta mar aon leis na cúiseanna, agus anailís IS ar dhoiciméid tairisceana a luann a foinsí.",
+      "secondary": "Féach ar na pleananna",
+      "noCard": "Ní theastaíonn cárta íocaíochta don phlean saor in aisce."
+    },
+    "stats": {
+      "live": "Beo ónár mbunachar sonraí",
+      "open": "Tairiscintí oscailte",
+      "countries": "Tíortha",
+      "sources": "Foinsí ceangailte",
+      "updated": "An t-allmhairiú is déanaí",
+      "unavailable": "Níl na figiúirí clúdaigh ar fáil faoi láthair."
+    },
+    "features": {
+      "title": "Gach a bhíonn ag teastáil ó fhoireann tairisceana sula gcinneann sí tairiscint a dhéanamh",
+      "subtitle": "Ó fhógra a aimsiú go dtí an cinneadh an fiú é – in aon áit amháin, don fhoireann ar fad.",
+      "items": {
+        "search": {
+          "title": "Cuardach ar fud an AE",
+          "text": "Cuardach lántéacs i dteidil agus i gcur síos, le scagairí de réir tíre, réigiúin, cód CPV, luacha, spriocdháta agus nós imeachta. Sábháil cuardaigh agus faigh torthaí nua ar ríomhphost."
+        },
+        "match": {
+          "title": "Oiriúnacht le cúiseanna",
+          "text": "Faigheann gach tairiscint scór 0–100 i gcomparáid le próifíl do chuideachta: earnálacha CPV, fad ó do cheanncheathrú, raon luacha agus eochairfhocail – le míniú ar gach pointe."
+        },
+        "ai": {
+          "title": "Anailís IS ar dhoiciméid",
+          "text": "Coinníollacha, critéir cháilíochta, ráthaíochtaí agus dátaí tábhachtacha ó na doiciméid tairisceana, gach ceann acu le sliocht ón bhfoinse. Mura bhfuil rud éigin ann, deir an anailís é sin go soiléir."
+        },
+        "market": {
+          "title": "Praghsanna agus iomaitheoirí",
+          "text": "Taispeánann fógraí dámhachtana cé a bhuaigh, ar an bpraghas cén agus in aghaidh cé mhéad tairgeoir. Lean iomaitheoirí agus údaráis chonarthacha thar am."
+        },
+        "alerts": {
+          "title": "Foláirimh ríomhphoist",
+          "text": "Meaitseálacha nua, athruithe agus cealuithe ar thairiscintí a leanann tú, spriocdhátaí atá ag druidim, buanna iomaitheoirí agus torthaí nua ó chuardaigh shábháilte – láithreach nó i ndíolaim laethúil nó seachtainiúil."
+        },
+        "team": {
+          "title": "Déanta d’fhoirne",
+          "text": "Liosta faire comhroinnte le céimeanna tairisceana, róil do riarthóirí agus do bhaill, agus cuirí do chomhghleacaithe."
+        }
+      }
+    },
+    "sources": {
+      "title": "Foinsí oifigiúla amháin",
+      "text": "Tagann na fógraí ó TED – iris oifigiúil an AE don soláthar poiblí – agus ó thairseacha náisiúnta a fhoilsíonn sonraí oscailte. Allmhairítear iad go huathoibríoch, ó gach uair an chloig go dtí uair sa lá ag brath ar an bhfoinse. Ní scríobaimid riamh suíomhanna nach gceadaíonn é.",
+      "gap": "Gan cheangal fós: tairseacha náisiúnta na Seicia, na hIodáile, na hOstaire agus roinnt tíortha eile. Tá a dtairiscintí os cionn thairseacha an AE san áireamh trí TED."
+    },
+    "pricing": {
+      "title": "Pleananna",
+      "subtitle": "Tosaigh saor in aisce. Uasghrádaigh nuair a bhíonn níos mó anailísí, úsáideoirí nó staire ag teastáil ón bhfoireann. Is iad na teorainneacha thíos go díreach na cinn a chuireann an tseirbhís i bhfeidhm.",
+      "noPrices": "Foilseofar praghsanna na bpleananna íoctha anseo nuair a osclófar íocaíochtaí ar líne. Tá an plean saor in aisce ar fáil anois.",
+      "enterprise": "An bhfuil níos mó úsáideoirí nó conradh aonair uait? Comhaontaítear an plean Enterprise ar bhonn aonair. Láimhseálann Stripe na híocaíochtaí; ní stórálaimid sonraí cártaí."
+    },
+    "faq": {
+      "title": "Ceisteanna agus freagraí",
+      "items": {
+        "1": {
+          "q": "Cá as a dtagann na sonraí?",
+          "a": "Ó TED (Oifig Foilseachán an AE) agus ó thairseacha náisiúnta soláthair a fhoilsíonn sonraí oscailte oifigiúla – faoi láthair an Pholainn, an Fhrainc, an Spáinn, an Ghearmáin, an Laitvia, an Ghréig agus an Eastóin. Tá nasc ag gach tairiscint leis an bhfógra bunaidh."
+        },
+        "2": {
+          "q": "An é an scór oiriúnachta mo sheans buachana?",
+          "a": "Ní hé. Tomhaiseann an scór 0–100 cé chomh maith a oireann tairiscint do phróifíl na cuideachta – earnáil, suíomh, luach agus eochairfhocail. Ní deir sé faic faoi iomaitheoirí ná faoin dóchúlacht go mbuafaidh tú."
+        },
+        "3": {
+          "q": "An féidir leis an anailís IS rudaí a chumadh?",
+          "a": "Tagann sliocht ó na doiciméid tairisceana le gach toradh ionas gur féidir leat é a sheiceáil. Nuair nach bhfuil an fhaisnéis sna doiciméid, deir an anailís nár aimsíodh í in ionad buille faoi thuairim a thabhairt. Déantar neamhaird de threoracha atá scríofa sna doiciméid."
+        },
+        "4": {
+          "q": "Cé na tíortha atá clúdaithe?",
+          "a": "Gach ballstát den AE trí TED, chomh maith le tíortha eile a fhoilsíonn ar TED. Cuirtear fógraí náisiúnta faoi bhun thairseacha an AE leis do na tíortha a bhfuil a dtairseacha ceangailte."
+        },
+        "5": {
+          "q": "An féidir liom cealú am ar bith?",
+          "a": "Is féidir. Bainistíonn tú do shíntiús i dtairseach shlán Stripe. Tar éis cealaithe, fanann an plean gníomhach go dtí deireadh na tréimhse íoctha agus ansin aistrítear go Free é."
+        },
+        "6": {
+          "q": "Cad a tharlaíonn do mo chuid sonraí?",
+          "a": "Is féidir leat do chuid sonraí go léir a easpórtáil nó do chuntas a scriosadh am ar bith in Mo chuntas. Liostaíonn an beartas príobháideachais cuspóirí na próiseála agus na soláthraithe a úsáidimid."
+        }
+      }
+    },
+    "final": {
+      "title": "Féach cé na tairiscintí a oireann do do chuideachta",
+      "text": "Cruthaigh cuntas, déan cur síos ar do chuideachta i gceann cúpla nóiméad agus faigh do chéad mheaitseálacha inniu."
+    }
   }
 }

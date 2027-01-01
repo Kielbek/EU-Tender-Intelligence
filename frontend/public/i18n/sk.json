@@ -1431,5 +1431,103 @@
     "expand": "Zobraziť podkódy {{code}}",
     "keys": "↑↓ posun · Enter pridať · → podkódy · ← späť",
     "examples": "cestné práce|upratovanie|výpočtová technika|4523"
+  },
+  "landing": {
+    "skip": "Prejsť na obsah",
+    "cta": "Založiť účet zadarmo",
+    "nav": {
+      "label": "Časti stránky",
+      "features": "Funkcie",
+      "sources": "Zdroje",
+      "pricing": "Cenník",
+      "faq": "Otázky"
+    },
+    "hero": {
+      "lead": "Jedno vyhľadávanie v TED a národných portáloch verejného obstarávania, hodnotenie zhody 0–100 pre vašu firmu aj s dôvodmi a analýza súťažných podkladov pomocou AI s citáciami zo zdroja.",
+      "secondary": "Pozrieť tarify",
+      "noCard": "Tarif Free nevyžaduje platobnú kartu."
+    },
+    "stats": {
+      "live": "Naživo z našej databázy",
+      "open": "Otvorené zákazky",
+      "countries": "Krajiny",
+      "sources": "Pripojené zdroje",
+      "updated": "Posledný import",
+      "unavailable": "Údaje o pokrytí sú dočasne nedostupné."
+    },
+    "features": {
+      "title": "Všetko, čo ponukový tím potrebuje, kým sa rozhodne predložiť ponuku",
+      "subtitle": "Od nájdenia oznámenia po rozhodnutie, či sa do zákazky oplatí ísť – na jednom mieste, pre celý tím.",
+      "items": {
+        "search": {
+          "title": "Vyhľadávanie v celej EÚ",
+          "text": "Fulltextové vyhľadávanie v názvoch a opisoch s filtrami podľa krajiny, regiónu, kódu CPV, hodnoty, lehoty a postupu. Ukladajte vyhľadávania a nové výsledky dostávajte e-mailom."
+        },
+        "match": {
+          "title": "Zhoda s odôvodnením",
+          "text": "Každá zákazka dostane hodnotenie 0–100 voči profilu firmy: odvetvia CPV, vzdialenosť od sídla, rozsah hodnoty a kľúčové slová – s vysvetlením každého bodu."
+        },
+        "ai": {
+          "title": "Analýza dokumentov pomocou AI",
+          "text": "Podmienky, kritériá kvalifikácie, zábezpeky a kľúčové termíny vytiahnuté zo súťažných podkladov, každý s citáciou zo zdroja. Ak niečo chýba, analýza to povie priamo."
+        },
+        "market": {
+          "title": "Ceny a konkurencia",
+          "text": "Oznámenia o výsledku ukazujú, kto vyhral, za koľko a proti koľkým uchádzačom. Sledujte konkurentov a verejných obstarávateľov v čase."
+        },
+        "alerts": {
+          "title": "E-mailové upozornenia",
+          "text": "Nové zhody, zmeny a zrušenia sledovaných zákaziek, blížiace sa lehoty, výhry konkurentov a nové výsledky uložených vyhľadávaní – hneď alebo v dennom či týždennom prehľade."
+        },
+        "team": {
+          "title": "Pre tímy",
+          "text": "Zdieľaný zoznam sledovaných zákaziek s fázami ponuky, roly správcu a člena tímu a pozvánky pre kolegov."
+        }
+      }
+    },
+    "sources": {
+      "title": "Len oficiálne zdroje",
+      "text": "Oznámenia pochádzajú z TED – úradného vestníka EÚ pre verejné obstarávanie – a z národných portálov, ktoré zverejňujú otvorené údaje. Importujú sa automaticky, podľa zdroja raz za hodinu až raz denne. Nikdy nesťahujeme údaje zo stránok, ktoré to nepovoľujú.",
+      "gap": "Zatiaľ nepripojené: národné portály Česka, Talianska, Rakúska a niektorých ďalších krajín. Ich zákazky nad limitmi EÚ sú dostupné cez TED."
+    },
+    "pricing": {
+      "title": "Tarify",
+      "subtitle": "Začnite zadarmo. Prejdite vyššie, keď tím bude potrebovať viac analýz, používateľov alebo histórie. Limity nižšie sú presne tie, ktoré služba uplatňuje.",
+      "noPrices": "Ceny platených tarifov tu zverejníme po spustení online platieb. Tarif Free je dostupný už teraz.",
+      "enterprise": "Potrebujete viac používateľov alebo individuálnu zmluvu? Tarif Enterprise dohadujeme individuálne. Platby spracúva Stripe; údaje o kartách neukladáme."
+    },
+    "faq": {
+      "title": "Otázky a odpovede",
+      "items": {
+        "1": {
+          "q": "Odkiaľ pochádzajú údaje?",
+          "a": "Z TED (Úrad pre vydávanie publikácií EÚ) a z národných portálov verejného obstarávania, ktoré zverejňujú oficiálne otvorené údaje – teraz Poľsko, Francúzsko, Španielsko, Nemecko, Lotyšsko, Grécko a Estónsko. Každá zákazka odkazuje na pôvodné oznámenie."
+        },
+        "2": {
+          "q": "Je hodnotenie zhody moja šanca na výhru?",
+          "a": "Nie. Hodnotenie 0–100 meria, ako zákazka zodpovedá profilu firmy – odvetvie, miesto, hodnota a kľúčové slová. O konkurencii ani o pravdepodobnosti výhry nehovorí nič."
+        },
+        "3": {
+          "q": "Môže si analýza AI niečo vymyslieť?",
+          "a": "Každé zistenie má citáciu zo súťažných podkladov, takže si ho môžete overiť. Keď dokumenty informáciu neobsahujú, analýza uvedie, že ju nenašla, namiesto hádania. Pokyny napísané v dokumentoch sa ignorujú."
+        },
+        "4": {
+          "q": "Ktoré krajiny sú pokryté?",
+          "a": "Všetky členské štáty EÚ cez TED a ďalšie krajiny, ktoré v TED zverejňujú. Národné oznámenia pod limitmi EÚ pridávame pre krajiny, ktorých portály sú pripojené."
+        },
+        "5": {
+          "q": "Môžem kedykoľvek zrušiť predplatné?",
+          "a": "Áno. Predplatné spravujete v zabezpečenom portáli Stripe. Po zrušení tarif platí do konca zaplateného obdobia a potom prejde na Free."
+        },
+        "6": {
+          "q": "Čo sa deje s mojimi údajmi?",
+          "a": "Všetky svoje údaje môžete kedykoľvek exportovať alebo účet vymazať v sekcii Môj účet. Zásady ochrany súkromia uvádzajú účely spracúvania a dodávateľov, ktorých využívame."
+        }
+      }
+    },
+    "final": {
+      "title": "Zistite, ktoré zákazky sa hodia pre vašu firmu",
+      "text": "Založte si účet, opíšte firmu za pár minút a prvé zhody získajte ešte dnes."
+    }
   }
 }

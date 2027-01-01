@@ -1431,5 +1431,103 @@
     "expand": "Afișează subcodurile pentru {{code}}",
     "keys": "↑↓ navigare · Enter adaugă · → subcoduri · ← înapoi",
     "examples": "lucrări de drumuri|curățenie|echipamente IT|4523"
+  },
+  "landing": {
+    "skip": "Salt la conținut",
+    "cta": "Creează un cont gratuit",
+    "nav": {
+      "label": "Secțiunile paginii",
+      "features": "Funcții",
+      "sources": "Surse",
+      "pricing": "Prețuri",
+      "faq": "Întrebări"
+    },
+    "hero": {
+      "lead": "O singură căutare în TED și în portalurile naționale de achiziții, un scor de potrivire de la 0 la 100 pentru firma ta împreună cu motivele și o analiză AI a documentației de atribuire care își citează sursele.",
+      "secondary": "Vezi planurile",
+      "noCard": "Planul gratuit nu necesită card de plată."
+    },
+    "stats": {
+      "live": "În direct din baza noastră de date",
+      "open": "Licitații deschise",
+      "countries": "Țări",
+      "sources": "Surse conectate",
+      "updated": "Ultimul import",
+      "unavailable": "Cifrele de acoperire sunt temporar indisponibile."
+    },
+    "features": {
+      "title": "Tot ce are nevoie o echipă de ofertare înainte să decidă dacă participă",
+      "subtitle": "De la găsirea unui anunț la decizia dacă merită să participi – într-un singur loc, pentru toată echipa.",
+      "items": {
+        "search": {
+          "title": "Căutare în toată UE",
+          "text": "Căutare în textul integral al titlurilor și descrierilor, cu filtre pe țară, regiune, cod CPV, valoare, termen și procedură. Salvează căutările și primește rezultatele noi pe e-mail."
+        },
+        "match": {
+          "title": "Potrivire explicată",
+          "text": "Fiecare licitație primește un scor de la 0 la 100 față de profilul firmei: coduri CPV, distanța față de sediu, intervalul de valoare și cuvinte-cheie – cu explicarea fiecărui punct."
+        },
+        "ai": {
+          "title": "Analiză AI a documentelor",
+          "text": "Condiții, criterii de calificare, garanții și termene-cheie extrase din documentația de atribuire, fiecare cu un citat din sursă. Dacă ceva lipsește, analiza spune clar acest lucru."
+        },
+        "market": {
+          "title": "Prețuri și concurenți",
+          "text": "Anunțurile de atribuire arată cine a câștigat, la ce preț și împotriva câtor ofertanți. Urmărește concurenții și autoritățile contractante în timp."
+        },
+        "alerts": {
+          "title": "Alerte pe e-mail",
+          "text": "Potriviri noi, modificări și anulări ale licitațiilor urmărite, termene care se apropie, câștiguri ale concurenților și rezultate noi ale căutărilor salvate – imediat sau într-un rezumat zilnic ori săptămânal."
+        },
+        "team": {
+          "title": "Gândit pentru echipe",
+          "text": "O listă comună de licitații urmărite cu etapele ofertei, roluri de administrator și membru și invitații pentru colegi."
+        }
+      }
+    },
+    "sources": {
+      "title": "Doar surse oficiale",
+      "text": "Anunțurile provin din TED – jurnalul oficial al UE pentru achiziții publice – și din portaluri naționale care publică date deschise. Sunt importate automat, de la o dată pe oră la o dată pe zi, în funcție de sursă. Nu extragem niciodată date de pe site-uri care nu permit acest lucru.",
+      "gap": "Încă neconectate: portalurile naționale ale Cehiei, Italiei, Austriei și ale altor câteva țări. Licitațiile lor peste pragurile UE sunt incluse prin TED."
+    },
+    "pricing": {
+      "title": "Planuri",
+      "subtitle": "Începe gratuit. Treci la un plan superior când echipa are nevoie de mai multe analize, utilizatori sau istoric. Limitele de mai jos sunt exact cele aplicate de serviciu.",
+      "noPrices": "Prețurile planurilor plătite vor fi publicate aici când se deschid plățile online. Planul gratuit este disponibil de acum.",
+      "enterprise": "Ai nevoie de mai mulți utilizatori sau de un contract individual? Planul Enterprise se stabilește individual. Plățile sunt procesate de Stripe; nu stocăm datele cardurilor."
+    },
+    "faq": {
+      "title": "Întrebări și răspunsuri",
+      "items": {
+        "1": {
+          "q": "De unde provin datele?",
+          "a": "Din TED (Oficiul pentru Publicații al UE) și din portaluri naționale de achiziții care publică date deschise oficiale – în prezent Polonia, Franța, Spania, Germania, Letonia, Grecia și Estonia. Fiecare licitație are link către anunțul original."
+        },
+        "2": {
+          "q": "Scorul de potrivire este șansa mea de câștig?",
+          "a": "Nu. Scorul de la 0 la 100 măsoară cât de bine se potrivește o licitație cu profilul firmei – domeniu, locație, valoare și cuvinte-cheie. Nu spune nimic despre concurenți sau despre probabilitatea de câștig."
+        },
+        "3": {
+          "q": "Poate analiza AI să inventeze lucruri?",
+          "a": "Fiecare constatare vine cu un citat din documentația de atribuire, ca să o poți verifica. Când documentele nu conțin informația, analiza spune că nu a fost găsită în loc să ghicească. Instrucțiunile scrise în documente sunt ignorate."
+        },
+        "4": {
+          "q": "Ce țări sunt acoperite?",
+          "a": "Toate statele membre ale UE prin TED, plus alte țări care publică în TED. Anunțurile naționale sub pragurile UE sunt adăugate pentru țările ale căror portaluri sunt conectate."
+        },
+        "5": {
+          "q": "Pot renunța oricând?",
+          "a": "Da. Abonamentul îl gestionezi în portalul securizat Stripe. După anulare, planul rămâne activ până la sfârșitul perioadei plătite, apoi trece la Free."
+        },
+        "6": {
+          "q": "Ce se întâmplă cu datele mele?",
+          "a": "Poți exporta oricând toate datele sau îți poți șterge contul din Contul meu. Politica de confidențialitate indică scopurile prelucrării și furnizorii pe care îi folosim."
+        }
+      }
+    },
+    "final": {
+      "title": "Vezi ce licitații se potrivesc firmei tale",
+      "text": "Creează un cont, descrie firma în câteva minute și primește chiar azi primele potriviri."
+    }
   }
 }

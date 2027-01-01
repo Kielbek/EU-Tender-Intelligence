@@ -1431,5 +1431,103 @@
     "expand": "{{code}} alkódjainak megjelenítése",
     "keys": "↑↓ mozgatás · Enter hozzáadás · → alkódok · ← vissza",
     "examples": "útépítés|takarítás|számítástechnikai eszközök|4523"
+  },
+  "landing": {
+    "skip": "Ugrás a tartalomra",
+    "cta": "Ingyenes fiók létrehozása",
+    "nav": {
+      "label": "Az oldal részei",
+      "features": "Funkciók",
+      "sources": "Források",
+      "pricing": "Árak",
+      "faq": "Kérdések"
+    },
+    "hero": {
+      "lead": "Egyetlen keresés a TED-ben és a nemzeti közbeszerzési portálokon, 0–100-as illeszkedési pontszám a cégére indoklással, valamint a közbeszerzési dokumentumok MI-elemzése a forrásból vett idézetekkel.",
+      "secondary": "Csomagok megtekintése",
+      "noCard": "Az ingyenes csomaghoz nem kell bankkártya."
+    },
+    "stats": {
+      "live": "Élőben az adatbázisunkból",
+      "open": "Nyitott közbeszerzések",
+      "countries": "Országok",
+      "sources": "Csatlakoztatott források",
+      "updated": "Utolsó importálás",
+      "unavailable": "A lefedettségi adatok átmenetileg nem érhetők el."
+    },
+    "features": {
+      "title": "Minden, amire egy ajánlati csapatnak szüksége van, mielőtt dönt az indulásról",
+      "subtitle": "A hirdetmény megtalálásától a döntésig, hogy megéri-e indulni – egy helyen, az egész csapatnak.",
+      "items": {
+        "search": {
+          "title": "Keresés az egész EU-ban",
+          "text": "Teljes szöveges keresés címekben és leírásokban, szűrőkkel ország, régió, CPV-kód, érték, határidő és eljárás szerint. Mentse a kereséseit, és kapja meg e-mailben az új találatokat."
+        },
+        "match": {
+          "title": "Illeszkedés indoklással",
+          "text": "Minden közbeszerzés 0–100-as pontszámot kap a cégprofilhoz képest: CPV-ágazatok, távolság a székhelytől, értéktartomány és kulcsszavak – minden pont magyarázatával."
+        },
+        "ai": {
+          "title": "Dokumentumok MI-elemzése",
+          "text": "Feltételek, alkalmassági követelmények, biztosítékok és fontos határidők a közbeszerzési dokumentumokból, mindegyik a forrásból vett idézettel. Ha valami hiányzik, az elemzés ezt egyértelműen jelzi."
+        },
+        "market": {
+          "title": "Árak és versenytársak",
+          "text": "Az eredményhirdetmények megmutatják, ki nyert, milyen áron és hány ajánlattevővel szemben. Kövesse a versenytársakat és az ajánlatkérőket az idő során."
+        },
+        "alerts": {
+          "title": "E-mail értesítések",
+          "text": "Új találatok, a követett közbeszerzések módosításai és visszavonásai, közelgő határidők, versenytársak nyerései és a mentett keresések új eredményei – azonnal vagy napi, illetve heti összesítőben."
+        },
+        "team": {
+          "title": "Csapatoknak",
+          "text": "Közös figyelőlista ajánlati szakaszokkal, adminisztrátori és tagi szerepkörökkel, valamint meghívókkal a kollégáknak."
+        }
+      }
+    },
+    "sources": {
+      "title": "Csak hivatalos források",
+      "text": "A hirdetmények a TED-ből – az EU hivatalos közbeszerzési lapjából – és nyílt adatokat közzétevő nemzeti portálokról származnak. Automatikusan importáljuk őket, forrástól függően óránként vagy naponta. Soha nem gyűjtünk adatot olyan oldalakról, amelyek ezt nem engedik.",
+      "gap": "Még nincs csatlakoztatva: Csehország, Olaszország, Ausztria és néhány más ország nemzeti portálja. Az uniós értékhatár feletti közbeszerzéseik a TED-en keresztül elérhetők."
+    },
+    "pricing": {
+      "title": "Csomagok",
+      "subtitle": "Kezdje ingyen. Váltson, amikor a csapatnak több elemzésre, felhasználóra vagy előzményre van szüksége. Az alábbi korlátok pontosan azok, amelyeket a szolgáltatás alkalmaz.",
+      "noPrices": "A fizetős csomagok árai itt jelennek meg, amint elindul az online fizetés. Az ingyenes csomag már most elérhető.",
+      "enterprise": "Több felhasználóra vagy egyedi szerződésre van szüksége? Az Enterprise csomagot egyedileg egyeztetjük. A fizetést a Stripe kezeli; kártyaadatokat nem tárolunk."
+    },
+    "faq": {
+      "title": "Kérdések és válaszok",
+      "items": {
+        "1": {
+          "q": "Honnan származnak az adatok?",
+          "a": "A TED-ből (az EU Kiadóhivatala) és hivatalos nyílt adatokat közzétevő nemzeti közbeszerzési portálokról – jelenleg Lengyelország, Franciaország, Spanyolország, Németország, Lettország, Görögország és Észtország. Minden közbeszerzés az eredeti hirdetményre mutat."
+        },
+        "2": {
+          "q": "Az illeszkedési pontszám a nyerési esélyem?",
+          "a": "Nem. A 0–100-as pontszám azt méri, mennyire illik egy közbeszerzés a cégprofilhoz – ágazat, helyszín, érték és kulcsszavak. A versenytársakról és a nyerés valószínűségéről semmit sem mond."
+        },
+        "3": {
+          "q": "Kitalálhat valamit az MI-elemzés?",
+          "a": "Minden megállapításhoz idézet tartozik a közbeszerzési dokumentumokból, így ellenőrizheti. Ha a dokumentumok nem tartalmazzák az információt, az elemzés jelzi, hogy nem találta, ahelyett hogy találgatna. A dokumentumokba írt utasításokat figyelmen kívül hagyjuk."
+        },
+        "4": {
+          "q": "Mely országok szerepelnek?",
+          "a": "Az EU összes tagállama a TED-en keresztül, valamint más országok, amelyek a TED-ben publikálnak. Az uniós értékhatár alatti nemzeti hirdetményeket azokból az országokból adjuk hozzá, amelyek portálja csatlakoztatva van."
+        },
+        "5": {
+          "q": "Bármikor lemondhatom?",
+          "a": "Igen. Az előfizetést a Stripe biztonságos portálján kezeli. Lemondás után a csomag a kifizetett időszak végéig él, utána Free-re vált."
+        },
+        "6": {
+          "q": "Mi történik az adataimmal?",
+          "a": "Bármikor exportálhatja az összes adatát, vagy törölheti a fiókját a Saját fiók oldalon. Az adatvédelmi tájékoztató felsorolja az adatkezelés céljait és az általunk használt szolgáltatókat."
+        }
+      }
+    },
+    "final": {
+      "title": "Nézze meg, mely közbeszerzések illenek a cégéhez",
+      "text": "Hozzon létre fiókot, írja le a cégét néhány perc alatt, és még ma megkapja az első találatokat."
+    }
   }
 }

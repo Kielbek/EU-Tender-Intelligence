@@ -1431,5 +1431,103 @@
     "expand": "Näita koodi {{code}} alamkoode",
     "keys": "↑↓ liigu · Enter lisa · → alamkoodid · ← tagasi",
     "examples": "teetööd|koristus|arvutiseadmed|4523"
+  },
+  "landing": {
+    "skip": "Liigu sisu juurde",
+    "cta": "Loo tasuta konto",
+    "nav": {
+      "label": "Lehe osad",
+      "features": "Funktsioonid",
+      "sources": "Allikad",
+      "pricing": "Hinnad",
+      "faq": "Küsimused"
+    },
+    "hero": {
+      "lead": "Üks otsing TED-is ja riiklikes hankeportaalides, teie ettevõtte sobivusskoor 0–100 koos põhjendustega ning hankedokumentide tehisintellektianalüüs tsitaatidega allikast.",
+      "secondary": "Vaata pakette",
+      "noCard": "Tasuta pakett ei nõua maksekaarti."
+    },
+    "stats": {
+      "live": "Otse meie andmebaasist",
+      "open": "Avatud hanked",
+      "countries": "Riigid",
+      "sources": "Ühendatud allikad",
+      "updated": "Viimane import",
+      "unavailable": "Katvuse andmed pole ajutiselt saadaval."
+    },
+    "features": {
+      "title": "Kõik, mida pakkumismeeskond vajab enne osalemise otsust",
+      "subtitle": "Teate leidmisest otsuseni, kas tasub pakkuda – ühes kohas, kogu meeskonnale.",
+      "items": {
+        "search": {
+          "title": "Otsing kogu ELis",
+          "text": "Täistekstiotsing pealkirjadest ja kirjeldustest filtritega riigi, piirkonna, CPV-koodi, väärtuse, tähtaja ja menetluse järgi. Salvestage otsingud ja saage uued tulemused e-postiga."
+        },
+        "match": {
+          "title": "Põhjendatud sobivus",
+          "text": "Iga hange saab ettevõtte profiili suhtes skoori 0–100: CPV-valdkonnad, kaugus asukohast, väärtusvahemik ja märksõnad – iga punkt on selgitatud."
+        },
+        "ai": {
+          "title": "Dokumentide tehisintellektianalüüs",
+          "text": "Tingimused, kvalifitseerimistingimused, tagatised ja olulised kuupäevad hankedokumentidest, igaüks tsitaadiga allikast. Kui midagi pole, ütleb analüüs seda otse."
+        },
+        "market": {
+          "title": "Hinnad ja konkurendid",
+          "text": "Lepingu sõlmimise teated näitavad, kes võitis, millise hinnaga ja mitme pakkuja vastu. Jälgige konkurente ja hankijaid ajas."
+        },
+        "alerts": {
+          "title": "E-posti teavitused",
+          "text": "Uued vasted, jälgitavate hangete muudatused ja tühistamised, lähenevad tähtajad, konkurentide võidud ja salvestatud otsingute uued tulemused – kohe või päeva- või nädalakokkuvõttena."
+        },
+        "team": {
+          "title": "Meeskondadele",
+          "text": "Ühine jälgimisnimekiri pakkumise etappidega, administraatori ja liikme rollid ning kutsed kolleegidele."
+        }
+      }
+    },
+    "sources": {
+      "title": "Ainult ametlikud allikad",
+      "text": "Teated pärinevad TED-ist – ELi riigihangete ametlikust väljaandest – ning riiklikest portaalidest, mis avaldavad avaandmeid. Need imporditakse automaatselt, olenevalt allikast kord tunnis kuni kord päevas. Me ei kraabi kunagi saite, mis seda ei luba.",
+      "gap": "Veel ühendamata: Tšehhi, Itaalia, Austria ja mõne muu riigi riiklikud portaalid. Nende ELi piirmäära ületavad hanked on olemas TED-i kaudu."
+    },
+    "pricing": {
+      "title": "Paketid",
+      "subtitle": "Alustage tasuta. Minge üle, kui meeskond vajab rohkem analüüse, kasutajaid või ajalugu. Allpool olevad piirangud on täpselt need, mida teenus rakendab.",
+      "noPrices": "Tasuliste pakettide hinnad avaldatakse siin, kui veebimaksed avanevad. Tasuta pakett on saadaval juba praegu.",
+      "enterprise": "Vajate rohkem kasutajaid või eraldi lepingut? Enterprise-pakett lepitakse kokku individuaalselt. Makseid töötleb Stripe; me ei salvesta kaardiandmeid."
+    },
+    "faq": {
+      "title": "Küsimused ja vastused",
+      "items": {
+        "1": {
+          "q": "Kust andmed pärinevad?",
+          "a": "TED-ist (ELi Väljaannete Talitus) ja riiklikest hankeportaalidest, mis avaldavad ametlikke avaandmeid – praegu Poola, Prantsusmaa, Hispaania, Saksamaa, Läti, Kreeka ja Eesti. Iga hange viitab algsele teatele."
+        },
+        "2": {
+          "q": "Kas sobivusskoor on minu võiduvõimalus?",
+          "a": "Ei. Skoor 0–100 mõõdab, kui hästi hange sobib ettevõtte profiiliga – valdkond, asukoht, väärtus ja märksõnad. See ei ütle midagi konkurentide ega võidu tõenäosuse kohta."
+        },
+        "3": {
+          "q": "Kas tehisintellektianalüüs võib midagi välja mõelda?",
+          "a": "Igal leiul on tsitaat hankedokumentidest, et saaksite seda kontrollida. Kui dokumentides teavet pole, märgib analüüs, et seda ei leitud, selle asemel et arvata. Dokumentidesse kirjutatud juhiseid eiratakse."
+        },
+        "4": {
+          "q": "Milliseid riike see hõlmab?",
+          "a": "Kõiki ELi liikmesriike TED-i kaudu ning teisi riike, mis avaldavad TED-is. ELi piirmäärast väiksemad riiklikud teated lisatakse riikidest, mille portaalid on ühendatud."
+        },
+        "5": {
+          "q": "Kas saan igal ajal loobuda?",
+          "a": "Jah. Tellimust haldate Stripe’i turvalises portaalis. Pärast loobumist kehtib pakett tasutud perioodi lõpuni ja läheb seejärel üle paketile Free."
+        },
+        "6": {
+          "q": "Mis saab minu andmetest?",
+          "a": "Saate igal ajal eksportida kõik oma andmed või kustutada konto jaotises Minu konto. Privaatsuspoliitikas on kirjas töötlemise eesmärgid ja kasutatavad teenusepakkujad."
+        }
+      }
+    },
+    "final": {
+      "title": "Vaadake, millised hanked sobivad teie ettevõttele",
+      "text": "Looge konto, kirjeldage ettevõtet mõne minutiga ja saage esimesed vasted juba täna."
+    }
   }
 }

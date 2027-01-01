@@ -1431,5 +1431,103 @@
     "expand": "Rodyti {{code}} pakodžius",
     "keys": "↑↓ perkelti · Enter pridėti · → pakodžiai · ← atgal",
     "examples": "kelių darbai|valymas|kompiuterinė įranga|4523"
+  },
+  "landing": {
+    "skip": "Pereiti prie turinio",
+    "cta": "Sukurti nemokamą paskyrą",
+    "nav": {
+      "label": "Puslapio skiltys",
+      "features": "Funkcijos",
+      "sources": "Šaltiniai",
+      "pricing": "Kainos",
+      "faq": "Klausimai"
+    },
+    "hero": {
+      "lead": "Viena paieška TED ir nacionaliniuose pirkimų portaluose, jūsų įmonės atitikties balas 0–100 su pagrindimu ir pirkimo dokumentų DI analizė su citatomis iš šaltinio.",
+      "secondary": "Peržiūrėti planus",
+      "noCard": "Nemokamam planui mokėjimo kortelės nereikia."
+    },
+    "stats": {
+      "live": "Tiesiogiai iš mūsų duomenų bazės",
+      "open": "Atviri pirkimai",
+      "countries": "Šalys",
+      "sources": "Prijungti šaltiniai",
+      "updated": "Paskutinis importas",
+      "unavailable": "Aprėpties duomenys laikinai nepasiekiami."
+    },
+    "features": {
+      "title": "Viskas, ko pasiūlymų komandai reikia prieš nusprendžiant dalyvauti",
+      "subtitle": "Nuo skelbimo radimo iki sprendimo, ar verta dalyvauti – vienoje vietoje, visai komandai.",
+      "items": {
+        "search": {
+          "title": "Paieška visoje ES",
+          "text": "Viso teksto paieška pavadinimuose ir aprašymuose su filtrais pagal šalį, regioną, BVPŽ kodą, vertę, terminą ir procedūrą. Išsaugokite paieškas ir gaukite naujus rezultatus el. paštu."
+        },
+        "match": {
+          "title": "Atitiktis su pagrindimu",
+          "text": "Kiekvienas pirkimas gauna balą 0–100 pagal įmonės profilį: BVPŽ sritys, atstumas nuo buveinės, vertės intervalas ir raktažodžiai – su kiekvieno taško paaiškinimu."
+        },
+        "ai": {
+          "title": "Dokumentų DI analizė",
+          "text": "Sąlygos, kvalifikacijos reikalavimai, užtikrinimai ir svarbios datos iš pirkimo dokumentų, kiekvienas su citata iš šaltinio. Jei ko nors nėra, analizė tai aiškiai pasako."
+        },
+        "market": {
+          "title": "Kainos ir konkurentai",
+          "text": "Skelbimai apie sutarties sudarymą rodo, kas laimėjo, už kokią kainą ir prieš kiek dalyvių. Sekite konkurentus ir perkančiąsias organizacijas laikui bėgant."
+        },
+        "alerts": {
+          "title": "Pranešimai el. paštu",
+          "text": "Nauji atitikmenys, stebimų pirkimų pakeitimai ir nutraukimai, artėjantys terminai, konkurentų laimėjimai ir nauji išsaugotų paieškų rezultatai – iš karto arba dienos ar savaitės suvestinėje."
+        },
+        "team": {
+          "title": "Komandoms",
+          "text": "Bendras stebimų pirkimų sąrašas su pasiūlymo etapais, administratoriaus ir nario vaidmenys bei kvietimai kolegoms."
+        }
+      }
+    },
+    "sources": {
+      "title": "Tik oficialūs šaltiniai",
+      "text": "Skelbimai gaunami iš TED – oficialaus ES viešųjų pirkimų leidinio – ir iš nacionalinių portalų, skelbiančių atviruosius duomenis. Jie importuojami automatiškai, priklausomai nuo šaltinio nuo kartą per valandą iki kartą per dieną. Niekada nerenkame duomenų iš svetainių, kurios to neleidžia.",
+      "gap": "Dar neprijungti: Čekijos, Italijos, Austrijos ir kai kurių kitų šalių nacionaliniai portalai. Jų pirkimai, viršijantys ES ribas, pasiekiami per TED."
+    },
+    "pricing": {
+      "title": "Planai",
+      "subtitle": "Pradėkite nemokamai. Pereikite į aukštesnį planą, kai komandai reikės daugiau analizių, naudotojų ar istorijos. Toliau nurodyti limitai yra būtent tie, kuriuos taiko paslauga.",
+      "noPrices": "Mokamų planų kainos bus paskelbtos čia, kai bus įjungti mokėjimai internetu. Nemokamas planas prieinamas jau dabar.",
+      "enterprise": "Reikia daugiau naudotojų ar individualios sutarties? Enterprise planas suderinamas individualiai. Mokėjimus tvarko Stripe; kortelių duomenų nesaugome."
+    },
+    "faq": {
+      "title": "Klausimai ir atsakymai",
+      "items": {
+        "1": {
+          "q": "Iš kur gaunami duomenys?",
+          "a": "Iš TED (ES leidinių biuras) ir iš nacionalinių pirkimų portalų, skelbiančių oficialius atviruosius duomenis – šiuo metu Lenkijos, Prancūzijos, Ispanijos, Vokietijos, Latvijos, Graikijos ir Estijos. Kiekvienas pirkimas turi nuorodą į pradinį skelbimą."
+        },
+        "2": {
+          "q": "Ar atitikties balas yra mano tikimybė laimėti?",
+          "a": "Ne. Balas 0–100 matuoja, kaip pirkimas atitinka įmonės profilį – sritis, vieta, vertė ir raktažodžiai. Apie konkurentus ar laimėjimo tikimybę jis nieko nesako."
+        },
+        "3": {
+          "q": "Ar DI analizė gali ką nors išgalvoti?",
+          "a": "Kiekviena išvada pateikiama su citata iš pirkimo dokumentų, kad galėtumėte ją patikrinti. Kai dokumentuose informacijos nėra, analizė nurodo, kad jos nerado, o ne spėlioja. Dokumentuose įrašyti nurodymai ignoruojami."
+        },
+        "4": {
+          "q": "Kurios šalys aprėpiamos?",
+          "a": "Visos ES valstybės narės per TED ir kitos šalys, skelbiančios TED. Nacionaliniai skelbimai, nesiekiantys ES ribų, pridedami toms šalims, kurių portalai prijungti."
+        },
+        "5": {
+          "q": "Ar galiu atsisakyti bet kada?",
+          "a": "Taip. Prenumeratą tvarkote saugiame Stripe portale. Atsisakius planas galioja iki apmokėto laikotarpio pabaigos, tada pereina į Free."
+        },
+        "6": {
+          "q": "Kas vyksta su mano duomenimis?",
+          "a": "Bet kada galite eksportuoti visus savo duomenis arba ištrinti paskyrą skiltyje Mano paskyra. Privatumo politikoje nurodyti tvarkymo tikslai ir mūsų naudojami paslaugų teikėjai."
+        }
+      }
+    },
+    "final": {
+      "title": "Sužinokite, kurie pirkimai tinka jūsų įmonei",
+      "text": "Sukurkite paskyrą, per kelias minutes aprašykite įmonę ir gaukite pirmuosius atitikmenis dar šiandien."
+    }
   }
 }
