@@ -1,23 +1,26 @@
 import { Component, ElementRef, HostListener, inject, input, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideGlobe } from '@lucide/angular';
 import { SelectComponent } from '../../shared/ui/select.component';
 import { AccountService } from '../api/account.service';
 import { AuthService } from '../auth/auth.service';
 import { LanguageService } from '../i18n/language.service';
-import { AVAILABLE_LANGUAGES, LANGUAGE_NAMES, isLanguage } from '../i18n/languages';
+import { AVAILABLE_LANGUAGES, LANGUAGE_NAMES, flagUrl, isLanguage } from '../i18n/languages';
 
-/** Interface language. {@code compact}: a globe + language code button for the top bar. */
+/** Interface language. {@code compact}: a flag + language code button for the top bar. */
 @Component({
   selector: 'eti-language-switcher',
-  imports: [TranslocoPipe, SelectComponent, LucideGlobe],
+  imports: [TranslocoPipe, SelectComponent],
+  styles: `
+    .eti-flag { width: 20px; height: 15px; flex: none; border-radius: 2px; object-fit: cover;
+      box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08); }
+  `,
   template: `
     @if (compact()) {
       <div class="relative">
         <button type="button" class="eti-btn-ghost h-9 gap-1.5 px-2.5 text-xs font-medium uppercase"
                 aria-haspopup="menu" [attr.aria-expanded]="open()" [attr.aria-label]="'language.label' | transloco"
                 (click)="open.set(!open())">
-          <svg lucideGlobe class="size-4" aria-hidden="true"></svg>{{ language.current() }}
+          <img [src]="flag(language.current())" alt="" class="eti-flag" width="20" height="15" />{{ language.current() }}
         </button>
         @if (open()) {
           <ul role="menu" class="absolute right-0 z-50 mt-1 max-h-[min(70vh,520px)] min-w-44 overflow-y-auto rounded-[var(--radius-control)] border border-border bg-surface py-1 shadow-lg">
@@ -27,7 +30,7 @@ import { AVAILABLE_LANGUAGES, LANGUAGE_NAMES, isLanguage } from '../i18n/languag
                         class="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-[13px] hover:bg-canvas"
                         [class.text-accent]="l === language.current()" [class.font-semibold]="l === language.current()"
                         (click)="onChange(l); open.set(false)">
-                  <span [attr.lang]="l">{{ names[l] }}</span><span class="text-[11px] text-ink-faint uppercase">{{ l }}</span>
+                  <span class="flex items-center gap-2.5"><img [src]="flag(l)" alt="" class="eti-flag" width="20" height="15" loading="lazy" /><span [attr.lang]="l">{{ names[l] }}</span></span><span class="text-[11px] text-ink-faint uppercase">{{ l }}</span>
                 </button>
               </li>
             }
@@ -46,7 +49,8 @@ export class LanguageSwitcherComponent {
   protected readonly language = inject(LanguageService);
   protected readonly languages = AVAILABLE_LANGUAGES;
   protected readonly names = LANGUAGE_NAMES;
-  protected readonly options = AVAILABLE_LANGUAGES.map((l) => ({ value: l, label: LANGUAGE_NAMES[l] }));
+  protected readonly flag = flagUrl;
+  protected readonly options = AVAILABLE_LANGUAGES.map((l) => ({ value: l, label: LANGUAGE_NAMES[l], icon: flagUrl(l) }));
   protected readonly open = signal(false);
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly auth = inject(AuthService);

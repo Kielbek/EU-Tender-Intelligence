@@ -21,6 +21,8 @@ export interface SelectOption {
   hint?: string;
   /** Options with the same group are listed under a heading (keep them consecutive). */
   group?: string;
+  /** Small decorative image before the label (e.g. a flag). */
+  icon?: string;
 }
 
 /** Lower case without diacritics, for filtering ("lodz" finds "Łódź"). */
@@ -59,6 +61,9 @@ export function isSmallScreen(): boolean {
             (click)="toggle()" (keydown)="onTriggerKey($event)">
       @if (prefix()) {
         <span class="shrink-0 text-ink-muted">{{ prefix() }}</span>
+      }
+      @if (selected()?.icon) {
+        <img [src]="selected()!.icon" alt="" width="20" height="15" class="h-[15px] w-5 shrink-0 rounded-[2px] object-cover shadow-[0_0_0_1px_rgb(0_0_0/0.08)]" />
       }
       <span class="min-w-0 flex-1 truncate" [class.text-ink-faint]="!selected()">
         {{ selected()?.label ?? placeholder() }}
@@ -108,6 +113,9 @@ export function isSmallScreen(): boolean {
                 class="mx-1 flex cursor-pointer items-center gap-2 rounded-md px-2.5"
                 [class]="optionClass(o, i)"
                 (pointerenter)="active.set(i)" (click)="choose(o)">
+              @if (o.icon) {
+                <img [src]="o.icon" alt="" width="20" height="15" class="h-[15px] w-5 shrink-0 rounded-[2px] object-cover shadow-[0_0_0_1px_rgb(0_0_0/0.08)]" loading="lazy" />
+              }
               <span class="min-w-0 flex-1 truncate">{{ o.label }}</span>
               @if (o.hint) {
                 <span class="shrink-0 text-xs text-ink-muted">{{ o.hint }}</span>

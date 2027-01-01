@@ -18,6 +18,20 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
   sk: 'Slovenčina', sl: 'Slovenščina', sv: 'Svenska',
 };
 
+/**
+ * Flag shown next to each language (flag-icons, MIT – public/flags/LICENSE). A flag stands for a country, not a
+ * language, so this is only a visual aid: English uses the UK flag, Irish the Irish one, Greek the Greek one.
+ */
+export const LANGUAGE_FLAGS: Record<Language, string> = {
+  bg: 'bg', cs: 'cz', da: 'dk', de: 'de', el: 'gr', en: 'gb', es: 'es', et: 'ee', fi: 'fi', fr: 'fr', ga: 'ie',
+  hr: 'hr', hu: 'hu', it: 'it', lt: 'lt', lv: 'lv', mt: 'mt', nl: 'nl', pl: 'pl', pt: 'pt', ro: 'ro', sk: 'sk',
+  sl: 'si', sv: 'se',
+};
+
+export function flagUrl(lang: Language): string {
+  return `/flags/${LANGUAGE_FLAGS[lang]}.svg`;
+}
+
 export function isLanguage(value: unknown): value is Language {
   return typeof value === 'string' && (AVAILABLE_LANGUAGES as readonly string[]).includes(value);
 }
