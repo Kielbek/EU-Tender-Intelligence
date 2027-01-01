@@ -6,6 +6,8 @@ import eu.tenderintel.ingestion.boamp.BoampIngestionService;
 import eu.tenderintel.ingestion.bzp.BzpIngestionJobs;
 import eu.tenderintel.ingestion.bkms.BkmsIngestionJobs;
 import eu.tenderintel.ingestion.bkms.BkmsIngestionService;
+import eu.tenderintel.ingestion.iub.IubIngestionJobs;
+import eu.tenderintel.ingestion.iub.IubIngestionService;
 import eu.tenderintel.ingestion.placsp.PlacspIngestionJobs;
 import eu.tenderintel.ingestion.placsp.PlacspIngestionService;
 import eu.tenderintel.ingestion.bzp.BzpIngestionService;
@@ -52,10 +54,11 @@ class AdminController {
     private final BoampIngestionJobs boampJobs;
     private final PlacspIngestionJobs placspJobs;
     private final BkmsIngestionJobs bkmsJobs;
+    private final IubIngestionJobs iubJobs;
     private final IngestionJobs ingestionJobs;
 
     AdminController(AdminService admin, ReferenceImportJobs referenceJobs, TedIngestionJobs tedJobs,
-            BzpIngestionJobs bzpJobs, BoampIngestionJobs boampJobs, PlacspIngestionJobs placspJobs, BkmsIngestionJobs bkmsJobs,
+            BzpIngestionJobs bzpJobs, BoampIngestionJobs boampJobs, PlacspIngestionJobs placspJobs, BkmsIngestionJobs bkmsJobs, IubIngestionJobs iubJobs,
             IngestionJobs ingestionJobs) {
         this.admin = admin;
         this.referenceJobs = referenceJobs;
@@ -64,6 +67,7 @@ class AdminController {
         this.boampJobs = boampJobs;
         this.placspJobs = placspJobs;
         this.bkmsJobs = bkmsJobs;
+        this.iubJobs = iubJobs;
         this.ingestionJobs = ingestionJobs;
     }
 
@@ -170,9 +174,20 @@ class AdminController {
         return new JobStarted(bkmsJobs.startWindow(from, to, "admin:" + CurrentUser.id()));
     }
 
+    @PostMapping("/iub/ingest")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    @Operation(summary = "Import krajowych ogłoszeń z otwartych danych IUB (Łotwa) z zakresu dni (do wczoraj, maks. 31 "
+            + "dni, zadanie w tle)")
+    JobStarted ingestIub(@RequestParam @org.springframework.format.annotation.DateTimeFormat(
+                    iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate from,
+            @RequestParam @org.springframework.format.annotation.DateTimeFormat(
+                    iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate to) {
+        return new JobStarted(iubJobs.startWindow(from, to, "admin:" + CurrentUser.id()));
+    }
+
     @PostMapping("/ingestion-jobs/{id}/retry")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    @Operation(summary = "Ponowienie zadania importu (TED, BZP, BOAMP, PLACSP lub Bekanntmachungsservice) dla tego samego "
+    @Operation(summary = "Ponowienie zadania importu (TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice lub IUB) dla tego samego "
             + "zakresu dat")
     JobStarted retryJob(@PathVariable UUID id) {
         String source = ingestionJobs.sourceOf(id);
@@ -188,6 +203,9 @@ class AdminController {
         }
         if (BkmsIngestionService.SOURCE_CODE.equals(source)) {
             return new JobStarted(bkmsJobs.retry(id));
+        }
+        if (IubIngestionService.SOURCE_CODE.equals(source)) {
+            return new JobStarted(iubJobs.retry(id));
         }
         return new JobStarted(tedJobs.retry(id));
     }

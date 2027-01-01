@@ -25,6 +25,12 @@ app:
     pause-between-days: PT0S
     # Tests never call the real Bekanntmachungsservice.
     exports-url: http://127.0.0.1:9/disabled
+  iub:
+    schedule-enabled: false
+    initial-backfill-days: 0
+    pause-between-days: PT0S
+    # Tests never call the real IUB open data.
+    notices-url: http://127.0.0.1:9/disabled
   placsp:
     schedule-enabled: false
     initial-backfill-days: 0

@@ -121,7 +121,7 @@ public final class TedNoticeParser {
                 first(n, "document-url-lot"), lots, winners, tendersReceived(n), awardDate(n), n.toString());
     }
 
-    static FormType formType(String code) {
+    public static FormType formType(String code) {
         return switch (code) {
             case "planning" -> FormType.PLANNING;
             case "competition" -> FormType.COMPETITION;
@@ -132,7 +132,7 @@ public final class TedNoticeParser {
         };
     }
 
-    static ChangeKind changeKind(FormType form, String reason, boolean isChange) {
+    public static ChangeKind changeKind(FormType form, String reason, boolean isChange) {
         if ("cancel".equals(reason) || "cancel-intent".equals(reason)) {
             return ChangeKind.CANCELLATION;
         }

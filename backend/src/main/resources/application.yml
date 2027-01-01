@@ -121,6 +121,10 @@ app:
     exports-url: ${BKMS_EXPORTS_URL:https://oeffentlichevergabe.de/api/notice-exports}
     initial-backfill-days: ${BKMS_INITIAL_BACKFILL_DAYS:31}
     schedule-enabled: ${BKMS_SCHEDULE_ENABLED:true}
+  iub:
+    notices-url: ${IUB_NOTICES_URL:https://open.iub.gov.lv/data/notice}
+    initial-backfill-days: ${IUB_INITIAL_BACKFILL_DAYS:31}
+    schedule-enabled: ${IUB_SCHEDULE_ENABLED:true}
   placsp:
     initial-backfill-days: ${PLACSP_INITIAL_BACKFILL_DAYS:14}
     schedule-enabled: ${PLACSP_SCHEDULE_ENABLED:true}

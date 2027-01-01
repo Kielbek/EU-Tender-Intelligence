@@ -432,7 +432,7 @@ public final class BkmsNoticeParser {
      * "45000000", "45000000-7" (check digit) or a division shortened to "45" → "45000000". Anything else, like a
      * 3–7 digit prefix that may not be a real code, is dropped.
      */
-    static String cpv(String code) {
+    public static String cpv(String code) {
         if (code == null) {
             return null;
         }
@@ -522,12 +522,12 @@ public final class BkmsNoticeParser {
     }
 
     /** Division 45 is construction work, 50 and above services, below that goods. */
-    static String typeOfCpv(String cpv) {
+    public static String typeOfCpv(String cpv) {
         int division = Integer.parseInt(cpv.substring(0, 2));
         return division == 45 ? "WORKS" : division >= 50 ? "SERVICES" : "SUPPLIES";
     }
 
-    static String contractType(String code) {
+    public static String contractType(String code) {
         if (code == null) {
             return null;
         }

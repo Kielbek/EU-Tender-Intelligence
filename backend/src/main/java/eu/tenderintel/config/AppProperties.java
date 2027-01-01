@@ -29,6 +29,7 @@ public record AppProperties(
         @Valid @NotNull Boamp boamp,
         @Valid @NotNull Placsp placsp,
         @Valid @NotNull Bkms bkms,
+        @Valid @NotNull Iub iub,
         @Valid @NotNull Ai ai,
         @Valid @NotNull Legal legal,
         @Valid @NotNull Stripe stripe,
@@ -118,6 +119,18 @@ public record AppProperties(
      */
     public record Bkms(
             @DefaultValue("https://oeffentlichevergabe.de/api/notice-exports") @NotBlank String exportsUrl,
+            @DefaultValue("31") int initialBackfillDays,
+            @DefaultValue("31") int maxBackfillDays,
+            @DefaultValue("true") boolean scheduleEnabled,
+            @DefaultValue("PT1S") Duration pauseBetweenDays) {
+    }
+
+    /**
+     * IUB open data (Latvia, open.iub.gov.lv, Iepirkumu uzraudzības birojs, CC0): one JSON file of eForms notices
+     * per publication day; only national notices (below the EU thresholds) are imported.
+     */
+    public record Iub(
+            @DefaultValue("https://open.iub.gov.lv/data/notice") @NotBlank String noticesUrl,
             @DefaultValue("31") int initialBackfillDays,
             @DefaultValue("31") int maxBackfillDays,
             @DefaultValue("true") boolean scheduleEnabled,
