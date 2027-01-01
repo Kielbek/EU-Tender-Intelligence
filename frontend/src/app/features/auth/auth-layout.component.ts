@@ -29,7 +29,7 @@ import { LanguageSwitcherComponent } from '../../core/layout/language-switcher.c
             }
           </ul>
         </div>
-        <p class="text-[12px] text-white/40">{{ 'auth.brand.sources' | transloco }}</p>
+        <p class="text-[12px] text-white/55">{{ 'auth.brand.sources' | transloco }}</p>
       </aside>
 
       <div class="flex min-w-0 flex-1 flex-col">

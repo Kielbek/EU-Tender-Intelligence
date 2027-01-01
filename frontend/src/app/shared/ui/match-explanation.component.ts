@@ -15,14 +15,12 @@ import { reasonText } from './match-reasons';
     }
     <dl class="space-y-2.5">
       @for (c of breakdown().components; track c.key) {
-        <div>
-          <div class="flex justify-between gap-2 text-[13px]">
-            <dt class="text-ink-soft">{{ 'match.component.' + c.key | transloco }}</dt>
-            <dd class="eti-num text-ink">{{ c.points }}<span class="text-ink-faint"> / {{ c.max }}</span></dd>
-          </div>
-          <div class="mt-1 h-1.5 rounded bg-track" aria-hidden="true">
+        <div class="grid grid-cols-[1fr_auto] gap-x-2 text-[13px]">
+          <dt class="text-ink-soft">{{ 'match.component.' + c.key | transloco }}</dt>
+          <dd class="eti-num text-ink">{{ c.points }}<span class="text-ink-muted"> / {{ c.max }}</span></dd>
+          <dd class="col-span-2 mt-1 h-1.5 rounded bg-track" aria-hidden="true">
             <div class="h-1.5 rounded bg-chart" [style.width.%]="(c.points / c.max) * 100"></div>
-          </div>
+          </dd>
         </div>
       }
     </dl>

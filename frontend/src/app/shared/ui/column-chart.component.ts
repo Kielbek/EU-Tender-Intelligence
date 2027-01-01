@@ -29,7 +29,7 @@ export interface ColumnPoint {
         <div class="relative flex h-full items-end gap-[2px]">
           @for (p of points(); track p.key; let i = $index) {
             <div class="relative flex h-full flex-1 items-end justify-center outline-none"
-                 tabindex="0"
+                 tabindex="0" role="img"
                  [attr.aria-label]="p.label + ': ' + format()(p.value)"
                  (mouseenter)="active.set(i)" (mouseleave)="active.set(null)"
                  (focus)="active.set(i)" (blur)="active.set(null)">

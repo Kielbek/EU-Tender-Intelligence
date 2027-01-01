@@ -23,7 +23,7 @@
       </span>
       <span class="min-w-0 flex-1">
         <span class="block text-[14.5px] font-semibold tracking-[-0.02em] text-white">Tender Intelligence</span>
-        <span class="mt-0.5 block truncate text-[9px] font-medium tracking-[0.06em] text-white/45 uppercase" [title]="'nav.tagline' | transloco">{{ 'nav.tagline' | transloco }}</span>
+        <span class="mt-0.5 block truncate text-[9px] font-medium tracking-[0.06em] text-white/55 uppercase" [title]="'nav.tagline' | transloco">{{ 'nav.tagline' | transloco }}</span>
       </span>
     </a>
     <div class="mx-5 h-px bg-white/[0.07]" aria-hidden="true"></div>
@@ -32,7 +32,7 @@
       @for (section of sections; track section.id; let first = $first) {
         <div [class.mt-7]="!first">
           <button type="button"
-                  class="group flex w-full items-center gap-1 rounded-md px-3 py-1 text-[10px] font-semibold tracking-[0.14em] text-white/38 uppercase hover:text-white/70"
+                  class="group flex w-full items-center gap-1 rounded-md px-3 py-1 text-[10px] font-semibold tracking-[0.14em] text-white/55 uppercase hover:text-white/70"
                   [attr.aria-expanded]="!folded().has(section.id)" [attr.aria-controls]="'nav-' + section.id"
                   (click)="toggleSection(section.id)">
             {{ section.key | transloco }}
@@ -90,7 +90,7 @@
           <span class="block text-[12px] font-semibold text-white">{{ 'nav.upgradeTitle' | transloco }}</span>
           <span class="block truncate text-[11px] text-white/55">{{ 'nav.upgradeShort' | transloco }}</span>
         </span>
-        <svg lucideChevronRight class="size-4 shrink-0 text-white/45 transition-transform group-hover:translate-x-0.5" aria-hidden="true"></svg>
+        <svg lucideChevronRight class="size-4 shrink-0 text-white/55 transition-transform group-hover:translate-x-0.5" aria-hidden="true"></svg>
       </a>
     }
 
