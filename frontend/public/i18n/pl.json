@@ -40,9 +40,7 @@
     "upgradeShort": "Zobacz plany – więcej alertów i analiz AI"
   },
   "language": {
-    "label": "Język interfejsu",
-    "pl": "Polski",
-    "en": "English"
+    "label": "Język interfejsu"
   },
   "status": {
     "title": "Status systemu",
@@ -127,7 +125,8 @@
     "remove": "Usuń",
     "done": "Gotowe",
     "clearSelection": "Wyczyść wybór",
-    "selectedN": "Wybrano: {{n}}"
+    "selectedN": "Wybrano: {{n}}",
+    "datePlaceholder": "dd.mm.rrrr"
   },
   "auth": {
     "tagline": "Przetargi publiczne z całej Unii Europejskiej w jednym miejscu.",
@@ -1430,6 +1429,7 @@
     "noneOpen": "brak otwartych",
     "openTitle": "Otwarte przetargi z tym kodem głównym (lub podrzędnym)",
     "expand": "Pokaż kody podrzędne {{code}}",
-    "keys": "↑↓ wybór · Enter dodaj · → kody podrzędne · ← wstecz"
+    "keys": "↑↓ wybór · Enter dodaj · → kody podrzędne · ← wstecz",
+    "examples": "roboty drogowe|sprzątanie|sprzęt komputerowy|4523"
   }
 }

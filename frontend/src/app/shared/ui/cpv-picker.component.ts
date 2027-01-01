@@ -1,6 +1,6 @@
 import { Component, DestroyRef, computed, inject, input, model, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { LucideCheck, LucideChevronLeft, LucideChevronRight, LucideX } from '@lucide/angular';
 import { Observable, Subject, catchError, combineLatest, debounceTime, distinctUntilChanged, map, of, switchMap } from 'rxjs';
 import { CpvOption } from '../../core/api/tender.model';
@@ -205,9 +205,11 @@ export class CpvPickerComponent {
   private readonly queries = new Subject<string>();
   private readonly browse = new Subject<string | null>();
 
-  protected readonly examples = computed(() => (this.lang() === 'pl'
-    ? ['roboty drogowe', 'sprzątanie', 'sprzęt komputerowy', '4523']
-    : ['road works', 'cleaning', 'computer equipment', '4523']));
+  /** Example searches in the interface language ("road works|cleaning|…" in {@code cpvPicker.examples}). */
+  private readonly examplesText = toSignal(inject(TranslocoService).selectTranslate<string>('cpvPicker.examples'),
+    { initialValue: '' });
+  protected readonly examples = computed(() =>
+    this.examplesText().includes('|') ? this.examplesText().split('|').map((e: string) => e.trim()).filter(Boolean) : []);
 
   constructor() {
     const destroy = inject(DestroyRef);

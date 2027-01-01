@@ -40,9 +40,7 @@
     "upgradeShort": "See plans – more alerts and AI analyses"
   },
   "language": {
-    "label": "Interface language",
-    "pl": "Polski",
-    "en": "English"
+    "label": "Interface language"
   },
   "status": {
     "title": "System status",
@@ -127,7 +125,8 @@
     "remove": "Remove",
     "done": "Done",
     "clearSelection": "Clear selection",
-    "selectedN": "Selected: {{n}}"
+    "selectedN": "Selected: {{n}}",
+    "datePlaceholder": "dd/mm/yyyy"
   },
   "auth": {
     "tagline": "Public tenders from across the European Union in one place.",
@@ -1430,6 +1429,7 @@
     "noneOpen": "none open",
     "openTitle": "Open tenders with this main code (or a sub-code)",
     "expand": "Show sub-codes of {{code}}",
-    "keys": "↑↓ move · Enter add · → sub-codes · ← back"
+    "keys": "↑↓ move · Enter add · → sub-codes · ← back",
+    "examples": "road works|cleaning|computer equipment|4523"
   }
 }

@@ -1,6 +1,7 @@
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Component, ElementRef, computed, forwardRef, inject, input, model, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { LucideCalendar, LucideChevronLeft, LucideChevronRight, LucideX } from '@lucide/angular';
 import { isSmallScreen } from './select.component';
 
@@ -115,6 +116,9 @@ export class DateInputComponent implements ControlValueAccessor {
   readonly inputId = input<string>(`eti-date-${nextId++}`);
   readonly ariaLabel = input<string | null>(null);
   readonly locale = input('pl');
+  /** Shown when no date is chosen ("dd.mm.rrrr"), from {@code common.datePlaceholder} of the interface language. */
+  private readonly placeholder = toSignal(inject(TranslocoService).selectTranslate<string>('common.datePlaceholder'),
+    { initialValue: '' });
   readonly disabled = input(false);
   readonly value = model<string>('');
 
@@ -135,7 +139,7 @@ export class DateInputComponent implements ControlValueAccessor {
   protected readonly display = computed(() => {
     const d = parse(this.value());
     if (!d) {
-      return this.locale() === 'pl' ? 'dd.mm.rrrr' : 'dd/mm/yyyy';
+      return this.placeholder();
     }
     return new Intl.DateTimeFormat(this.locale(), { day: '2-digit', month: '2-digit', year: 'numeric' }).format(d);
   });

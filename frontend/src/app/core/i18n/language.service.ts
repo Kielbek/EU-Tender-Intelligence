@@ -2,7 +2,7 @@ import './locale-data';
 import { DOCUMENT } from '@angular/common';
 import { Injectable, inject, signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY, Language, isLanguage } from './languages';
+import { DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY, Language, browserLanguage, isLanguage } from './languages';
 
 /**
  * Active UI language. Before login the choice is remembered in localStorage; from Stage 2 it is also stored in the
@@ -14,8 +14,11 @@ export class LanguageService {
   private readonly document = inject(DOCUMENT);
   readonly current = signal<Language>(DEFAULT_LANGUAGE);
 
+  /** The remembered choice, else the browser's language if the interface has it, else Polish. */
   init(): void {
-    this.use(this.readStored() ?? DEFAULT_LANGUAGE, false);
+    const nav = this.document.defaultView?.navigator;
+    const preferred = nav ? browserLanguage(nav.languages?.length ? nav.languages : [nav.language]) : null;
+    this.use(this.readStored() ?? preferred ?? DEFAULT_LANGUAGE, false);
   }
 
   use(lang: Language, persist = true): void {

@@ -24,7 +24,9 @@ export const appConfig: ApplicationConfig = {
       config: {
         availableLangs: [...AVAILABLE_LANGUAGES],
         defaultLang: DEFAULT_LANGUAGE,
-        fallbackLang: DEFAULT_LANGUAGE,
+        // A string missing in a translation is shown in English rather than as its key.
+        fallbackLang: 'en',
+        missingHandler: { useFallbackTranslation: true, logMissingKey: isDevMode() },
         reRenderOnLangChange: true,
         prodMode: !isDevMode(),
       },
