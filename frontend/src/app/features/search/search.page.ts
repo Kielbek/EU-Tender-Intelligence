@@ -27,7 +27,7 @@ import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 const PAGE_SIZE = 20;
 const STATUSES = ['OPEN', 'PLANNED', 'CLOSED', 'AWARDED', 'CANCELLED'];
 const CONTRACT_TYPES = ['WORKS', 'SUPPLIES', 'SERVICES'];
-const PROCEDURES = ['open', 'pl-basic', 'fr-adapted', 'fr-dsp', 'es-simplified', 'de-restricted-wo-call', 'lv-small', 'restricted', 'neg-w-call', 'neg-wo-call', 'comp-dial', 'innovation', 'oth-single', 'oth-mult'];
+const PROCEDURES = ['open', 'pl-basic', 'fr-adapted', 'fr-dsp', 'es-simplified', 'de-restricted-wo-call', 'lv-small', 'gr-direct', 'restricted', 'neg-w-call', 'neg-wo-call', 'comp-dial', 'innovation', 'oth-single', 'oth-mult'];
 
 @Component({
   selector: 'eti-search-page',

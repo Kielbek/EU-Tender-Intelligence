@@ -30,6 +30,7 @@ public record AppProperties(
         @Valid @NotNull Placsp placsp,
         @Valid @NotNull Bkms bkms,
         @Valid @NotNull Iub iub,
+        @Valid @NotNull Khmdhs khmdhs,
         @Valid @NotNull Ai ai,
         @Valid @NotNull Legal legal,
         @Valid @NotNull Stripe stripe,
@@ -135,6 +136,19 @@ public record AppProperties(
             @DefaultValue("31") int maxBackfillDays,
             @DefaultValue("true") boolean scheduleEnabled,
             @DefaultValue("PT1S") Duration pauseBetweenDays) {
+    }
+
+    /**
+     * ΚΗΜΔΗΣ open data API (Greece, cerpp.eprocurement.gov.gr/khmdhs-opendata): calls for tenders, cancellations and
+     * awards below the EU thresholds. The API allows few requests a minute: requests are spaced and a 429 waits.
+     */
+    public record Khmdhs(
+            @DefaultValue("https://cerpp.eprocurement.gov.gr/khmdhs-opendata") @NotBlank String apiUrl,
+            @DefaultValue("7") int initialBackfillDays,
+            @DefaultValue("31") int maxBackfillDays,
+            @DefaultValue("true") boolean scheduleEnabled,
+            @DefaultValue("PT8S") Duration pauseBetweenRequests,
+            @DefaultValue("PT30S") Duration rateLimitWait) {
     }
 
     /**

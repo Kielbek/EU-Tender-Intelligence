@@ -8,6 +8,8 @@ import eu.tenderintel.ingestion.bkms.BkmsIngestionJobs;
 import eu.tenderintel.ingestion.bkms.BkmsIngestionService;
 import eu.tenderintel.ingestion.iub.IubIngestionJobs;
 import eu.tenderintel.ingestion.iub.IubIngestionService;
+import eu.tenderintel.ingestion.khmdhs.KhmdhsIngestionJobs;
+import eu.tenderintel.ingestion.khmdhs.KhmdhsIngestionService;
 import eu.tenderintel.ingestion.placsp.PlacspIngestionJobs;
 import eu.tenderintel.ingestion.placsp.PlacspIngestionService;
 import eu.tenderintel.ingestion.bzp.BzpIngestionService;
@@ -55,10 +57,12 @@ class AdminController {
     private final PlacspIngestionJobs placspJobs;
     private final BkmsIngestionJobs bkmsJobs;
     private final IubIngestionJobs iubJobs;
+    private final KhmdhsIngestionJobs khmdhsJobs;
     private final IngestionJobs ingestionJobs;
 
     AdminController(AdminService admin, ReferenceImportJobs referenceJobs, TedIngestionJobs tedJobs,
-            BzpIngestionJobs bzpJobs, BoampIngestionJobs boampJobs, PlacspIngestionJobs placspJobs, BkmsIngestionJobs bkmsJobs, IubIngestionJobs iubJobs,
+            BzpIngestionJobs bzpJobs, BoampIngestionJobs boampJobs, PlacspIngestionJobs placspJobs, BkmsIngestionJobs bkmsJobs,
+            IubIngestionJobs iubJobs, KhmdhsIngestionJobs khmdhsJobs,
             IngestionJobs ingestionJobs) {
         this.admin = admin;
         this.referenceJobs = referenceJobs;
@@ -68,6 +72,7 @@ class AdminController {
         this.placspJobs = placspJobs;
         this.bkmsJobs = bkmsJobs;
         this.iubJobs = iubJobs;
+        this.khmdhsJobs = khmdhsJobs;
         this.ingestionJobs = ingestionJobs;
     }
 
@@ -185,9 +190,20 @@ class AdminController {
         return new JobStarted(iubJobs.startWindow(from, to, "admin:" + CurrentUser.id()));
     }
 
+    @PostMapping("/khmdhs/ingest")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    @Operation(summary = "Import krajowych ogłoszeń i rozstrzygnięć z ΚΗΜΔΗΣ (Grecja) z zakresu dni (do wczoraj, maks. "
+            + "31 dni, zadanie w tle)")
+    JobStarted ingestKhmdhs(@RequestParam @org.springframework.format.annotation.DateTimeFormat(
+                    iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate from,
+            @RequestParam @org.springframework.format.annotation.DateTimeFormat(
+                    iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate to) {
+        return new JobStarted(khmdhsJobs.startWindow(from, to, "admin:" + CurrentUser.id()));
+    }
+
     @PostMapping("/ingestion-jobs/{id}/retry")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    @Operation(summary = "Ponowienie zadania importu (TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice lub IUB) dla tego samego "
+    @Operation(summary = "Ponowienie zadania importu (TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB lub ΚΗΜΔΗΣ) dla tego samego "
             + "zakresu dat")
     JobStarted retryJob(@PathVariable UUID id) {
         String source = ingestionJobs.sourceOf(id);
@@ -206,6 +222,9 @@ class AdminController {
         }
         if (IubIngestionService.SOURCE_CODE.equals(source)) {
             return new JobStarted(iubJobs.retry(id));
+        }
+        if (KhmdhsIngestionService.SOURCE_CODE.equals(source)) {
+            return new JobStarted(khmdhsJobs.retry(id));
         }
         return new JobStarted(tedJobs.retry(id));
     }

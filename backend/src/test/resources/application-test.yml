@@ -31,6 +31,13 @@ app:
     pause-between-days: PT0S
     # Tests never call the real IUB open data.
     notices-url: http://127.0.0.1:9/disabled
+  khmdhs:
+    schedule-enabled: false
+    initial-backfill-days: 0
+    pause-between-requests: PT0S
+    rate-limit-wait: PT0S
+    # Tests never call the real ΚΗΜΔΗΣ API.
+    api-url: http://127.0.0.1:9/disabled
   placsp:
     schedule-enabled: false
     initial-backfill-days: 0
