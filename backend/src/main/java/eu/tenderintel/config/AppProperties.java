@@ -27,6 +27,7 @@ public record AppProperties(
         @Valid @NotNull Ted ted,
         @Valid @NotNull Bzp bzp,
         @Valid @NotNull Boamp boamp,
+        @Valid @NotNull Placsp placsp,
         @Valid @NotNull Ai ai,
         @Valid @NotNull Legal legal,
         @Valid @NotNull Stripe stripe,
@@ -108,6 +109,23 @@ public record AppProperties(
             @DefaultValue("31") int maxBackfillDays,
             @DefaultValue("true") boolean scheduleEnabled,
             @DefaultValue("PT0.5S") Duration pauseBetweenPages) {
+    }
+
+    /**
+     * PLACSP (Spain, Ministry of Finance open data, reuse under Law 37/2007 with attribution): ATOM feeds of the
+     * contractor profiles hosted on the platform and of the regional platforms aggregated into it, minor contracts
+     * excluded. About 15 MB per file and 6 files per working day and feed.
+     */
+    public record Placsp(
+            @DefaultValue({
+                "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+                "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom"})
+            List<String> feedUrls,
+            /* The feeds are a change log: tenders published earlier show up only when they change again. */
+            @DefaultValue("14") int initialBackfillDays,
+            @DefaultValue("200") int maxFilesPerRun,
+            @DefaultValue("true") boolean scheduleEnabled,
+            @DefaultValue("PT1S") Duration pauseBetweenFiles) {
     }
 
     /**

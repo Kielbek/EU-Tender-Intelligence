@@ -4,6 +4,8 @@ import eu.tenderintel.ingestion.IngestionJobs;
 import eu.tenderintel.ingestion.boamp.BoampIngestionJobs;
 import eu.tenderintel.ingestion.boamp.BoampIngestionService;
 import eu.tenderintel.ingestion.bzp.BzpIngestionJobs;
+import eu.tenderintel.ingestion.placsp.PlacspIngestionJobs;
+import eu.tenderintel.ingestion.placsp.PlacspIngestionService;
 import eu.tenderintel.ingestion.bzp.BzpIngestionService;
 
 import eu.tenderintel.admin.AdminDtos.AdminUserView;
@@ -46,15 +48,17 @@ class AdminController {
     private final TedIngestionJobs tedJobs;
     private final BzpIngestionJobs bzpJobs;
     private final BoampIngestionJobs boampJobs;
+    private final PlacspIngestionJobs placspJobs;
     private final IngestionJobs ingestionJobs;
 
     AdminController(AdminService admin, ReferenceImportJobs referenceJobs, TedIngestionJobs tedJobs,
-            BzpIngestionJobs bzpJobs, BoampIngestionJobs boampJobs, IngestionJobs ingestionJobs) {
+            BzpIngestionJobs bzpJobs, BoampIngestionJobs boampJobs, PlacspIngestionJobs placspJobs, IngestionJobs ingestionJobs) {
         this.admin = admin;
         this.referenceJobs = referenceJobs;
         this.tedJobs = tedJobs;
         this.bzpJobs = bzpJobs;
         this.boampJobs = boampJobs;
+        this.placspJobs = placspJobs;
         this.ingestionJobs = ingestionJobs;
     }
 
@@ -143,13 +147,24 @@ class AdminController {
         return new JobStarted(boampJobs.startWindow(from, to, "admin:" + CurrentUser.id()));
     }
 
+    @PostMapping("/placsp/ingest")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    @Operation(summary = "Import zmian z kanałów PLACSP (Hiszpania) od ostatniego udanego importu (zadanie w tle)")
+    JobStarted ingestPlacsp() {
+        return new JobStarted(placspJobs.start("admin:" + CurrentUser.id(), IngestionJobs.Type.BACKFILL));
+    }
+
     @PostMapping("/ingestion-jobs/{id}/retry")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    @Operation(summary = "Ponowienie zadania importu (TED, BZP lub BOAMP) dla tego samego zakresu dat")
+    @Operation(summary = "Ponowienie zadania importu (TED, BZP, BOAMP lub PLACSP) dla tego samego zakresu dat")
     JobStarted retryJob(@PathVariable UUID id) {
         String source = ingestionJobs.sourceOf(id);
         if (BzpIngestionService.SOURCE_CODE.equals(source)) {
             return new JobStarted(bzpJobs.retry(id));
+        }
+        if (PlacspIngestionService.SOURCE_CODE.equals(source)) {
+            // A change log: a new run continues from the last applied change, which covers the failed one.
+            return new JobStarted(placspJobs.start("retry:" + id, IngestionJobs.Type.BACKFILL));
         }
         if (BoampIngestionService.SOURCE_CODE.equals(source)) {
             return new JobStarted(boampJobs.retry(id));

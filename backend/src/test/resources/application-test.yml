@@ -19,6 +19,12 @@ app:
     pause-between-pages: PT0S
     # Tests never call the real BZP API.
     search-url: http://127.0.0.1:9/disabled
+  placsp:
+    schedule-enabled: false
+    initial-backfill-days: 0
+    pause-between-files: PT0S
+    # Tests never call the real PLACSP feeds.
+    feed-urls: http://127.0.0.1:9/disabled
   boamp:
     schedule-enabled: false
     initial-backfill-days: 0

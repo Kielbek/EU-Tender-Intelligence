@@ -48,6 +48,8 @@ public class SystemStatusService {
                 integration("BZP_NOTICE_API", true, true, 5),
                 // BOAMP API (DILA) is anonymous, Licence Ouverte 2.0.
                 integration("BOAMP_API", true, true, 5),
+                // PLACSP open-data feeds are anonymous (Spanish Ministry of Finance).
+                integration("PLACSP_FEEDS", true, true, 5),
                 integration("OBJECT_STORAGE_S3", false,
                         all(i.s3Endpoint(), i.s3AccessKey(), i.s3SecretKey(), i.s3Bucket()), 5),
                 integration("CLAUDE_API", true, props.ai().configured(), 5),
