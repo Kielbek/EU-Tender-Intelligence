@@ -30,7 +30,7 @@
     "company": "Company profile",
     "accountSection": "Account",
     "breadcrumbs": "Breadcrumb",
-    "dataSource": "Tender data: TED (Publications Office of the EU) and national portals: BZP (Poland), BOAMP (France), PLACSP (Spain), Bekanntmachungsservice (Germany), IUB (Latvia), ΚΗΜΔΗΣ (Greece)",
+    "dataSource": "Tender data: TED (Publications Office of the EU) and national portals: BZP (Poland), BOAMP (France), PLACSP (Spain), Bekanntmachungsservice (Germany), IUB (Latvia), ΚΗΜΔΗΣ (Greece), RHR (Estonia)",
     "notifications": "Notifications",
     "billing": "Plan and billing",
     "tagline": "EU public procurement",
@@ -80,7 +80,8 @@
       "PLACSP_FEEDS": "PLACSP data feeds (Spain)",
       "BKMS_OPENDATA": "Bekanntmachungsservice – Open Data (Germany)",
       "IUB_OPENDATA": "IUB – open data (Latvia)",
-      "KHMDHS_OPENDATA": "ΚΗΜΔΗΣ – open data (Greece)"
+      "KHMDHS_OPENDATA": "ΚΗΜΔΗΣ – open data (Greece)",
+      "RHR_OPENDATA": "Riigihangete register – open data (Estonia)"
     },
     "error": {
       "title": "Could not load status",
@@ -184,12 +185,12 @@
       "eyebrow": "Public procurement across the EU",
       "title": "Find the tenders that really fit your company.",
       "points": {
-        "1": "Notices from TED (all of the EU) plus national ones from Poland, France, Spain, Germany, Latvia and Greece in one place, refreshed automatically.",
+        "1": "Notices from TED (all of the EU) plus national ones from Poland, France, Spain, Germany, Latvia, Greece and Estonia in one place, refreshed automatically.",
         "2": "A 0–100 match score with reasons: sector, distance from your base, value, keywords.",
         "3": "AI analysis of tender documents with quotes from the source – no guessing.",
         "4": "Prices and winners from award notices – see who you compete with."
       },
-      "sources": "Data: TED (Publications Office of the EU), BZP (Poland), BOAMP (DILA, France), PLACSP (Spanish Ministry of Finance), Bekanntmachungsservice (Federal Procurement Office, Germany), IUB (Procurement Monitoring Bureau, Latvia), ΚΗΜΔΗΣ (Greece)."
+      "sources": "Data: TED (Publications Office of the EU), BZP (Poland), BOAMP (DILA, France), PLACSP (Spanish Ministry of Finance), Bekanntmachungsservice (Federal Procurement Office, Germany), IUB (Procurement Monitoring Bureau, Latvia), ΚΗΜΔΗΣ (Greece), Riigihangete register (Estonia)."
     }
   },
   "account": {
@@ -439,7 +440,11 @@
       "es-simplified": "Simplified procedure (Spain)",
       "de-restricted-wo-call": "Restricted procedure without a call (Germany)",
       "lv-small": "Small procurement, Art. 9 PPL (Latvia)",
-      "gr-direct": "Direct award invitation (Greece)"
+      "gr-direct": "Direct award invitation (Greece)",
+      "ee-simple": "Simplified procedure below EU thresholds (Estonia)",
+      "ee-small": "Small-value procurement (Estonia)",
+      "ee-grant": "Purchase by a grant recipient (Estonia)",
+      "ee-social": "Special procedure for social services (Estonia)"
     },
     "changeKind": {
       "PRIOR_INFORMATION": "Prior information notice",
@@ -515,7 +520,8 @@
       "ES_PLACSP": "PLACSP – Spanish Public Sector Procurement Platform",
       "DE_OEFFENTLICHEVERGABE": "Bekanntmachungsservice – oeffentlichevergabe.de (Germany)",
       "LV_IUB": "IUB – open.iub.gov.lv (Latvia)",
-      "GR_KHMDHS": "ΚΗΜΔΗΣ – public contracts registry (Greece)"
+      "GR_KHMDHS": "ΚΗΜΔΗΣ – public contracts registry (Greece)",
+      "EE_RHR": "Riigihangete register (Estonia)"
     },
     "noticeShort": "Notice",
     "deadlineShort": "Bid deadline"
@@ -630,7 +636,7 @@
     "allTendersHint": "Browse and analyse public procurement from TED and national portals (PL, FR, ES, DE).",
     "resultsWord": "results",
     "resultsWordOne": "result",
-    "sourceNote": "Sources: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ",
+    "sourceNote": "Sources: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR",
     "showing": "Showing {{from}}–{{to}} of {{total}}",
     "strip": {
       "sources": "TED + Polish Public Procurement Bulletin",
@@ -1356,7 +1362,7 @@
       "placeholder": "Company or authority name, tax id…",
       "companies": "Companies",
       "authorities": "Authorities",
-      "searchHint": "Companies are suppliers that won tenders published in TED or national portals (BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ).",
+      "searchHint": "Companies are suppliers that won tenders published in TED or national portals (BZP, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ, RHR).",
       "wins": "wins: {{n}}",
       "tenders": "tenders: {{n}}",
       "watched": "Followed competitors",
@@ -1366,7 +1372,7 @@
       "winsIn": "Wins ({{m}} months)",
       "searchHintAuthorities": "Authorities are the bodies publishing tenders – type the full name (no abbreviations) or the tax id."
     },
-    "vatNote": "Amounts: TED, BOAMP, PLACSP, Bekanntmachungsservice, IUB and ΚΗΜΔΗΣ – net, BZP – gross offer prices (with VAT); the price/estimate ratio uses net amounts only.",
+    "vatNote": "Amounts: TED, BOAMP, PLACSP, Bekanntmachungsservice, IUB, ΚΗΜΔΗΣ and RHR – net, BZP – gross offer prices (with VAT); the price/estimate ratio uses net amounts only.",
     "winsN": "wins: {{n}}"
   },
   "matchSettings": {

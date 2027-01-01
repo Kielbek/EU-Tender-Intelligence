@@ -56,6 +56,8 @@ public class SystemStatusService {
                 integration("IUB_OPENDATA", true, true, 5),
                 // ΚΗΜΔΗΣ open data API (Greece) is anonymous.
                 integration("KHMDHS_OPENDATA", true, true, 5),
+                // Estonian Public Procurement Register open data is anonymous.
+                integration("RHR_OPENDATA", true, true, 5),
                 integration("OBJECT_STORAGE_S3", false,
                         all(i.s3Endpoint(), i.s3AccessKey(), i.s3SecretKey(), i.s3Bucket()), 5),
                 integration("CLAUDE_API", true, props.ai().configured(), 5),

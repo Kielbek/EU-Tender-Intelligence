@@ -31,6 +31,11 @@ app:
     pause-between-days: PT0S
     # Tests never call the real IUB open data.
     notices-url: http://127.0.0.1:9/disabled
+  rhr:
+    schedule-enabled: false
+    initial-backfill-days: 0
+    # Tests never call the real register.
+    opendata-url: http://127.0.0.1:9/disabled
   khmdhs:
     schedule-enabled: false
     initial-backfill-days: 0

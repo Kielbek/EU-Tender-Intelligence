@@ -31,6 +31,7 @@ public record AppProperties(
         @Valid @NotNull Bkms bkms,
         @Valid @NotNull Iub iub,
         @Valid @NotNull Khmdhs khmdhs,
+        @Valid @NotNull Rhr rhr,
         @Valid @NotNull Ai ai,
         @Valid @NotNull Legal legal,
         @Valid @NotNull Stripe stripe,
@@ -136,6 +137,17 @@ public record AppProperties(
             @DefaultValue("31") int maxBackfillDays,
             @DefaultValue("true") boolean scheduleEnabled,
             @DefaultValue("PT1S") Duration pauseBetweenDays) {
+    }
+
+    /**
+     * Open data of the Estonian Public Procurement Register (riigihanked.riik.ee): one eForms file a month for calls
+     * and one for awards. The daily window covers the previous month as well, hence up to 62 days.
+     */
+    public record Rhr(
+            @DefaultValue("https://riigihanked.riik.ee/rhr/api/public/v1/opendata") @NotBlank String opendataUrl,
+            @DefaultValue("31") int initialBackfillDays,
+            @DefaultValue("62") int maxBackfillDays,
+            @DefaultValue("true") boolean scheduleEnabled) {
     }
 
     /**

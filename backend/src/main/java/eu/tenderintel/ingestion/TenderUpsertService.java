@@ -307,12 +307,16 @@ public class TenderUpsertService {
             countries.ensure(w.countryCode());
             UUID operatorId = resolveOperator(w);
             BigDecimal eur = rates.toEur(w.value(), w.currency(), n.publicationDate()).orElse(null);
+            // The same award can arrive twice: a corrected award notice, or a national register and TED publishing
+            // the same notice. An identical result (winner and amount) of the tender is kept once.
             jdbc.update("""
                     insert into tender_results (id, tender_id, winner_id, awarded_value, currency, awarded_value_eur,
                         tenders_received, award_date, tender_source_id, winner_size)
-                    values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    select ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+                    where not exists (select 1 from tender_results r where r.tender_id = ?
+                        and r.winner_id is not distinct from ? and r.awarded_value is not distinct from ?)
                     """, Ids.newId(), tenderId, operatorId, w.value(), w.value() == null ? null : w.currency(), eur,
-                    n.tendersReceived(), n.awardDate(), sourceId, w.size());
+                    n.tendersReceived(), n.awardDate(), sourceId, w.size(), tenderId, operatorId, w.value());
         }
     }
 

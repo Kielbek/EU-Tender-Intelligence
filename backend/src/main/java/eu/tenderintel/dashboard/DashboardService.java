@@ -137,7 +137,7 @@ public class DashboardService {
         Timestamp last = jdbc.query("""
                 select max(j.finished_at) from ingestion_jobs j join data_sources d on d.id = j.data_source_id
                 where d.code in ('TED', 'PL_EZAMOWIENIA', 'FR_BOAMP', 'ES_PLACSP',
-                    'DE_OEFFENTLICHEVERGABE', 'LV_IUB', 'GR_KHMDHS') and j.status in ('SUCCEEDED', 'PARTIAL')
+                    'DE_OEFFENTLICHEVERGABE', 'LV_IUB', 'GR_KHMDHS', 'EE_RHR') and j.status in ('SUCCEEDED', 'PARTIAL')
                 """, rs -> rs.next() ? rs.getTimestamp(1) : null);
 
         boolean hasProfile = matching.hasProfile(orgId);

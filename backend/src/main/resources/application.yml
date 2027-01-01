@@ -125,6 +125,10 @@ app:
     notices-url: ${IUB_NOTICES_URL:https://open.iub.gov.lv/data/notice}
     initial-backfill-days: ${IUB_INITIAL_BACKFILL_DAYS:31}
     schedule-enabled: ${IUB_SCHEDULE_ENABLED:true}
+  rhr:
+    opendata-url: ${RHR_OPENDATA_URL:https://riigihanked.riik.ee/rhr/api/public/v1/opendata}
+    initial-backfill-days: ${RHR_INITIAL_BACKFILL_DAYS:31}
+    schedule-enabled: ${RHR_SCHEDULE_ENABLED:true}
   khmdhs:
     api-url: ${KHMDHS_API_URL:https://cerpp.eprocurement.gov.gr/khmdhs-opendata}
     initial-backfill-days: ${KHMDHS_INITIAL_BACKFILL_DAYS:7}
