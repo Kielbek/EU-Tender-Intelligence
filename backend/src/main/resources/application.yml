@@ -117,6 +117,10 @@ app:
     records-url: ${BOAMP_RECORDS_URL:https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records}
     initial-backfill-days: ${BOAMP_INITIAL_BACKFILL_DAYS:7}
     schedule-enabled: ${BOAMP_SCHEDULE_ENABLED:true}
+  bkms:
+    exports-url: ${BKMS_EXPORTS_URL:https://oeffentlichevergabe.de/api/notice-exports}
+    initial-backfill-days: ${BKMS_INITIAL_BACKFILL_DAYS:31}
+    schedule-enabled: ${BKMS_SCHEDULE_ENABLED:true}
   placsp:
     initial-backfill-days: ${PLACSP_INITIAL_BACKFILL_DAYS:14}
     schedule-enabled: ${PLACSP_SCHEDULE_ENABLED:true}

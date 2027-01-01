@@ -28,6 +28,7 @@ public record AppProperties(
         @Valid @NotNull Bzp bzp,
         @Valid @NotNull Boamp boamp,
         @Valid @NotNull Placsp placsp,
+        @Valid @NotNull Bkms bkms,
         @Valid @NotNull Ai ai,
         @Valid @NotNull Legal legal,
         @Valid @NotNull Stripe stripe,
@@ -109,6 +110,18 @@ public record AppProperties(
             @DefaultValue("31") int maxBackfillDays,
             @DefaultValue("true") boolean scheduleEnabled,
             @DefaultValue("PT0.5S") Duration pauseBetweenPages) {
+    }
+
+    /**
+     * Bekanntmachungsservice (Germany, oeffentlichevergabe.de, Beschaffungsamt des BMI, CC0): daily eForms exports;
+     * only national notices (below the EU thresholds) are imported.
+     */
+    public record Bkms(
+            @DefaultValue("https://oeffentlichevergabe.de/api/notice-exports") @NotBlank String exportsUrl,
+            @DefaultValue("31") int initialBackfillDays,
+            @DefaultValue("31") int maxBackfillDays,
+            @DefaultValue("true") boolean scheduleEnabled,
+            @DefaultValue("PT1S") Duration pauseBetweenDays) {
     }
 
     /**

@@ -1,5 +1,14 @@
 package eu.tenderintel.ingestion.placsp;
 
+import static eu.tenderintel.ingestion.xml.Xml.amount;
+import static eu.tenderintel.ingestion.xml.Xml.child;
+import static eu.tenderintel.ingestion.xml.Xml.children;
+import static eu.tenderintel.ingestion.xml.Xml.date;
+import static eu.tenderintel.ingestion.xml.Xml.descendants;
+import static eu.tenderintel.ingestion.xml.Xml.integer;
+import static eu.tenderintel.ingestion.xml.Xml.path;
+import static eu.tenderintel.ingestion.xml.Xml.text;
+
 import eu.tenderintel.ingestion.ChangeKind;
 import eu.tenderintel.ingestion.NormalizedNotice;
 import eu.tenderintel.ingestion.NormalizedNotice.FormType;
@@ -18,7 +27,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import org.w3c.dom.Element;
-import org.w3c.dom.Node;
 
 /**
  * Turns one ATOM entry of the PLACSP open-data feeds (Spain, CODICE / UBL) into a {@link NormalizedNotice}.
@@ -286,78 +294,6 @@ public final class PlacspEntryParser {
         return d.atTime(time).atZone(MADRID).toInstant();
     }
 
-    // --- DOM helpers (namespace-agnostic: local names only) ---------------------------------------------------
-
-    static String localName(Node n) {
-        String name = n.getLocalName() != null ? n.getLocalName() : n.getNodeName();
-        int i = name.indexOf(':');
-        return i >= 0 ? name.substring(i + 1) : name;
-    }
-
-    static Element child(Element parent, String name) {
-        if (parent == null) {
-            return null;
-        }
-        for (Node n = parent.getFirstChild(); n != null; n = n.getNextSibling()) {
-            if (n instanceof Element e && localName(e).equals(name)) {
-                return e;
-            }
-        }
-        return null;
-    }
-
-    static List<Element> children(Element parent, String name) {
-        List<Element> out = new ArrayList<>();
-        if (parent == null) {
-            return out;
-        }
-        for (Node n = parent.getFirstChild(); n != null; n = n.getNextSibling()) {
-            if (n instanceof Element e && localName(e).equals(name)) {
-                out.add(e);
-            }
-        }
-        return out;
-    }
-
-    static Element path(Element start, String... names) {
-        Element e = start;
-        for (String n : names) {
-            e = child(e, n);
-            if (e == null) {
-                return null;
-            }
-        }
-        return e;
-    }
-
-    static List<Element> descendants(Element root, String name) {
-        List<Element> out = new ArrayList<>();
-        if (root == null) {
-            return out;
-        }
-        collect(root, name, out);
-        return out;
-    }
-
-    private static void collect(Element e, String name, List<Element> out) {
-        for (Node n = e.getFirstChild(); n != null; n = n.getNextSibling()) {
-            if (n instanceof Element c) {
-                if (localName(c).equals(name)) {
-                    out.add(c);
-                }
-                collect(c, name, out);
-            }
-        }
-    }
-
-    static String text(Element e) {
-        if (e == null) {
-            return null;
-        }
-        String s = e.getTextContent().strip();
-        return s.isEmpty() ? null : s;
-    }
-
     /** Identifier of the given scheme; masked ones (natural persons, "***9473**") count as absent. */
     private static String partyId(Element party, String scheme) {
         for (Element pid : children(party, "PartyIdentification")) {
@@ -368,37 +304,5 @@ public final class PlacspEntryParser {
             }
         }
         return null;
-    }
-
-    private static BigDecimal amount(Element e) {
-        String s = text(e);
-        if (s == null) {
-            return null;
-        }
-        try {
-            BigDecimal d = new BigDecimal(s);
-            return d.signum() > 0 ? d : null;
-        } catch (NumberFormatException ex) {
-            return null;
-        }
-    }
-
-    private static Integer integer(String s) {
-        try {
-            return s == null ? null : Integer.valueOf(s);
-        } catch (NumberFormatException e) {
-            return null;
-        }
-    }
-
-    private static LocalDate date(String s) {
-        if (s == null || s.length() < 10) {
-            return null;
-        }
-        try {
-            return LocalDate.parse(s.substring(0, 10));
-        } catch (DateTimeException e) {
-            return null;
-        }
     }
 }

@@ -164,7 +164,7 @@
                       } @else {
                         {{ r.winnerName ?? '—' }}
                       }
-                      @if (r.winnerCountry) { <span class="text-xs text-ink-muted">({{ r.winnerCountry | country: lang }})</span> }
+                      @if (r.winnerCountry) { <span class="ms-1 text-xs text-ink-muted">({{ r.winnerCountry | country: lang }})</span> }
                     </th>
                     <td class="px-5 py-2 text-right tabular-nums">
                       @if (r.awardedValue !== null && r.awardedValue !== undefined) {

@@ -30,7 +30,7 @@
     "company": "Company profile",
     "accountSection": "Account",
     "breadcrumbs": "Breadcrumb",
-    "dataSource": "Tender data: TED (Publications Office of the EU) and national portals: BZP (Poland), BOAMP (France), PLACSP (Spain)",
+    "dataSource": "Tender data: TED (Publications Office of the EU) and national portals: BZP (Poland), BOAMP (France), PLACSP (Spain), Bekanntmachungsservice (Germany)",
     "notifications": "Notifications",
     "billing": "Plan and billing",
     "tagline": "EU public procurement",
@@ -77,7 +77,8 @@
       "STRIPE": "Stripe payments",
       "BZP_NOTICE_API": "BZP notice API (e-Zamówienia)",
       "BOAMP_API": "BOAMP API (France, DILA)",
-      "PLACSP_FEEDS": "PLACSP data feeds (Spain)"
+      "PLACSP_FEEDS": "PLACSP data feeds (Spain)",
+      "BKMS_OPENDATA": "Bekanntmachungsservice – Open Data (Germany)"
     },
     "error": {
       "title": "Could not load status",
@@ -181,12 +182,12 @@
       "eyebrow": "Public procurement across the EU",
       "title": "Find the tenders that really fit your company.",
       "points": {
-        "1": "Notices from TED (all of the EU) plus national ones from Poland, France and Spain in one place, refreshed automatically.",
+        "1": "Notices from TED (all of the EU) plus national ones from Poland, France, Spain and Germany in one place, refreshed automatically.",
         "2": "A 0–100 match score with reasons: sector, distance from your base, value, keywords.",
         "3": "AI analysis of tender documents with quotes from the source – no guessing.",
         "4": "Prices and winners from award notices – see who you compete with."
       },
-      "sources": "Data: TED (Publications Office of the EU), BZP (Poland), BOAMP (DILA, France), PLACSP (Spanish Ministry of Finance)."
+      "sources": "Data: TED (Publications Office of the EU), BZP (Poland), BOAMP (DILA, France), PLACSP (Spanish Ministry of Finance), Bekanntmachungsservice (Federal Procurement Office, Germany)."
     }
   },
   "account": {
@@ -433,7 +434,8 @@
       "pl-basic": "Basic procedure (Poland)",
       "fr-adapted": "Adapted procedure (France, MAPA)",
       "fr-dsp": "Public service delegation (France, DSP)",
-      "es-simplified": "Simplified procedure (Spain)"
+      "es-simplified": "Simplified procedure (Spain)",
+      "de-restricted-wo-call": "Restricted procedure without a call (Germany)"
     },
     "changeKind": {
       "PRIOR_INFORMATION": "Prior information notice",
@@ -506,7 +508,8 @@
       "TED": "TED – Tenders Electronic Daily",
       "PL_EZAMOWIENIA": "Polish Public Procurement Bulletin (BZP, e-Zamówienia)",
       "FR_BOAMP": "BOAMP – French official bulletin of public procurement notices",
-      "ES_PLACSP": "PLACSP – Spanish Public Sector Procurement Platform"
+      "ES_PLACSP": "PLACSP – Spanish Public Sector Procurement Platform",
+      "DE_OEFFENTLICHEVERGABE": "Bekanntmachungsservice – oeffentlichevergabe.de (Germany)"
     },
     "noticeShort": "Notice",
     "deadlineShort": "Bid deadline"
@@ -618,10 +621,10 @@
     "noMatches": "No matching items",
     "apply": "Apply filters",
     "allTenders": "All procedures",
-    "allTendersHint": "Browse and analyse public procurement from TED and national portals (PL, FR, ES).",
+    "allTendersHint": "Browse and analyse public procurement from TED and national portals (PL, FR, ES, DE).",
     "resultsWord": "results",
     "resultsWordOne": "result",
-    "sourceNote": "Sources: TED, BZP, BOAMP, PLACSP",
+    "sourceNote": "Sources: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice",
     "showing": "Showing {{from}}–{{to}} of {{total}}",
     "strip": {
       "sources": "TED + Polish Public Procurement Bulletin",
@@ -671,7 +674,7 @@
     "updatesWatched": "Changes in watched tenders",
     "updatesAll": "Latest changes on the platform (you are not watching any tenders yet)",
     "updatesEmpty": "No changes.",
-    "freshness": "Data from TED and national portals (PL, FR, ES), last update: {{time}}",
+    "freshness": "Data from TED and national portals (PL, FR, ES, DE), last update: {{time}}",
     "freshnessNever": "The notice import has not finished yet.",
     "seeAll": "See all",
     "kpi": "Key figures",
@@ -1347,7 +1350,7 @@
       "placeholder": "Company or authority name, tax id…",
       "companies": "Companies",
       "authorities": "Authorities",
-      "searchHint": "Companies are suppliers that won tenders published in TED or national portals (BZP, BOAMP, PLACSP).",
+      "searchHint": "Companies are suppliers that won tenders published in TED or national portals (BZP, BOAMP, PLACSP, Bekanntmachungsservice).",
       "wins": "wins: {{n}}",
       "tenders": "tenders: {{n}}",
       "watched": "Followed competitors",
@@ -1357,7 +1360,7 @@
       "winsIn": "Wins ({{m}} months)",
       "searchHintAuthorities": "Authorities are the bodies publishing tenders – type the full name (no abbreviations) or the tax id."
     },
-    "vatNote": "Amounts: TED, BOAMP and PLACSP – net, BZP – gross offer prices (with VAT); the price/estimate ratio uses net amounts only.",
+    "vatNote": "Amounts: TED, BOAMP, PLACSP and Bekanntmachungsservice – net, BZP – gross offer prices (with VAT); the price/estimate ratio uses net amounts only.",
     "winsN": "wins: {{n}}"
   },
   "matchSettings": {

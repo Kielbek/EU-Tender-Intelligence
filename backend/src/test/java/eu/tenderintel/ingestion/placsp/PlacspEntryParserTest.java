@@ -97,7 +97,7 @@ class PlacspEntryParserTest {
     @Test
     void deadlineIsSpanishTime() {
         // EndDate 2027-01-21 with EndTime in Madrid; 14:00 local in winter = 13:00 UTC
-        var period = PlacspFeedClient.secureFactory();
+        var period = eu.tenderintel.ingestion.xml.Xml.secureFactory();
         assertThat(period).isNotNull();
         Instant d = PlacspEntryParser.deadline(element(
                 "<p><EndDate>2027-01-21</EndDate><EndTime>14:00:00</EndTime></p>"));
@@ -119,14 +119,14 @@ class PlacspEntryParserTest {
     @Test
     void externalEntitiesAreRefused() {
         String xxe = "<?xml version=\"1.0\"?><!DOCTYPE e [<!ENTITY x SYSTEM \"file:///etc/passwd\">]><e>&x;</e>";
-        assertThatThrownBy(() -> PlacspFeedClient.secureFactory().newDocumentBuilder()
+        assertThatThrownBy(() -> eu.tenderintel.ingestion.xml.Xml.secureFactory().newDocumentBuilder()
                 .parse(new org.xml.sax.InputSource(new java.io.StringReader(xxe))))
                 .isInstanceOf(org.xml.sax.SAXException.class);
     }
 
     private static org.w3c.dom.Element element(String xml) {
         try {
-            return PlacspFeedClient.secureFactory().newDocumentBuilder()
+            return eu.tenderintel.ingestion.xml.Xml.secureFactory().newDocumentBuilder()
                     .parse(new org.xml.sax.InputSource(new java.io.StringReader(xml))).getDocumentElement();
         } catch (Exception e) {
             throw new IllegalStateException(e);

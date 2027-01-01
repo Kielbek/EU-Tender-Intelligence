@@ -30,7 +30,7 @@
     "company": "Profil firmy",
     "accountSection": "Konto",
     "breadcrumbs": "Ścieżka",
-    "dataSource": "Dane o przetargach: TED (Urząd Publikacji UE) oraz krajowe: BZP (Polska), BOAMP (Francja), PLACSP (Hiszpania)",
+    "dataSource": "Dane o przetargach: TED (Urząd Publikacji UE) oraz krajowe: BZP (Polska), BOAMP (Francja), PLACSP (Hiszpania), Bekanntmachungsservice (Niemcy)",
     "notifications": "Powiadomienia",
     "billing": "Plan i płatności",
     "tagline": "Zamówienia publiczne UE",
@@ -77,7 +77,8 @@
       "STRIPE": "Płatności Stripe",
       "BZP_NOTICE_API": "API ogłoszeń BZP (e-Zamówienia)",
       "BOAMP_API": "API BOAMP (Francja, DILA)",
-      "PLACSP_FEEDS": "Kanały danych PLACSP (Hiszpania)"
+      "PLACSP_FEEDS": "Kanały danych PLACSP (Hiszpania)",
+      "BKMS_OPENDATA": "Bekanntmachungsservice – Open Data (Niemcy)"
     },
     "error": {
       "title": "Nie udało się pobrać statusu",
@@ -181,12 +182,12 @@
       "eyebrow": "Zamówienia publiczne w całej UE",
       "title": "Znajdź przetargi, które naprawdę pasują do Twojej firmy.",
       "points": {
-        "1": "Ogłoszenia z TED (cała UE) oraz krajowe z Polski, Francji i Hiszpanii w jednym miejscu, odświeżane automatycznie.",
+        "1": "Ogłoszenia z TED (cała UE) oraz krajowe z Polski, Francji, Hiszpanii i Niemiec w jednym miejscu, odświeżane automatycznie.",
         "2": "Wynik dopasowania 0–100 z wyjaśnieniem: branża, odległość od siedziby, wartość, słowa kluczowe.",
         "3": "Analiza dokumentacji przez AI z cytatami ze źródła – bez zgadywania.",
         "4": "Ceny i zwycięzcy z ogłoszeń o udzieleniu – zobacz, z kim konkurujesz."
       },
-      "sources": "Dane: TED (Urząd Publikacji UE), BZP (UZP), BOAMP (DILA, Francja), PLACSP (Ministerstwo Finansów Hiszpanii)."
+      "sources": "Dane: TED (Urząd Publikacji UE), BZP (UZP), BOAMP (DILA, Francja), PLACSP (Ministerstwo Finansów Hiszpanii), Bekanntmachungsservice (Beschaffungsamt des BMI, Niemcy)."
     }
   },
   "account": {
@@ -433,7 +434,8 @@
       "pl-basic": "Tryb podstawowy",
       "fr-adapted": "Procedura uproszczona (Francja, MAPA)",
       "fr-dsp": "Koncesja na usługi publiczne (Francja, DSP)",
-      "es-simplified": "Procedura uproszczona (Hiszpania)"
+      "es-simplified": "Procedura uproszczona (Hiszpania)",
+      "de-restricted-wo-call": "Przetarg ograniczony bez ogłoszenia (Niemcy)"
     },
     "changeKind": {
       "PRIOR_INFORMATION": "Wstępne ogłoszenie informacyjne",
@@ -506,7 +508,8 @@
       "TED": "TED – Tenders Electronic Daily",
       "PL_EZAMOWIENIA": "Biuletyn Zamówień Publicznych (e-Zamówienia)",
       "FR_BOAMP": "BOAMP – Biuletyn ogłoszeń zamówień publicznych (Francja)",
-      "ES_PLACSP": "PLACSP – Platforma Zamówień Sektora Publicznego (Hiszpania)"
+      "ES_PLACSP": "PLACSP – Platforma Zamówień Sektora Publicznego (Hiszpania)",
+      "DE_OEFFENTLICHEVERGABE": "Bekanntmachungsservice – oeffentlichevergabe.de (Niemcy)"
     },
     "noticeShort": "Ogłoszenie",
     "deadlineShort": "Termin ofert"
@@ -618,10 +621,10 @@
     "noMatches": "Brak pasujących pozycji",
     "apply": "Zastosuj filtry",
     "allTenders": "Wszystkie postępowania",
-    "allTendersHint": "Przeglądaj i analizuj zamówienia publiczne z TED oraz portali krajowych (PL, FR, ES).",
+    "allTendersHint": "Przeglądaj i analizuj zamówienia publiczne z TED oraz portali krajowych (PL, FR, ES, DE).",
     "resultsWord": "wyników",
     "resultsWordOne": "wynik",
-    "sourceNote": "Źródła: TED, BZP, BOAMP, PLACSP",
+    "sourceNote": "Źródła: TED, BZP, BOAMP, PLACSP, Bekanntmachungsservice",
     "showing": "Wyświetlanie {{from}}–{{to}} z {{total}}",
     "strip": {
       "sources": "TED + Biuletyn Zamówień Publicznych",
@@ -671,7 +674,7 @@
     "updatesWatched": "Zmiany w obserwowanych przetargach",
     "updatesAll": "Najnowsze zmiany na platformie (nie obserwujesz jeszcze przetargów)",
     "updatesEmpty": "Brak zmian.",
-    "freshness": "Dane z TED i portali krajowych (PL, FR, ES), ostatnia aktualizacja: {{time}}",
+    "freshness": "Dane z TED i portali krajowych (PL, FR, ES, DE), ostatnia aktualizacja: {{time}}",
     "freshnessNever": "Import ogłoszeń jeszcze się nie zakończył.",
     "seeAll": "Wszystkie",
     "kpi": "Wskaźniki",
@@ -1347,7 +1350,7 @@
       "placeholder": "Nazwa firmy lub zamawiającego, NIP…",
       "companies": "Firmy",
       "authorities": "Zamawiający",
-      "searchHint": "Firmy to wykonawcy, którzy wygrali przetargi opublikowane w TED lub w portalach krajowych (BZP, BOAMP, PLACSP).",
+      "searchHint": "Firmy to wykonawcy, którzy wygrali przetargi opublikowane w TED lub w portalach krajowych (BZP, BOAMP, PLACSP, Bekanntmachungsservice).",
       "wins": "wygrane: {{n}}",
       "tenders": "przetargi: {{n}}",
       "watched": "Obserwowani konkurenci",
@@ -1357,7 +1360,7 @@
       "winsIn": "Wygrane ({{m}} mies.)",
       "searchHintAuthorities": "Zamawiający to instytucje publikujące przetargi – wpisz pełną nazwę (bez skrótów) albo NIP/REGON."
     },
-    "vatNote": "Kwoty: TED, BOAMP i PLACSP – netto, BZP – ceny ofert brutto (z VAT); stosunek ceny do wartości szacunkowej liczymy tylko z kwot netto.",
+    "vatNote": "Kwoty: TED, BOAMP, PLACSP i Bekanntmachungsservice – netto, BZP – ceny ofert brutto (z VAT); stosunek ceny do wartości szacunkowej liczymy tylko z kwot netto.",
     "winsN": "wygrane: {{n}}"
   },
   "matchSettings": {

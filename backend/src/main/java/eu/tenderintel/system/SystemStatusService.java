@@ -50,6 +50,8 @@ public class SystemStatusService {
                 integration("BOAMP_API", true, true, 5),
                 // PLACSP open-data feeds are anonymous (Spanish Ministry of Finance).
                 integration("PLACSP_FEEDS", true, true, 5),
+                // Bekanntmachungsservice OpenData API (Germany) is anonymous, CC0.
+                integration("BKMS_OPENDATA", true, true, 5),
                 integration("OBJECT_STORAGE_S3", false,
                         all(i.s3Endpoint(), i.s3AccessKey(), i.s3SecretKey(), i.s3Bucket()), 5),
                 integration("CLAUDE_API", true, props.ai().configured(), 5),

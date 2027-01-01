@@ -1,5 +1,6 @@
 package eu.tenderintel.ingestion.placsp;
 
+import eu.tenderintel.ingestion.xml.Xml;
 import eu.tenderintel.common.id.Ids;
 import eu.tenderintel.common.id.Tokens;
 import eu.tenderintel.config.AppProperties;
@@ -86,7 +87,7 @@ public class PlacspIngestionService {
                 // Oldest file first, entries oldest first.
                 for (int i = files.size() - 1; i >= 0; i--) {
                     for (PlacspFeedClient.Entry e : client.entries(files.get(i))) {
-                        String updatedText = PlacspEntryParser.text(PlacspEntryParser.child(e.element(), "updated"));
+                        String updatedText = Xml.text(Xml.child(e.element(), "updated"));
                         Instant at = updatedText == null ? null : OffsetDateTime.parse(updatedText).toInstant();
                         if (at == null || !at.isAfter(since)) {
                             continue;
@@ -100,7 +101,7 @@ public class PlacspIngestionService {
                             skipped++;
                             continue;
                         }
-                        String id = PlacspEntryParser.text(PlacspEntryParser.child(e.element(), "id"));
+                        String id = Xml.text(Xml.child(e.element(), "id"));
                         try {
                             NormalizedNotice n = PlacspEntryParser.parse(e.element());
                             storeRaw(sourceId, n.procedureKey(), updatedText, e.xml());

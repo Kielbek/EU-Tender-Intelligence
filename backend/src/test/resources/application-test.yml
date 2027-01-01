@@ -19,6 +19,12 @@ app:
     pause-between-pages: PT0S
     # Tests never call the real BZP API.
     search-url: http://127.0.0.1:9/disabled
+  bkms:
+    schedule-enabled: false
+    initial-backfill-days: 0
+    pause-between-days: PT0S
+    # Tests never call the real Bekanntmachungsservice.
+    exports-url: http://127.0.0.1:9/disabled
   placsp:
     schedule-enabled: false
     initial-backfill-days: 0

@@ -13,8 +13,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
+import eu.tenderintel.ingestion.xml.Xml;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
 import org.slf4j.Logger;
@@ -53,7 +53,7 @@ public class PlacspFeedClient {
         rf.setConnectTimeout(Duration.ofSeconds(15));
         rf.setReadTimeout(Duration.ofSeconds(180));
         this.http = builder.requestFactory(rf).defaultHeader("User-Agent", "EU-Tender-Intelligence/1.0").build();
-        this.factory = secureFactory();
+        this.factory = Xml.secureFactory();
     }
 
     /** One downloaded file: where it is on disk, the link to the older file, the oldest change it contains. */
@@ -157,22 +157,5 @@ public class PlacspFeedClient {
     /** Whitespace between tags removed: about a third smaller in storage. */
     static String compact(String xml) {
         return xml.replaceAll(">\\s+<", "><").strip();
-    }
-
-    static DocumentBuilderFactory secureFactory() {
-        DocumentBuilderFactory f = DocumentBuilderFactory.newInstance();
-        f.setNamespaceAware(true);
-        try {
-            f.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
-            f.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-            f.setFeature("http://xml.org/sax/features/external-general-entities", false);
-            f.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
-            f.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
-        } catch (ParserConfigurationException e) {
-            throw new IllegalStateException(e);
-        }
-        f.setXIncludeAware(false);
-        f.setExpandEntityReferences(false);
-        return f;
     }
 }
