@@ -160,6 +160,10 @@ public final class KhmdhsParser {
         Party buyer = new Party(value(r, "organization"), vat(first(text(r, "organizationVatNumber"),
                 text(r, "greekOrganizationVatNumber"))), "GR", city, null);
         String documents = first(url(text(r, "documentLink")), url(text(r, "biddingWebsite")));
+        if (title.matches("\\d{2}[A-Z]{3,4}\\d{6,}") && !descriptions.isEmpty()) {
+            // a bare reference number in place of a title: the first item says what is bought
+            title = descriptions.removeFirst();
+        }
         String description = descriptions.isEmpty() ? null : String.join("\n", descriptions);
         LocalDate day = published.atZone(ATHENS).toLocalDate();
         return new NormalizedNotice(externalId, orderKey, externalUrl, value(r, "noticeType") != null

@@ -102,6 +102,16 @@ class KhmdhsParserTest {
     }
 
     @Test
+    void bareReferenceAsTitleIsReplacedByTheFirstItem() throws Exception {
+        tools.jackson.databind.node.ObjectNode r = (tools.jackson.databind.node.ObjectNode)
+                record("notice-2026-12-15", "26PROC020453892").deepCopy();
+        r.put("title", "26REQ020568993");
+        NormalizedNotice n = KhmdhsParser.notice(r, "k");
+        assertThat(n.title()).doesNotStartWith("26REQ");
+        assertThat(n.title()).isEqualTo(r.get("objectDetails").get(0).get("shortDescription").asString().strip());
+    }
+
+    @Test
     void helpers() {
         assertThat(KhmdhsParser.instant("2026-12-16")).isEqualTo(Instant.parse("2026-12-15T22:00:00Z"));
         assertThat(KhmdhsParser.instant("2026-07-01T10:00:00")).isEqualTo(Instant.parse("2026-07-01T07:00:00Z"));
