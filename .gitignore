@@ -19,3 +19,6 @@ frontend/coverage/
 .vscode/*
 !.vscode/extensions.json
 .DS_Store
+
+# Local screenshots for review (not part of the app)
+/screenshots/
