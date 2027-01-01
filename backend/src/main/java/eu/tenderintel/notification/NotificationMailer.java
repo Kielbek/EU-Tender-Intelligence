@@ -12,6 +12,7 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.FormatStyle;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -131,7 +132,7 @@ class NotificationMailer {
         if (dueItems.isEmpty()) {
             return false;
         }
-        String locale = "pl".equals(g.get("locale")) ? "pl" : "en";
+        String locale = eu.tenderintel.identity.SupportedLocales.resolve((String) g.get("locale"));
         String token = tokens.create(userId, orgId);
         String unsubscribePage = props.publicUrl() + "/unsubscribe?token=" + token;
         String oneClick = props.publicUrl() + "/api/v1/notifications/unsubscribe?token=" + token;
@@ -175,8 +176,10 @@ class NotificationMailer {
     Rendered render(List<Item> items, String fullName, String orgName, String locale, ZoneId zone,
             String unsubscribeUrl) {
         Locale loc = Locale.forLanguageTag(locale);
-        DateTimeFormatter dates = DateTimeFormatter.ofPattern("pl".equals(locale) ? "dd.MM.yyyy HH:mm"
-                : "d MMM yyyy, HH:mm", loc).withZone(zone);
+        DateTimeFormatter dates = ("en".equals(locale) ? DateTimeFormatter.ofPattern("d MMM yyyy, HH:mm", loc)
+                : "pl".equals(locale) ? DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm", loc)
+                : DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withLocale(loc))
+                .withZone(zone);
         String base = props.publicUrl();
         Map<NotificationType, List<Item>> byType = new EnumMap<>(NotificationType.class);
         for (Item i : items) {

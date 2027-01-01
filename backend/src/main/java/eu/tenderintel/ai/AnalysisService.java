@@ -415,7 +415,7 @@ public class AnalysisService {
     }
 
     static String language(String lang) {
-        return "pl".equalsIgnoreCase(lang) ? "pl" : "en";
+        return eu.tenderintel.identity.SupportedLocales.resolve(lang);
     }
 
     static String sha256(String s) {

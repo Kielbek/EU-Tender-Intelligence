@@ -1,3 +1,4 @@
+import { intlLocale } from '../../core/format/format';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Component, ElementRef, computed, forwardRef, inject, input, model, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -141,15 +142,15 @@ export class DateInputComponent implements ControlValueAccessor {
     if (!d) {
       return this.placeholder();
     }
-    return new Intl.DateTimeFormat(this.locale(), { day: '2-digit', month: '2-digit', year: 'numeric' }).format(d);
+    return new Intl.DateTimeFormat(intlLocale(this.locale()), { day: '2-digit', month: '2-digit', year: 'numeric' }).format(d);
   });
 
   protected readonly monthLabel = computed(() =>
-    new Intl.DateTimeFormat(this.locale(), { month: 'long', year: 'numeric' }).format(this.month()),
+    new Intl.DateTimeFormat(intlLocale(this.locale()), { month: 'long', year: 'numeric' }).format(this.month()),
   );
 
   protected readonly weekdays = computed(() => {
-    const fmt = new Intl.DateTimeFormat(this.locale(), { weekday: 'short' });
+    const fmt = new Intl.DateTimeFormat(intlLocale(this.locale()), { weekday: 'short' });
     // 2024-01-01 was a Monday.
     return Array.from({ length: 7 }, (_, i) => fmt.format(new Date(2024, 0, 1 + i)).replace('.', ''));
   });
@@ -181,7 +182,7 @@ export class DateInputComponent implements ControlValueAccessor {
   }
 
   protected fullLabel(isoDate: string): string {
-    return new Intl.DateTimeFormat(this.locale(), { dateStyle: 'full' }).format(parse(isoDate)!);
+    return new Intl.DateTimeFormat(intlLocale(this.locale()), { dateStyle: 'full' }).format(parse(isoDate)!);
   }
 
   writeValue(v: string | null): void {

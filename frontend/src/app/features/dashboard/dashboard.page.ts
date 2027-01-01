@@ -1,3 +1,4 @@
+import { intlLocale } from '../../core/format/format';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -74,7 +75,7 @@ export class DashboardPage {
   });
 
   private dayLabel(day: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' }): string {
-    return new Intl.DateTimeFormat(this.language.current(), { ...opts, timeZone: 'UTC' }).format(
+    return new Intl.DateTimeFormat(intlLocale(this.language.current()), { ...opts, timeZone: 'UTC' }).format(
       new Date(day + 'T00:00:00Z'),
     );
   }

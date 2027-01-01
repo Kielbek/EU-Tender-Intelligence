@@ -87,7 +87,7 @@ class StripeSdkGateway implements StripeGateway {
                         .setName(SessionCreateParams.CustomerUpdate.Name.AUTO)
                         .build())
                 .setAllowPromotionCodes(true)
-                .setLocale("pl".equals(r.locale()) ? SessionCreateParams.Locale.PL : SessionCreateParams.Locale.EN)
+                .setLocale(stripeLocale(SessionCreateParams.Locale.class, r.locale(), SessionCreateParams.Locale.EN))
                 .setSuccessUrl(r.successUrl())
                 .setCancelUrl(r.cancelUrl());
         if (r.automaticTax()) {
@@ -102,8 +102,8 @@ class StripeSdkGateway implements StripeGateway {
                 .builder()
                 .setCustomer(customerId)
                 .setReturnUrl(returnUrl)
-                .setLocale("pl".equals(locale) ? com.stripe.param.billingportal.SessionCreateParams.Locale.PL
-                        : com.stripe.param.billingportal.SessionCreateParams.Locale.EN)
+                .setLocale(stripeLocale(com.stripe.param.billingportal.SessionCreateParams.Locale.class, locale,
+                        com.stripe.param.billingportal.SessionCreateParams.Locale.EN))
                 .build();
         return call("create portal session", () -> client().billingPortal().sessions().create(params).getUrl());
     }
@@ -173,5 +173,17 @@ class StripeSdkGateway implements StripeGateway {
     @FunctionalInterface
     private interface StripeCall<T> {
         T run() throws StripeException;
+    }
+
+    /** Stripe's enum constant for an interface language (e.g. "de" → DE); the fallback where Stripe has none (ga). */
+    static <E extends Enum<E>> E stripeLocale(Class<E> type, String lang, E fallback) {
+        if (lang == null || !lang.matches("[a-z]{2}")) {
+            return fallback;
+        }
+        try {
+            return Enum.valueOf(type, lang.toUpperCase(java.util.Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            return fallback;
+        }
     }
 }

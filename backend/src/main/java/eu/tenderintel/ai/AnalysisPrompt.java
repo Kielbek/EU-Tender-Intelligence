@@ -22,7 +22,7 @@ public final class AnalysisPrompt {
     }
 
     public static String system(String language) {
-        String lang = "pl".equals(language) ? "Polish" : "English";
+        String lang = eu.tenderintel.identity.SupportedLocales.englishName(language);
         return """
                 You analyse public procurement documents for a company deciding whether to bid.
 

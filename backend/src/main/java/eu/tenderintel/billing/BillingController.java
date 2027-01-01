@@ -68,6 +68,6 @@ class BillingController {
     }
 
     private static String lang(String lang) {
-        return "pl".equals(lang) ? "pl" : "en";
+        return eu.tenderintel.identity.SupportedLocales.resolve(lang);
     }
 }

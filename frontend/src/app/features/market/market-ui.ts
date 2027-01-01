@@ -1,3 +1,4 @@
+import { intlLocale } from '../../core/format/format';
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -10,7 +11,7 @@ import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 
 /** Percent with one decimal at most, e.g. 0.8734 → "87%", used for price ratios and shares. */
 export function pct(v: number | null | undefined, lang: string, digits = 0): string {
-  return v === null || v === undefined ? '' : new Intl.NumberFormat(lang, { style: 'percent', maximumFractionDigits: digits }).format(v);
+  return v === null || v === undefined ? '' : new Intl.NumberFormat(intlLocale(lang), { style: 'percent', maximumFractionDigits: digits }).format(v);
 }
 
 /** Four facts about competition and prices; empty values say "too little data" instead of a guess. */

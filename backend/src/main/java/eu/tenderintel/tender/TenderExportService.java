@@ -10,9 +10,11 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Locale;
 import java.util.function.Function;
 import org.dhatim.fastexcel.Workbook;
 import org.dhatim.fastexcel.Worksheet;
+import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Service;
 
 /**
@@ -24,26 +26,32 @@ public class TenderExportService {
 
     public static final int MAX_ROWS = 5_000;
 
-    record Column(String pl, String en, Function<TenderSummary, Object> value) {
+    private final MessageSource messages;
+
+    public TenderExportService(MessageSource messages) {
+        this.messages = messages;
+    }
+
+    record Column(String key, String en, Function<TenderSummary, Object> value) {
     }
 
     static final List<Column> COLUMNS = List.of(
-            new Column("Tytuł", "Title", TenderSummary::title),
-            new Column("Kraj", "Country", TenderSummary::countryCode),
-            new Column("Miejscowość", "City", TenderSummary::city),
-            new Column("Zamawiający", "Contracting authority", TenderSummary::authorityName),
-            new Column("CPV", "CPV", TenderSummary::mainCpv),
-            new Column("Opis CPV", "CPV description", TenderSummary::mainCpvLabel),
-            new Column("Rodzaj zamówienia", "Contract type", TenderSummary::contractType),
-            new Column("Tryb", "Procedure", TenderSummary::procedureType),
-            new Column("Wartość szacunkowa", "Estimated value", TenderSummary::estimatedValue),
-            new Column("Waluta", "Currency", TenderSummary::currency),
-            new Column("Wartość (EUR)", "Value (EUR)", TenderSummary::estimatedValueEur),
-            new Column("Data publikacji (UTC)", "Published (UTC)", TenderSummary::publishedAt),
-            new Column("Termin składania ofert (UTC)", "Submission deadline (UTC)", TenderSummary::submissionDeadline),
-            new Column("Status", "Status", TenderSummary::status),
-            new Column("Ogłoszenie (TED)", "Notice (TED)", TenderSummary::originalUrl),
-            new Column("ID", "ID", t -> t.id().toString()));
+            new Column("title", "Title", TenderSummary::title),
+            new Column("country", "Country", TenderSummary::countryCode),
+            new Column("city", "City", TenderSummary::city),
+            new Column("authority", "Contracting authority", TenderSummary::authorityName),
+            new Column("cpv", "CPV", TenderSummary::mainCpv),
+            new Column("cpvLabel", "CPV description", TenderSummary::mainCpvLabel),
+            new Column("contractType", "Contract type", TenderSummary::contractType),
+            new Column("procedure", "Procedure", TenderSummary::procedureType),
+            new Column("value", "Estimated value", TenderSummary::estimatedValue),
+            new Column("currency", "Currency", TenderSummary::currency),
+            new Column("valueEur", "Value (EUR)", TenderSummary::estimatedValueEur),
+            new Column("published", "Published (UTC)", TenderSummary::publishedAt),
+            new Column("deadline", "Submission deadline (UTC)", TenderSummary::submissionDeadline),
+            new Column("status", "Status", TenderSummary::status),
+            new Column("notice", "Notice", TenderSummary::originalUrl),
+            new Column("id", "ID", t -> t.id().toString()));
 
     public void writeCsv(List<TenderSummary> rows, String lang, OutputStream out) throws IOException {
         Writer w = new OutputStreamWriter(out, StandardCharsets.UTF_8);
@@ -59,7 +67,7 @@ public class TenderExportService {
 
     public void writeXlsx(List<TenderSummary> rows, String lang, OutputStream out) throws IOException {
         Workbook wb = new Workbook(out, "EU Tender Intelligence", "1.0");
-        Worksheet ws = wb.newWorksheet("pl".equals(lang) ? "Przetargi" : "Tenders");
+        Worksheet ws = wb.newWorksheet(messages.getMessage("export.sheet", null, "Tenders", Locale.forLanguageTag(lang)));
         for (int c = 0; c < COLUMNS.size(); c++) {
             ws.value(0, c, header(COLUMNS.get(c), lang));
             ws.style(0, c).bold().fillColor("DCE6F2").set();
@@ -82,8 +90,8 @@ public class TenderExportService {
         wb.finish();
     }
 
-    private static String header(Column c, String lang) {
-        return "pl".equals(lang) ? c.pl() : c.en();
+    private String header(Column c, String lang) {
+        return messages.getMessage("export.col." + c.key(), null, c.en(), Locale.forLanguageTag(lang));
     }
 
     private static String text(Object v) {

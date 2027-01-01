@@ -16,8 +16,35 @@ final class NoticeDocument {
     private NoticeDocument() {
     }
 
+    /** Same wording as the interface key analysis.noticeDocument, in all 24 EU languages. */
+    private static final Map<String, String> TITLES = Map.ofEntries(
+            Map.entry("bg", "Обявление за поръчка (официален текст)"),
+            Map.entry("cs", "Oznámení o zakázce (úřední text)"),
+            Map.entry("da", "Udbudsbekendtgørelse (officiel tekst)"),
+            Map.entry("de", "Auftragsbekanntmachung (amtlicher Text)"),
+            Map.entry("el", "Προκήρυξη σύμβασης (επίσημο κείμενο)"),
+            Map.entry("en", "Contract notice (official text)"),
+            Map.entry("es", "Anuncio de licitación (texto oficial)"),
+            Map.entry("et", "Hanketeade (ametlik tekst)"),
+            Map.entry("fi", "Hankintailmoitus (virallinen teksti)"),
+            Map.entry("fr", "Avis de marché (texte officiel)"),
+            Map.entry("ga", "Fógra conartha (téacs oifigiúil)"),
+            Map.entry("hr", "Obavijest o nadmetanju (službeni tekst)"),
+            Map.entry("hu", "Ajánlati felhívás (hivatalos szöveg)"),
+            Map.entry("it", "Bando di gara (testo ufficiale)"),
+            Map.entry("lt", "Skelbimas apie pirkimą (oficialus tekstas)"),
+            Map.entry("lv", "Paziņojums par līgumu (oficiālais teksts)"),
+            Map.entry("mt", "Avviż ta' kuntratt (test uffiċjali)"),
+            Map.entry("nl", "Aankondiging van de opdracht (officiële tekst)"),
+            Map.entry("pl", "Ogłoszenie o zamówieniu (oficjalna treść)"),
+            Map.entry("pt", "Anúncio de concurso (texto oficial)"),
+            Map.entry("ro", "Anunț de participare (text oficial)"),
+            Map.entry("sk", "Oznámenie o zákazke (úradný text)"),
+            Map.entry("sl", "Obvestilo o javnem naročilu (uradno besedilo)"),
+            Map.entry("sv", "Upphandlingsannons (officiell text)"));
+
     static String title(String lang) {
-        return "pl".equals(lang) ? "Ogłoszenie o zamówieniu (oficjalna treść)" : "Contract notice (official text)";
+        return TITLES.getOrDefault(lang, TITLES.get("en"));
     }
 
     static String text(TenderDetail t) {
