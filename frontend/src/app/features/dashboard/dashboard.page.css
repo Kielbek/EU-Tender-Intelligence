@@ -1,43 +1,32 @@
 :host {
   display: block;
-  --radius-card: 16px;
-  --color-ink-muted: #566984;
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --color-ink: #171b22;
+  --color-ink-soft: #39414e;
+  --color-ink-muted: #596372;
+  --color-border: #dde1e6;
+  --shadow-card: none;
 }
 
-.overview {
-  background:
-    repeating-radial-gradient(ellipse 52% 310% at 92% -130%, transparent 0 11px, #abdfff17 12px, transparent 13px),
-    linear-gradient(110deg, var(--color-navy-950), #16366c 64%, #2055ad);
-  box-shadow: 0 6px 18px #102e601a;
+.metrics {
+  background: var(--color-border);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  gap: 1px;
+  overflow: hidden;
 }
 
-.overview .eti-btn-secondary {
-  color: white;
-  border-color: #ffffff52;
-  background: #ffffff0f;
+.metrics > * {
+  background: var(--color-surface);
 }
 
-.overview .eti-btn-secondary:hover {
-  background: #ffffff24;
-}
-
-.overview .eti-btn-primary {
-  background: white;
-  border-color: white;
-  color: var(--color-navy-900);
-}
-
-.overview .eti-btn-primary:hover {
-  background: var(--color-accent-soft);
-}
-
-.overview a:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 3px;
+.metrics a:focus-visible {
+  outline-offset: -3px;
 }
 
 section > eti-card-header {
   display: block;
-  padding-bottom: 1rem;
+  padding-bottom: 0.875rem;
   border-bottom: 1px solid var(--color-border);
 }

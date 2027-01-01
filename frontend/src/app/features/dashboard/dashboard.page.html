@@ -1,9 +1,9 @@
 @let lang = language.current();
-<div class="overview flex flex-wrap items-center gap-5 rounded-2xl p-5 sm:p-7">
+<div class="flex flex-wrap items-center gap-3">
   <div class="min-w-0">
-    <h1 class="eti-h1 break-words text-white max-sm:text-2xl">{{ 'dashboard.greeting' | transloco: { name: firstName() } }}</h1>
+    <h1 class="eti-h1 text-[26px] max-sm:text-[23px]">{{ 'dashboard.title' | transloco }}</h1>
     @if (data(); as d) {
-      <p class="eti-subtitle mt-2 text-blue-100">
+      <p class="eti-subtitle mt-1">
         @if (d.lastIngestionAt) {
           {{ 'dashboard.freshness' | transloco: { time: (d.lastIngestionAt | userDateTime: lang) } }}
         } @else {
@@ -36,37 +36,27 @@
     </div>
   } @else if (data(); as d) {
     <!-- KPIs -->
-    <section [attr.aria-label]="'dashboard.kpi' | transloco" class="grid grid-cols-2 gap-3 max-lg:order-1 sm:gap-5 xl:grid-cols-4">
-      <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="group block rounded-[var(--radius-card)]">
+    <section [attr.aria-label]="'dashboard.kpi' | transloco" class="metrics grid grid-cols-2 max-lg:order-1 xl:grid-cols-4">
+      <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="group block min-w-0">
         <eti-stat-tile [label]="'dashboard.openTenders' | transloco" [description]="'dashboard.openTendersDesc' | transloco"
-                       [value]="fmtInt()(d.openTenders)" [hint]="'dashboard.inCountries' | transloco: { n: d.openCountries }">
-          <svg lucideFiles class="size-8 shrink-0 rounded-lg p-1.5 bg-accent-soft text-accent" aria-hidden="true"></svg>
-        </eti-stat-tile>
+                       [value]="fmtInt()(d.openTenders)" [hint]="'dashboard.inCountries' | transloco: { n: d.openCountries }" />
       </a>
       <eti-stat-tile [label]="'dashboard.newTenders' | transloco" [description]="'dashboard.newTendersDesc' | transloco"
                      [value]="fmtInt()(d.newLast7Days)" [trend]="newTrend()" [trendLabel]="'dashboard.vsPreviousWeek' | transloco"
-                     [hint]="'dashboard.newTendersHint' | transloco" [locale]="lang">
-          <svg lucideTrendingUp class="size-8 shrink-0 rounded-lg p-1.5 bg-teal-50 text-teal-700" aria-hidden="true"></svg>
-        </eti-stat-tile>
-      <a routerLink="/search" [queryParams]="dueSoonQuery()" class="group block rounded-[var(--radius-card)]">
+                     [hint]="'dashboard.newTendersHint' | transloco" [locale]="lang" />
+      <a routerLink="/search" [queryParams]="dueSoonQuery()" class="group block min-w-0">
         <eti-stat-tile [label]="'dashboard.dueSoon' | transloco" [description]="'dashboard.dueSoonDesc' | transloco"
-                       [value]="fmtInt()(d.dueWithin7Days)" [hint]="'dashboard.dueSoonHint' | transloco">
-          <svg lucideClock class="size-8 shrink-0 rounded-lg p-1.5 bg-warning-soft text-warning" aria-hidden="true"></svg>
-        </eti-stat-tile>
+                       [value]="fmtInt()(d.dueWithin7Days)" [hint]="'dashboard.dueSoonHint' | transloco" />
       </a>
       @if (d.hasProfile) {
-        <a routerLink="/matches" class="group block rounded-[var(--radius-card)]">
+        <a routerLink="/matches" class="group block min-w-0">
           <eti-stat-tile [label]="'dashboard.goodMatches' | transloco" [description]="'dashboard.goodMatchesDesc' | transloco"
-                         [value]="fmtInt()(d.goodMatches)" [hint]="'dashboard.goodMatchesHint' | transloco">
-          <svg lucideTarget class="size-8 shrink-0 rounded-lg p-1.5 bg-violet-50 text-violet-700" aria-hidden="true"></svg>
-        </eti-stat-tile>
+                         [value]="fmtInt()(d.goodMatches)" [hint]="'dashboard.goodMatchesHint' | transloco" />
         </a>
       } @else {
-        <a routerLink="/watchlist" class="group block rounded-[var(--radius-card)]">
+        <a routerLink="/watchlist" class="group block min-w-0">
           <eti-stat-tile [label]="'dashboard.watchedValue' | transloco" [description]="'dashboard.watchedValueDesc' | transloco"
-                         [value]="watchedValue(d)" [hint]="'dashboard.watchedCount' | transloco: { n: d.watchedActive }">
-          <svg lucideWallet class="size-8 shrink-0 rounded-lg p-1.5 bg-violet-50 text-violet-700" aria-hidden="true"></svg>
-        </eti-stat-tile>
+                         [value]="watchedValue(d)" [hint]="'dashboard.watchedCount' | transloco: { n: d.watchedActive }" />
         </a>
       }
     </section>

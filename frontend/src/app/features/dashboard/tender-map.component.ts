@@ -120,8 +120,8 @@ export function bubbleSize(count: number, max: number, level: Level): number {
                 @if (level() !== 0) {
                   <span class="block truncate text-[11px] text-ink-faint">{{ country(p.country) }} · {{ p.code }}</span>
                 }
-                <span class="mt-1 block h-1.5 rounded-full bg-track" aria-hidden="true">
-                  <span class="block h-1.5 rounded-full bg-chart" [style.width.%]="(p.count / (top()[0]?.count || 1)) * 100"></span>
+                <span class="mt-1 block h-1 rounded-sm bg-track" aria-hidden="true">
+                  <span class="block h-1 rounded-sm bg-chart" [style.width.%]="(p.count / (top()[0]?.count || 1)) * 100"></span>
                 </span>
               </button>
             </li>
@@ -192,7 +192,9 @@ export class TenderMapComponent {
   }
 
   private async init(): Promise<void> {
-    const L = (this.L = await import('leaflet'));
+    // Production bundles can expose Leaflet's CommonJS exports under default.
+    const module = await import('leaflet');
+    const L = (this.L = 'default' in module ? module.default as typeof Leaflet : module);
     const map = (this.map = L.map(this.el().nativeElement, {
       zoomSnap: 0.5, minZoom: 3, maxZoom: 9, scrollWheelZoom: false, dragging: !L.Browser.mobile,
       maxBounds: L.latLngBounds([[20, -45], [78, 65]]), attributionControl: true, zoomControl: true,

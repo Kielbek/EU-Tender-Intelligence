@@ -670,7 +670,7 @@
     "emptyHint": "Set filters in the search and save them – get back to the results in one click and turn on alerts."
   },
   "dashboard": {
-    "title": "Dashboard",
+    "title": "Market overview",
     "greeting": "Hello, {{name}}",
     "openTenders": "Open tenders",
     "newTenders": "New in the last 7 days",
