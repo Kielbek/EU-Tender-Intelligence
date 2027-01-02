@@ -1,4 +1,5 @@
 import { intlLocale } from '../../core/format/format';
+import { LucideSearch, LucideBookmark } from '@lucide/angular';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -6,7 +7,6 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ApiError, toApiError } from '../../core/api/api-error';
 import { DashboardSummary } from '../../core/api/tender.model';
 import { TenderService } from '../../core/api/tender.service';
-import { AuthService } from '../../core/auth/auth.service';
 import { compactNumber, countryName, integer, money } from '../../core/format/format';
 import { FORMAT_PIPES } from '../../core/format/format.pipes';
 import { LanguageService } from '../../core/i18n/language.service';
@@ -32,15 +32,16 @@ const CONTRACT_TYPES = ['WORKS', 'SERVICES', 'SUPPLIES', 'MIXED', 'UNKNOWN'] as 
 
 @Component({
   selector: 'eti-dashboard-page',
-  imports: [EmptyStateComponent, RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, CardHeaderComponent,
+  imports: [LucideSearch, LucideBookmark,
+    EmptyStateComponent, RouterLink, TranslocoPipe, ...FORMAT_PIPES, ApiErrorAlertComponent, CardHeaderComponent,
     ColumnChartComponent, DeadlineComponent, DonutChartComponent, MatchScoreComponent, ProgressListComponent,
     SegmentedBarComponent, SkeletonComponent, StatTileComponent, OnboardingComponent, TenderMapComponent],
+  styleUrl: './dashboard.page.css',
   templateUrl: './dashboard.page.html',
 })
 export class DashboardPage {
   private readonly api = inject(TenderService);
   private readonly transloco = inject(TranslocoService);
-  protected readonly auth = inject(AuthService);
   protected readonly org = inject(OrgContextService);
   protected readonly language = inject(LanguageService);
   protected readonly data = signal<DashboardSummary | null>(null);
@@ -151,7 +152,6 @@ export class DashboardPage {
       share: (b.count / max) * 100 }));
   });
 
-  protected readonly firstName = computed(() => (this.auth.user()?.fullName ?? '').split(/\s+/)[0] ?? '');
 
   /** Open tenders whose deadline falls within the next 7 days (same rule as the KPI). */
   protected readonly dueSoonQuery = computed(() => {

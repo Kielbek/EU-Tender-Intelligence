@@ -18,9 +18,7 @@
     [attr.data-collapsed]="sidebarHidden()"
   >
     <a routerLink="/" class="flex h-[70px] shrink-0 items-center gap-3 px-5" (click)="closeMenu()">
-      <span class="eti-brand-mark flex size-8 items-center justify-center rounded-lg text-white" aria-hidden="true">
-        <svg lucideLandmark class="size-[18px]"></svg>
-      </span>
+      <img src="ti.svg" alt="" class="size-8 brightness-0 invert shrink-0" />
       <span class="min-w-0 flex-1">
         <span class="block text-[14.5px] font-semibold tracking-[-0.02em] text-white">Tender Intelligence</span>
         <span class="mt-0.5 block truncate text-[9px] font-medium tracking-[0.06em] text-white/55 uppercase" [title]="'nav.tagline' | transloco">{{ 'nav.tagline' | transloco }}</span>
@@ -114,7 +112,7 @@
   </aside>
 
   <div class="flex min-w-0 flex-1 flex-col">
-    <header class="sticky top-0 z-20 flex h-[70px] items-center gap-3 border-b border-border/80 bg-canvas/80 px-4 backdrop-blur-xl backdrop-saturate-150 sm:px-5 lg:px-9">
+    <header class="sticky top-0 z-20 flex h-[70px] max-sm:h-14 max-sm:gap-1 max-sm:bg-surface max-sm:px-3 items-center gap-3 border-b border-border/80 bg-canvas/80 px-4 backdrop-blur-xl backdrop-saturate-150 sm:px-5 lg:px-9">
       <button
         type="button"
         class="eti-icon-btn lg:hidden"
@@ -130,6 +128,10 @@
         }
       </button>
 
+      <a routerLink="/" class="flex min-h-11 items-center text-[14px] font-semibold tracking-tight text-ink sm:hidden">
+        <img src="ti.svg" alt="" class="mr-2 size-6 shrink-0" />
+        <span class="max-[370px]:sr-only">Tender Intelligence</span>
+      </a>
       <form role="search" class="hidden min-w-0 flex-1 sm:block" (ngSubmit)="search()">
         <label for="global-search" class="sr-only">{{ 'nav.globalSearch' | transloco }}</label>
         <div class="relative w-full max-w-[440px]">
@@ -141,7 +143,7 @@
         </div>
       </form>
 
-      <div class="ml-auto flex items-center gap-2 sm:gap-3">
+      <div class="ml-auto flex items-center gap-1 sm:gap-3">
         @if (org.memberships().length > 1) {
           <eti-select class="hidden w-52 md:block" inputId="org-context" [spaced]="false" [ariaLabel]="'nav.currentOrg' | transloco"
                       [options]="orgOptions()" [value]="org.currentId()" (valueChange)="org.select($any($event))" />
@@ -162,9 +164,9 @@
       </div>
     </header>
 
-    <main id="main" tabindex="-1" class="mx-auto w-full max-w-[1500px] flex-1 px-4 pt-8 pb-10 sm:px-5 lg:px-9 lg:pt-9">
+    <main id="main" tabindex="-1" class="mx-auto w-full max-w-[1500px] flex-1 px-4 pt-8 pb-10 max-sm:pt-5 sm:px-5 lg:px-9 lg:pt-9">
       @if (crumbs().length) {
-        <nav class="mb-4 flex items-center gap-1.5 text-[11.5px] text-ink-muted" [attr.aria-label]="'nav.breadcrumbs' | transloco">
+        <nav [class.max-sm:hidden]="crumbs().at(-1)?.key === 'nav.dashboard'" class="mb-4 flex items-center gap-1.5 text-[11.5px] text-ink-muted" [attr.aria-label]="'nav.breadcrumbs' | transloco">
           @for (c of crumbs(); track $index; let last = $last; let first = $first) {
             @if (!first) {
               <svg lucideChevronRight class="size-3" aria-hidden="true"></svg>

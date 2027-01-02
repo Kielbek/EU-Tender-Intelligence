@@ -4,7 +4,7 @@
 
 /*
  * Design tokens – "premium data platform": cool light canvas (#F4F6FA) with white cards lifted by soft layered
- * shadows, deep navy ink (#0F1E3D), a dark navy sidebar, one blue accent (#2457D6) for actions, the active
+ * shadows, deep navy ink (#0F1E3D), a graphite sidebar, one blue accent (#2457D6) for actions, the active
  * navigation item and data marks; 14 px cards, 9 px controls. Colours are defined once here and consumed through
  * Tailwind utilities (bg-surface, text-ink, border-border, shadow-card, …).
  */
@@ -24,7 +24,7 @@
 
   /* Page canvas is a cool light grey; cards, panels and controls are white on top of it. */
   --color-surface: #ffffff;
-  --color-sidebar: #0b1631;
+  --color-sidebar: #191c21;
   --color-canvas: #f4f6fa;
   --color-subtle: #f8fafc;
   --color-border: #e5e9f0;
@@ -246,7 +246,7 @@
   }
 }
 
-/* App shell: solid dark navy sidebar. */
+/* App shell: solid graphite sidebar. */
 .eti-sidebar {
   background: var(--color-sidebar);
   box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.05);
@@ -254,9 +254,6 @@
 .eti-sidebar-scroll {
   scrollbar-width: thin;
   scrollbar-color: rgb(255 255 255 / 0.12) transparent;
-}
-.eti-brand-mark {
-  background: var(--color-accent);
 }
 .eti-avatar {
   background: var(--color-navy-800);

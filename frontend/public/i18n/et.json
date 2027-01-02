@@ -669,7 +669,16 @@
     "emptyHint": "Seadke otsingus filtrid ja salvestage need – naaske ühe klõpsuga tulemuste juurde ja lülitage hoiatused sisse."
   },
   "dashboard": {
-    "title": "Ülevaade",
+    "mobile": {
+      "updated": "Uuendatud {{time}}",
+      "openTenders": "Avatud hanked",
+      "newTenders": "Uued 7 päevaga",
+      "dueSoon": "Tähtaeg 7 päeva jooksul",
+      "goodMatches": "Vasted",
+      "watchedValue": "Jälgitavad",
+      "matches": "Parimad vasted"
+    },
+    "title": "Turu ülevaade",
     "greeting": "Tere, {{name}}",
     "openTenders": "Avatud hanked",
     "newTenders": "Uued viimase 7 päeva jooksul",

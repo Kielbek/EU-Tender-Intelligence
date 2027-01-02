@@ -669,7 +669,16 @@
     "emptyHint": "Issettja l-filtri fit-tfittxija u ssejvjahom – erġa' lura għar-riżultati bi klikk waħda u ixgħel l-allerti."
   },
   "dashboard": {
-    "title": "Ħarsa ġenerali",
+    "mobile": {
+      "updated": "Aġġornat {{time}}",
+      "openTenders": "Sejħiet miftuħa",
+      "newTenders": "Ġodda f’7 ijiem",
+      "dueSoon": "Skadenza fi żmien 7 ijiem",
+      "goodMatches": "Tqabbil",
+      "watchedValue": "Segwiti",
+      "matches": "L-aħjar tqabbil"
+    },
+    "title": "Ħarsa ġenerali lejn is-suq",
     "greeting": "Bongu, {{name}}",
     "openTenders": "Sejħiet miftuħa",
     "newTenders": "Ġodda fl-aħħar 7 ijiem",

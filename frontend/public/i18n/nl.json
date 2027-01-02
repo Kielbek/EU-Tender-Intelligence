@@ -669,7 +669,16 @@
     "emptyHint": "Stel filters in bij zoeken en sla ze op – met één klik terug naar de resultaten en meldingen aanzetten."
   },
   "dashboard": {
-    "title": "Dashboard",
+    "mobile": {
+      "updated": "Bijgewerkt {{time}}",
+      "openTenders": "Open aanbestedingen",
+      "newTenders": "Nieuw in 7 dagen",
+      "dueSoon": "Termijn binnen 7 dagen",
+      "goodMatches": "Matches",
+      "watchedValue": "Gevolgd",
+      "matches": "Beste matches"
+    },
+    "title": "Marktoverzicht",
     "greeting": "Hallo, {{name}}",
     "openTenders": "Open aanbestedingen",
     "newTenders": "Nieuw in de laatste 7 dagen",

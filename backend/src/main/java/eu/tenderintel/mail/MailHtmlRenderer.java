@@ -58,7 +58,7 @@ final class MailHtmlRenderer {
                 <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="max-width:600px">
                 <tr><td style="background:%s;border-radius:12px 12px 0 0;padding:18px 28px">
                 <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-                <td style="width:30px;height:30px;background:%s;border-radius:8px;color:#fff;font:700 13px %s;text-align:center">EU</td>
+                <td style="width:30px;height:30px;background:%s;border-radius:8px;color:#fff;font:800 14px %s;text-align:center;letter-spacing:-0.5px">Ti</td>
                 <td style="padding-left:12px;color:#fff;font:600 15px %s;letter-spacing:-0.2px">Tender Intelligence</td>
                 </tr></table></td></tr>
                 <tr><td style="background:#ffffff;border:1px solid %s;border-top:0;border-radius:0 0 12px 12px;padding:28px;font:15px/1.6 %s;color:%s">

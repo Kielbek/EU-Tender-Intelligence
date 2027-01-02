@@ -669,7 +669,16 @@
     "emptyHint": "Nustatykite filtrus paieškoje ir išsaugokite juos – grįžkite prie rezultatų vienu spustelėjimu ir įjunkite įspėjimus."
   },
   "dashboard": {
-    "title": "Apžvalga",
+    "mobile": {
+      "updated": "Atnaujinta {{time}}",
+      "openTenders": "Atviri pirkimai",
+      "newTenders": "Nauji per 7 d.",
+      "dueSoon": "Terminas per 7 d.",
+      "goodMatches": "Atitikmenys",
+      "watchedValue": "Stebimi",
+      "matches": "Geriausi atitikmenys"
+    },
+    "title": "Rinkos apžvalga",
     "greeting": "Sveiki, {{name}}",
     "openTenders": "Atviri pirkimai",
     "newTenders": "Nauji per pastarąsias 7 dienas",

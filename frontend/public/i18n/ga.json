@@ -669,7 +669,16 @@
     "emptyHint": "Socraigh scagairí sa chuardach agus sábháil iad – fill ar na torthaí le cliceáil amháin agus cas foláirimh air."
   },
   "dashboard": {
-    "title": "Forbhreathnú",
+    "mobile": {
+      "updated": "Nuashonraithe {{time}}",
+      "openTenders": "Tairiscintí oscailte",
+      "newTenders": "Nua i 7 lá",
+      "dueSoon": "Spriocdháta laistigh de 7 lá",
+      "goodMatches": "Meaitseálacha",
+      "watchedValue": "Á leanúint",
+      "matches": "Na meaitseálacha is fearr"
+    },
+    "title": "Forbhreathnú ar an margadh",
     "greeting": "Dia duit, {{name}}",
     "openTenders": "Tairiscintí oscailte",
     "newTenders": "Nua le 7 lá anuas",

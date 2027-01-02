@@ -1,0 +1,57 @@
+:host {
+  display: block;
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --color-ink: #171b22;
+  --color-ink-soft: #39414e;
+  --color-ink-muted: #596372;
+  --color-border: #dde1e6;
+  --shadow-card: none;
+}
+
+.metrics {
+  background: var(--color-border);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  gap: 1px;
+  overflow: hidden;
+}
+
+.metrics > * {
+  background: var(--color-surface);
+}
+
+.metrics a:focus-visible {
+  outline-offset: -3px;
+}
+
+section > eti-card-header {
+  display: block;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (width < 40rem) {
+  .tender-row {
+    position: relative;
+  }
+
+  .tender-row:active {
+    background: var(--color-subtle);
+  }
+
+  .tender-row a {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    margin-bottom: 4px;
+  }
+
+  .tender-row a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+}

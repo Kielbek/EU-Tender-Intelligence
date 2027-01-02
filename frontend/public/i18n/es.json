@@ -669,7 +669,16 @@
     "emptyHint": "Configure filtros en la búsqueda y guárdelos: vuelva a los resultados con un clic y active alertas."
   },
   "dashboard": {
-    "title": "Panel",
+    "mobile": {
+      "updated": "Actualizado {{time}}",
+      "openTenders": "Licitaciones abiertas",
+      "newTenders": "Nuevas en 7 días",
+      "dueSoon": "Plazo en 7 días",
+      "goodMatches": "Coincidencias",
+      "watchedValue": "Seguidas",
+      "matches": "Mejores coincidencias"
+    },
+    "title": "Panorama del mercado",
     "greeting": "Hola, {{name}}",
     "openTenders": "Licitaciones abiertas",
     "newTenders": "Nuevas en los últimos 7 días",

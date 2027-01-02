@@ -669,7 +669,16 @@
     "emptyHint": "Állítson be szűrőket a keresésben, és mentse őket – egy kattintással visszatérhet az eredményekhez, és riasztásokat kapcsolhat be."
   },
   "dashboard": {
-    "title": "Áttekintés",
+    "mobile": {
+      "updated": "Frissítve: {{time}}",
+      "openTenders": "Nyitott közbeszerzések",
+      "newTenders": "Új 7 napon belül",
+      "dueSoon": "Határidő 7 napon belül",
+      "goodMatches": "Találatok",
+      "watchedValue": "Követett",
+      "matches": "Legjobb találatok"
+    },
+    "title": "Piaci áttekintés",
     "greeting": "Üdvözöljük, {{name}}",
     "openTenders": "Nyitott közbeszerzések",
     "newTenders": "Újak az elmúlt 7 napban",

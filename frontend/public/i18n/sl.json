@@ -669,7 +669,16 @@
     "emptyHint": "Nastavite filtre v iskanju in jih shranite – z enim klikom se vrnite k rezultatom in vklopite opozorila."
   },
   "dashboard": {
-    "title": "Pregled",
+    "mobile": {
+      "updated": "Posodobljeno {{time}}",
+      "openTenders": "Odprti razpisi",
+      "newTenders": "Novi v 7 dneh",
+      "dueSoon": "Rok v 7 dneh",
+      "goodMatches": "Ujemanja",
+      "watchedValue": "Spremljani",
+      "matches": "Najboljša ujemanja"
+    },
+    "title": "Pregled trga",
     "greeting": "Pozdravljeni, {{name}}",
     "openTenders": "Odprti razpisi",
     "newTenders": "Novi v zadnjih 7 dneh",

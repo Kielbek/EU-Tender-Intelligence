@@ -669,7 +669,16 @@
     "emptyHint": "Legen Sie Filter in der Suche fest und speichern Sie sie – mit einem Klick zurück zu den Ergebnissen und Alarme einschalten."
   },
   "dashboard": {
-    "title": "Dashboard",
+    "mobile": {
+      "updated": "Aktualisiert {{time}}",
+      "openTenders": "Offene Ausschreibungen",
+      "newTenders": "Neu in 7 Tagen",
+      "dueSoon": "Frist in 7 Tagen",
+      "goodMatches": "Treffer",
+      "watchedValue": "Beobachtet",
+      "matches": "Beste Treffer"
+    },
+    "title": "Marktüberblick",
     "greeting": "Hallo, {{name}}",
     "openTenders": "Offene Ausschreibungen",
     "newTenders": "Neu in den letzten 7 Tagen",

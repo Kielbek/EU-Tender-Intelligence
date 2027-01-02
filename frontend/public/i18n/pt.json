@@ -669,7 +669,16 @@
     "emptyHint": "Defina filtros na pesquisa e guarde-os – volte aos resultados com um clique e ative alertas."
   },
   "dashboard": {
-    "title": "Painel",
+    "mobile": {
+      "updated": "Atualizado {{time}}",
+      "openTenders": "Concursos abertos",
+      "newTenders": "Novos em 7 dias",
+      "dueSoon": "Prazo em 7 dias",
+      "goodMatches": "Correspondências",
+      "watchedValue": "Acompanhados",
+      "matches": "Melhores correspondências"
+    },
+    "title": "Visão do mercado",
     "greeting": "Olá, {{name}}",
     "openTenders": "Concursos abertos",
     "newTenders": "Novos nos últimos 7 dias",

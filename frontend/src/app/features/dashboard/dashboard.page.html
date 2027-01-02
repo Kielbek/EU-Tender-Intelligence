@@ -1,25 +1,27 @@
 @let lang = language.current();
-<div class="flex flex-wrap items-end gap-4">
+<div class="flex items-center gap-2 sm:flex-wrap sm:gap-3">
   <div class="min-w-0">
-    <h1 class="eti-h1">{{ 'dashboard.greeting' | transloco: { name: firstName() } }}</h1>
+    <h1 class="eti-h1 text-[26px] max-sm:text-[clamp(20px,5.7vw,24px)]">{{ 'dashboard.title' | transloco }}</h1>
     @if (data(); as d) {
       <p class="eti-subtitle mt-1">
         @if (d.lastIngestionAt) {
-          {{ 'dashboard.freshness' | transloco: { time: (d.lastIngestionAt | userDateTime: lang) } }}
+          @let updated = (d.lastIngestionAt | userDateTime: lang);
+          <span class="hidden sm:inline">{{ 'dashboard.freshness' | transloco: { time: updated } }}</span>
+          <span class="text-xs sm:hidden">{{ 'dashboard.mobile.updated' | transloco: { time: updated } }}</span>
         } @else {
           {{ 'dashboard.freshnessNever' | transloco }}
         }
       </p>
     }
   </div>
-  <div class="ml-auto flex gap-2">
-    <a routerLink="/saved-searches" class="eti-btn-secondary hidden sm:inline-flex">{{ 'nav.savedSearches' | transloco }}</a>
-    <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="eti-btn-primary">{{ 'dashboard.newSearch' | transloco }}</a>
+  <div class="ml-auto flex shrink-0 gap-1.5 sm:gap-2">
+    <a routerLink="/saved-searches" class="eti-btn-secondary max-sm:size-11 max-sm:p-0"><svg lucideBookmark class="size-4" aria-hidden="true"></svg><span class="max-sm:sr-only">{{ 'nav.savedSearches' | transloco }}</span></a>
+    <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="eti-btn-primary max-sm:size-11 max-sm:p-0"><svg lucideSearch class="size-4" aria-hidden="true"></svg><span class="max-sm:sr-only">{{ 'dashboard.newSearch' | transloco }}</span></a>
   </div>
 </div>
 
 <!-- Phones: one column ordered by what matters first (rows dissolve with display: contents). -->
-<div class="mt-5 max-lg:flex max-lg:flex-col max-lg:gap-4 sm:mt-6" aria-live="polite">
+<div class="mt-4 max-lg:flex max-lg:flex-col max-lg:gap-4 sm:mt-6" aria-live="polite">
   @if (error()) {
     <eti-api-error [error]="error()" />
     <button type="button" class="eti-btn-secondary mt-3" (click)="load()">{{ 'common.retry' | transloco }}</button>
@@ -35,34 +37,35 @@
       <div class="eti-card h-80 p-5"><eti-skeleton size="h-full w-full" /></div>
     </div>
   } @else if (data(); as d) {
-    @if (org.currentId(); as orgId) {
-      <eti-onboarding class="mb-5 block empty:hidden max-lg:order-2 max-lg:mb-0" [data]="d" [orgId]="orgId" />
-    }
     <!-- KPIs -->
-    <section [attr.aria-label]="'dashboard.kpi' | transloco" class="grid grid-cols-2 gap-3 max-lg:order-1 sm:gap-5 xl:grid-cols-4">
-      <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="group block rounded-[var(--radius-card)]">
-        <eti-stat-tile [label]="'dashboard.openTenders' | transloco" [description]="'dashboard.openTendersDesc' | transloco"
+    <section [attr.aria-label]="'dashboard.kpi' | transloco" class="metrics grid grid-cols-2 max-lg:order-1 xl:grid-cols-4">
+      <a routerLink="/search" [queryParams]="{ status: 'OPEN' }" class="group block min-w-0">
+        <eti-stat-tile [compactLabel]="'dashboard.mobile.openTenders' | transloco" [label]="'dashboard.openTenders' | transloco" [description]="'dashboard.openTendersDesc' | transloco"
                        [value]="fmtInt()(d.openTenders)" [hint]="'dashboard.inCountries' | transloco: { n: d.openCountries }" />
       </a>
-      <eti-stat-tile [label]="'dashboard.newTenders' | transloco" [description]="'dashboard.newTendersDesc' | transloco"
+      <eti-stat-tile [compactLabel]="'dashboard.mobile.newTenders' | transloco" [label]="'dashboard.newTenders' | transloco" [description]="'dashboard.newTendersDesc' | transloco"
                      [value]="fmtInt()(d.newLast7Days)" [trend]="newTrend()" [trendLabel]="'dashboard.vsPreviousWeek' | transloco"
                      [hint]="'dashboard.newTendersHint' | transloco" [locale]="lang" />
-      <a routerLink="/search" [queryParams]="dueSoonQuery()" class="group block rounded-[var(--radius-card)]">
-        <eti-stat-tile [label]="'dashboard.dueSoon' | transloco" [description]="'dashboard.dueSoonDesc' | transloco"
+      <a routerLink="/search" [queryParams]="dueSoonQuery()" class="group block min-w-0">
+        <eti-stat-tile [compactLabel]="'dashboard.mobile.dueSoon' | transloco" [label]="'dashboard.dueSoon' | transloco" [description]="'dashboard.dueSoonDesc' | transloco"
                        [value]="fmtInt()(d.dueWithin7Days)" [hint]="'dashboard.dueSoonHint' | transloco" />
       </a>
       @if (d.hasProfile) {
-        <a routerLink="/matches" class="group block rounded-[var(--radius-card)]">
-          <eti-stat-tile [label]="'dashboard.goodMatches' | transloco" [description]="'dashboard.goodMatchesDesc' | transloco"
+        <a routerLink="/matches" class="group block min-w-0">
+          <eti-stat-tile [compactLabel]="'dashboard.mobile.goodMatches' | transloco" [label]="'dashboard.goodMatches' | transloco" [description]="'dashboard.goodMatchesDesc' | transloco"
                          [value]="fmtInt()(d.goodMatches)" [hint]="'dashboard.goodMatchesHint' | transloco" />
         </a>
       } @else {
-        <a routerLink="/watchlist" class="group block rounded-[var(--radius-card)]">
-          <eti-stat-tile [label]="'dashboard.watchedValue' | transloco" [description]="'dashboard.watchedValueDesc' | transloco"
+        <a routerLink="/watchlist" class="group block min-w-0">
+          <eti-stat-tile [compactLabel]="'dashboard.mobile.watchedValue' | transloco" [label]="'dashboard.watchedValue' | transloco" [description]="'dashboard.watchedValueDesc' | transloco"
                          [value]="watchedValue(d)" [hint]="'dashboard.watchedCount' | transloco: { n: d.watchedActive }" />
         </a>
       }
     </section>
+
+    @if (org.currentId(); as orgId) {
+      <eti-onboarding class="mt-5 block empty:hidden max-lg:order-2 max-lg:mt-0" [data]="d" [orgId]="orgId" />
+    }
 
     <!-- Map of tenders in Europe -->
     @if (org.currentId(); as orgId) {
@@ -106,8 +109,14 @@
     <!-- Best matches + countries -->
     <div class="mt-5 grid grid-cols-1 gap-5 max-lg:contents lg:grid-cols-3 [&>*]:min-w-0">
       <section class="eti-card min-w-0 overflow-hidden max-lg:order-3 lg:col-span-2" aria-labelledby="matches-heading">
-        <div class="px-4 pt-5 pb-4 sm:px-[22px]">
-          <eti-card-header headingId="matches-heading" [title]="'dashboard.bestMatches' | transloco"
+        <div class="px-4 pt-5 pb-4 sm:px-[22px] max-sm:py-2">
+          <div class="flex items-center justify-between gap-2 sm:hidden">
+            <h2 id="mobile-matches-heading" class="eti-h2 py-2">{{ 'dashboard.mobile.matches' | transloco }}</h2>
+            @if (d.hasProfile) {
+              <a routerLink="/matches" class="eti-link inline-flex min-h-11 items-center text-[13px]">{{ 'dashboard.seeAll' | transloco }}</a>
+            }
+          </div>
+          <eti-card-header class="max-sm:hidden" headingId="matches-heading" [title]="'dashboard.bestMatches' | transloco"
                            [description]="d.hasProfile ? ('dashboard.bestMatchesHint' | transloco: { n: fmtInt()(d.goodMatches) }) : ('dashboard.bestMatchesDesc' | transloco)">
             @if (d.hasProfile) {
               <a routerLink="/matches" class="eti-link mt-0.5 text-[13px] whitespace-nowrap">{{ 'dashboard.seeAll' | transloco }}</a>
@@ -117,7 +126,7 @@
         @if (!d.hasProfile) {
           <div class="flex flex-wrap items-center gap-4 border-t border-border px-[22px] py-5">
             <p class="min-w-0 flex-1 text-sm text-ink-muted">{{ 'dashboard.noProfile' | transloco }}</p>
-            <a routerLink="/company" class="eti-btn-primary">{{ 'match.createProfile' | transloco }}</a>
+            <a routerLink="/company" class="eti-btn-primary max-sm:w-full">{{ 'match.createProfile' | transloco }}</a>
           </div>
         } @else if (d.topMatches.length === 0) {
           <eti-empty-state class="border-t border-border" icon="target" [compact]="true" [title]="'dashboard.noGoodMatches' | transloco">
@@ -126,12 +135,12 @@
         } @else {
           <ul class="divide-y divide-track border-t border-border">
             @for (m of d.topMatches; track m.tender.id) {
-              <li class="flex items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-[22px]">
-                <eti-match-score [score]="m.score" />
+              <li class="tender-row flex items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-[22px]">
+                <eti-match-score class="max-sm:order-last max-sm:self-start" [score]="m.score" />
                 <div class="min-w-0 flex-1 text-[13px]">
                   <a [routerLink]="['/tenders', m.tender.id]" class="line-clamp-2 text-[14px] font-medium text-ink hover:text-accent sm:line-clamp-1">{{ m.tender.title }}</a>
                   <span class="block truncate text-ink-muted">{{ m.tender.authorityName }} · {{ m.tender.countryCode | country: lang }}</span>
-                  <span class="mt-1 flex flex-wrap gap-x-3 text-[12px] text-ink-soft sm:hidden">
+                  <span class="mt-2 flex flex-wrap justify-between gap-x-2 gap-y-1 text-[12px] text-ink-soft sm:hidden">
                     <eti-deadline [iso]="m.tender.submissionDeadline" [locale]="lang" [dateOnly]="true" />
                     @if (m.tender.estimatedValue !== null && m.tender.estimatedValue !== undefined) {
                       <span class="eti-num font-medium text-ink">{{ m.tender.estimatedValue | money: m.tender.currency : lang }}</span>
@@ -175,7 +184,7 @@
         } @else {
           <ul class="divide-y divide-track border-t border-border sm:hidden">
             @for (t of d.upcomingDeadlines; track t.id) {
-              <li class="px-4 py-3 text-[13px]">
+              <li class="tender-row px-4 py-3 text-[13px]">
                 <a [routerLink]="['/tenders', t.id]" class="line-clamp-2 font-medium text-ink hover:text-accent">{{ t.title }}</a>
                 <p class="mt-0.5 truncate text-[12px] text-ink-muted">{{ t.authorityName }}</p>
                 <p class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-ink-soft">

@@ -669,7 +669,16 @@
     "emptyHint": "Postavite filtre u pretraživanju i spremite ih – vratite se rezultatima jednim klikom i uključite upozorenja."
   },
   "dashboard": {
-    "title": "Pregled",
+    "mobile": {
+      "updated": "Ažurirano {{time}}",
+      "openTenders": "Otvoreni natječaji",
+      "newTenders": "Novi u 7 dana",
+      "dueSoon": "Rok do 7 dana",
+      "goodMatches": "Podudaranja",
+      "watchedValue": "Praćeni",
+      "matches": "Najbolja podudaranja"
+    },
+    "title": "Pregled tržišta",
     "greeting": "Pozdrav, {{name}}",
     "openTenders": "Otvoreni natječaji",
     "newTenders": "Novi u posljednjih 7 dana",

@@ -669,7 +669,16 @@
     "emptyHint": "Définissez des filtres dans la recherche et enregistrez-les – revenez aux résultats en un clic et activez des alertes."
   },
   "dashboard": {
-    "title": "Tableau de bord",
+    "mobile": {
+      "updated": "Mis à jour {{time}}",
+      "openTenders": "Appels d’offres ouverts",
+      "newTenders": "Nouveaux en 7 jours",
+      "dueSoon": "Échéance sous 7 jours",
+      "goodMatches": "Correspondances",
+      "watchedValue": "Suivis",
+      "matches": "Meilleures correspondances"
+    },
+    "title": "Vue du marché",
     "greeting": "Bonjour, {{name}}",
     "openTenders": "Appels d’offres ouverts",
     "newTenders": "Nouveaux ces 7 derniers jours",

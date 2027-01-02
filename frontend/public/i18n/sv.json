@@ -669,7 +669,16 @@
     "emptyHint": "Ställ in filter i sökningen och spara dem – kom tillbaka till resultaten med ett klick och slå på bevakningar."
   },
   "dashboard": {
-    "title": "Översikt",
+    "mobile": {
+      "updated": "Uppdaterad {{time}}",
+      "openTenders": "Öppna upphandlingar",
+      "newTenders": "Nya på 7 dagar",
+      "dueSoon": "Sista dag inom 7 dagar",
+      "goodMatches": "Matchningar",
+      "watchedValue": "Bevakade",
+      "matches": "Bästa matchningar"
+    },
+    "title": "Marknadsöversikt",
     "greeting": "Hej, {{name}}",
     "openTenders": "Öppna upphandlingar",
     "newTenders": "Nya de senaste 7 dagarna",

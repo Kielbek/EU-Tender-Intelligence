@@ -61,26 +61,26 @@ export function bubbleSize(count: number, max: number, level: Level): number {
   template: `
     <div class="flex flex-wrap items-center gap-2">
       @if (hasProfile()) {
-        <div class="inline-flex rounded-[var(--radius-control)] bg-track p-0.5 text-[12px]" role="group"
+        <div class="inline-flex max-sm:w-full rounded-[var(--radius-control)] bg-track p-0.5 text-[12px]" role="group"
              [attr.aria-label]="'dashboard.map.scope' | transloco">
           @for (s of scopes; track s) {
-            <button type="button" class="rounded-[6px] px-2.5 py-1 font-medium transition-colors" [attr.aria-pressed]="scope() === s"
+            <button type="button" class="rounded-[6px] max-sm:min-h-11 max-sm:flex-1 max-sm:px-1 px-2.5 py-1 font-medium transition-colors" [attr.aria-pressed]="scope() === s"
                     [class]="scope() === s ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink'" (click)="scope.set(s)">
               {{ 'dashboard.map.scopes.' + s | transloco }}
             </button>
           }
         </div>
       }
-      <div class="inline-flex rounded-[var(--radius-control)] bg-track p-0.5 text-[12px]" role="group"
+      <div class="inline-flex max-sm:w-full rounded-[var(--radius-control)] bg-track p-0.5 text-[12px]" role="group"
            [attr.aria-label]="'dashboard.map.level' | transloco">
         @for (l of levels; track l) {
-          <button type="button" class="rounded-[6px] px-2.5 py-1 font-medium transition-colors" [attr.aria-pressed]="level() === l"
+          <button type="button" class="rounded-[6px] max-sm:min-h-11 max-sm:flex-1 max-sm:px-1 px-2.5 py-1 font-medium transition-colors" [attr.aria-pressed]="level() === l"
                   [class]="level() === l ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink'" (click)="goToLevel(l)">
             {{ 'dashboard.map.levels.' + l | transloco }}
           </button>
         }
       </div>
-      <button type="button" class="eti-btn-ghost ml-auto h-8 px-2.5 text-[12px]" (click)="reset()">{{ 'dashboard.map.reset' | transloco }}</button>
+      <button type="button" class="eti-btn-ghost ml-auto h-8 max-sm:min-h-11 px-2.5 text-[12px]" (click)="reset()">{{ 'dashboard.map.reset' | transloco }}</button>
     </div>
 
     <div class="mt-3 grid gap-4 lg:grid-cols-[minmax(0,1fr)_260px]">
@@ -120,8 +120,8 @@ export function bubbleSize(count: number, max: number, level: Level): number {
                 @if (level() !== 0) {
                   <span class="block truncate text-[11px] text-ink-faint">{{ country(p.country) }} · {{ p.code }}</span>
                 }
-                <span class="mt-1 block h-1.5 rounded-full bg-track" aria-hidden="true">
-                  <span class="block h-1.5 rounded-full bg-chart" [style.width.%]="(p.count / (top()[0]?.count || 1)) * 100"></span>
+                <span class="mt-1 block h-1 rounded-sm bg-track" aria-hidden="true">
+                  <span class="block h-1 rounded-sm bg-chart" [style.width.%]="(p.count / (top()[0]?.count || 1)) * 100"></span>
                 </span>
               </button>
             </li>
@@ -192,7 +192,9 @@ export class TenderMapComponent {
   }
 
   private async init(): Promise<void> {
-    const L = (this.L = await import('leaflet'));
+    // Production bundles can expose Leaflet's CommonJS exports under default.
+    const module = await import('leaflet');
+    const L = (this.L = 'default' in module ? module.default as typeof Leaflet : module);
     const map = (this.map = L.map(this.el().nativeElement, {
       zoomSnap: 0.5, minZoom: 3, maxZoom: 9, scrollWheelZoom: false, dragging: !L.Browser.mobile,
       maxBounds: L.latLngBounds([[20, -45], [78, 65]]), attributionControl: true, zoomControl: true,

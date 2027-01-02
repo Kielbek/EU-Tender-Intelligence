@@ -669,7 +669,16 @@
     "emptyHint": "Aseta suodattimet haussa ja tallenna ne – palaa tuloksiin yhdellä napsautuksella ja ota hälytykset käyttöön."
   },
   "dashboard": {
-    "title": "Yleisnäkymä",
+    "mobile": {
+      "updated": "Päivitetty {{time}}",
+      "openTenders": "Avoimet tarjouskilpailut",
+      "newTenders": "Uudet 7 päivässä",
+      "dueSoon": "Määräaika 7 päivän sisällä",
+      "goodMatches": "Osumat",
+      "watchedValue": "Seuratut",
+      "matches": "Parhaat osumat"
+    },
+    "title": "Markkinakatsaus",
     "greeting": "Hei, {{name}}",
     "openTenders": "Avoimet tarjouskilpailut",
     "newTenders": "Uudet viimeisen 7 päivän aikana",

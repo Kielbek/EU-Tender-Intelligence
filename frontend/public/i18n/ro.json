@@ -669,7 +669,16 @@
     "emptyHint": "Setați filtrele în căutare și salvați-le – reveniți la rezultate cu un clic și activați alertele."
   },
   "dashboard": {
-    "title": "Panou general",
+    "mobile": {
+      "updated": "Actualizat {{time}}",
+      "openTenders": "Licitații deschise",
+      "newTenders": "Noi în 7 zile",
+      "dueSoon": "Termen în 7 zile",
+      "goodMatches": "Potriviri",
+      "watchedValue": "Urmărite",
+      "matches": "Cele mai bune potriviri"
+    },
+    "title": "Privire de ansamblu asupra pieței",
     "greeting": "Bună, {{name}}",
     "openTenders": "Licitații deschise",
     "newTenders": "Noi în ultimele 7 zile",

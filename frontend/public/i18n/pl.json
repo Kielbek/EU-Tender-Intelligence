@@ -669,7 +669,16 @@
     "emptyHint": "Ustaw filtry w wyszukiwarce i zapisz je – wrócisz do wyników jednym kliknięciem i możesz włączyć powiadomienia."
   },
   "dashboard": {
-    "title": "Dashboard",
+    "mobile": {
+      "updated": "Aktualizacja {{time}}",
+      "openTenders": "Otwarte przetargi",
+      "newTenders": "Nowe w 7 dni",
+      "dueSoon": "Termin do 7 dni",
+      "goodMatches": "Dopasowane",
+      "watchedValue": "Obserwowane",
+      "matches": "Najlepsze dopasowania"
+    },
+    "title": "Przegląd rynku",
     "greeting": "Dzień dobry, {{name}}",
     "openTenders": "Otwarte przetargi",
     "newTenders": "Nowe w ostatnich 7 dniach",

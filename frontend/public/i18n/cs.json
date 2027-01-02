@@ -669,7 +669,16 @@
     "emptyHint": "Nastavte filtry ve vyhledávání a uložte je – k výsledkům se vrátíte jedním kliknutím a zapnete upozornění."
   },
   "dashboard": {
-    "title": "Přehled",
+    "mobile": {
+      "updated": "Aktualizováno {{time}}",
+      "openTenders": "Otevřené zakázky",
+      "newTenders": "Nové za 7 dní",
+      "dueSoon": "Lhůta do 7 dní",
+      "goodMatches": "Shody",
+      "watchedValue": "Sledované",
+      "matches": "Nejlepší shody"
+    },
+    "title": "Přehled trhu",
     "greeting": "Dobrý den, {{name}}",
     "openTenders": "Otevřené zakázky",
     "newTenders": "Nové za posledních 7 dní",

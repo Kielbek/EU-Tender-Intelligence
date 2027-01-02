@@ -669,7 +669,16 @@
     "emptyHint": "Imposta i filtri nella ricerca e salvali: torna ai risultati con un clic e attiva gli avvisi."
   },
   "dashboard": {
-    "title": "Dashboard",
+    "mobile": {
+      "updated": "Aggiornato {{time}}",
+      "openTenders": "Gare aperte",
+      "newTenders": "Nuove in 7 giorni",
+      "dueSoon": "Scadenza entro 7 giorni",
+      "goodMatches": "Corrispondenze",
+      "watchedValue": "Seguite",
+      "matches": "Migliori corrispondenze"
+    },
+    "title": "Panoramica del mercato",
     "greeting": "Ciao, {{name}}",
     "openTenders": "Gare aperte",
     "newTenders": "Nuove negli ultimi 7 giorni",

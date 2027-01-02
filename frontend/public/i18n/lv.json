@@ -669,7 +669,16 @@
     "emptyHint": "Iestatiet filtrus meklēšanā un saglabājiet tos – atgriezieties pie rezultātiem ar vienu klikšķi un ieslēdziet brīdinājumus."
   },
   "dashboard": {
-    "title": "Pārskats",
+    "mobile": {
+      "updated": "Atjaunināts {{time}}",
+      "openTenders": "Atvērtie iepirkumi",
+      "newTenders": "Jauni 7 dienās",
+      "dueSoon": "Termiņš 7 dienās",
+      "goodMatches": "Atbilstības",
+      "watchedValue": "Izsekotie",
+      "matches": "Labākās atbilstības"
+    },
+    "title": "Tirgus pārskats",
     "greeting": "Sveiki, {{name}}",
     "openTenders": "Atvērtie iepirkumi",
     "newTenders": "Jauni pēdējās 7 dienās",

@@ -669,7 +669,16 @@
     "emptyHint": "Angiv filtre i søgningen, og gem dem – kom tilbage til resultaterne med ét klik, og slå overvågninger til."
   },
   "dashboard": {
-    "title": "Overblik",
+    "mobile": {
+      "updated": "Opdateret {{time}}",
+      "openTenders": "Åbne udbud",
+      "newTenders": "Nye på 7 dage",
+      "dueSoon": "Frist inden 7 dage",
+      "goodMatches": "Match",
+      "watchedValue": "Fulgte",
+      "matches": "Bedste match"
+    },
+    "title": "Markedsoverblik",
     "greeting": "Hej, {{name}}",
     "openTenders": "Åbne udbud",
     "newTenders": "Nye de seneste 7 dage",

@@ -1,20 +1,18 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideCheck, LucideLandmark } from '@lucide/angular';
+import { LucideCheck } from '@lucide/angular';
 import { LanguageSwitcherComponent } from '../../core/layout/language-switcher.component';
 
 @Component({
   selector: 'eti-auth-layout',
-  imports: [RouterOutlet, RouterLink, TranslocoPipe, LanguageSwitcherComponent, LucideCheck, LucideLandmark],
+  imports: [RouterOutlet, RouterLink, TranslocoPipe, LanguageSwitcherComponent, LucideCheck],
   template: `
     <div class="flex min-h-dvh bg-canvas">
       <!-- Brand panel (desktop): what the product does, from real features only. -->
       <aside class="eti-sidebar relative hidden w-[44%] max-w-[620px] flex-col justify-between overflow-hidden p-12 text-white lg:flex">
         <a href="/" class="flex items-center gap-3">
-          <span class="eti-brand-mark flex size-9 items-center justify-center rounded-lg" aria-hidden="true">
-            <svg lucideLandmark class="size-5"></svg>
-          </span>
+          <img src="ti.svg" alt="" class="size-8 brightness-0 invert shrink-0" />
           <span class="text-[16px] font-semibold tracking-[-0.02em]">Tender Intelligence</span>
         </a>
         <div class="relative">
@@ -35,9 +33,7 @@ import { LanguageSwitcherComponent } from '../../core/layout/language-switcher.c
       <div class="flex min-w-0 flex-1 flex-col">
         <header class="flex h-16 items-center justify-between px-4 sm:px-8">
           <a href="/" class="flex items-center gap-2.5 lg:invisible">
-            <span class="eti-brand-mark flex size-8 items-center justify-center rounded-[9px] text-white" aria-hidden="true">
-              <svg lucideLandmark class="size-4"></svg>
-            </span>
+            <img src="ti.svg" alt="" class="size-7 shrink-0" />
             <span class="text-[15px] font-semibold tracking-[-0.02em] text-ink">Tender Intelligence</span>
           </a>
           <eti-language-switcher />
