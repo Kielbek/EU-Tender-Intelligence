@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideLandmark, LucideMailX } from '@lucide/angular';
+import { LucideMailX } from '@lucide/angular';
 import { ApiError, toApiError } from '../../core/api/api-error';
 import { NotificationService } from '../../core/api/notification.service';
 import { LanguageSwitcherComponent } from '../../core/layout/language-switcher.component';
@@ -13,12 +13,12 @@ import { ApiErrorAlertComponent } from '../../shared/ui/api-error-alert.componen
  */
 @Component({
   selector: 'eti-unsubscribe-page',
-  imports: [RouterLink, TranslocoPipe, LanguageSwitcherComponent, ApiErrorAlertComponent, LucideLandmark, LucideMailX],
+  imports: [RouterLink, TranslocoPipe, LanguageSwitcherComponent, ApiErrorAlertComponent, LucideMailX],
   template: `
     <div class="flex min-h-dvh flex-col bg-surface">
       <header class="flex h-16 items-center justify-between border-b border-border px-4 sm:px-8">
         <a routerLink="/" class="flex items-center gap-2.5">
-          <svg lucideLandmark class="size-[22px] text-accent" aria-hidden="true"></svg>
+          <img src="ti.svg" alt="" class="size-7 shrink-0" />
           <span class="text-[15px] font-bold tracking-[-0.01em] text-ink">Tender Intelligence</span>
         </a>
         <eti-language-switcher />

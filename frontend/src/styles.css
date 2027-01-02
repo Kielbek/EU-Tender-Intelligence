@@ -255,9 +255,6 @@
   scrollbar-width: thin;
   scrollbar-color: rgb(255 255 255 / 0.12) transparent;
 }
-.eti-brand-mark {
-  background: var(--color-accent);
-}
 .eti-avatar {
   background: var(--color-navy-800);
 }

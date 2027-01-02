@@ -18,9 +18,7 @@
     [attr.data-collapsed]="sidebarHidden()"
   >
     <a routerLink="/" class="flex h-[70px] shrink-0 items-center gap-3 px-5" (click)="closeMenu()">
-      <span class="eti-brand-mark flex size-8 items-center justify-center rounded-lg text-white" aria-hidden="true">
-        <svg lucideLandmark class="size-[18px]"></svg>
-      </span>
+      <img src="ti.svg" alt="" class="size-8 brightness-0 invert shrink-0" />
       <span class="min-w-0">
         <span class="block text-[14.5px] font-semibold tracking-[-0.02em] text-white">Tender Intelligence</span>
         <span class="mt-0.5 block text-[9px] font-medium tracking-[0.16em] text-white/45 uppercase">{{ 'nav.tagline' | transloco }}</span>
@@ -141,7 +139,10 @@
         }
       </button>
 
-      <a routerLink="/" class="flex min-h-11 items-center text-[14px] font-semibold tracking-tight text-ink sm:hidden">Tender Intelligence</a>
+      <a routerLink="/" class="flex min-h-11 items-center text-[14px] font-semibold tracking-tight text-ink sm:hidden">
+        <img src="ti.svg" alt="" class="mr-2 size-6 shrink-0" />
+        <span class="max-[370px]:sr-only">Tender Intelligence</span>
+      </a>
       <form role="search" class="hidden min-w-0 flex-1 sm:block" (ngSubmit)="search()">
         <label for="global-search" class="sr-only">{{ 'nav.globalSearch' | transloco }}</label>
         <div class="relative w-full max-w-[340px]">

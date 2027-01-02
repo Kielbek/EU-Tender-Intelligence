@@ -3,7 +3,6 @@ import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideLandmark } from '@lucide/angular';
 import { catchError, of } from 'rxjs';
 import { LanguageService } from '../../core/i18n/language.service';
 import { LanguageSwitcherComponent } from '../../core/layout/language-switcher.component';
@@ -25,12 +24,12 @@ export interface LegalInfo {
  */
 @Component({
   selector: 'eti-legal-page',
-  imports: [RouterLink, TranslocoPipe, LanguageSwitcherComponent, LucideLandmark],
+  imports: [RouterLink, TranslocoPipe, LanguageSwitcherComponent],
   template: `
     <div class="flex min-h-dvh flex-col bg-surface">
       <header class="flex h-16 items-center justify-between border-b border-border px-4 sm:px-8">
         <a routerLink="/" class="flex items-center gap-2.5">
-          <svg lucideLandmark class="size-[22px] text-accent" aria-hidden="true"></svg>
+          <img src="ti.svg" alt="" class="size-7 shrink-0" />
           <span class="text-[15px] font-bold tracking-[-0.01em] text-ink">Tender Intelligence</span>
         </a>
         <eti-language-switcher />

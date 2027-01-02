@@ -4,7 +4,7 @@ import { switchMap } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucideArrowLeft, LucideCheck, LucideLandmark, LucideLoaderCircle } from '@lucide/angular';
+import { LucideArrowLeft, LucideCheck, LucideLoaderCircle } from '@lucide/angular';
 import { AccountService } from '../../core/api/account.service';
 import { ApiError, toApiError } from '../../core/api/api-error';
 import {
@@ -37,7 +37,7 @@ type Step = 1 | 2 | 3 | 4;
 @Component({
   selector: 'eti-setup-page',
   imports: [FormsModule, TranslocoPipe, ApiErrorAlertComponent, CpvPickerComponent, MultiSelectComponent,
-    SelectComponent, LucideArrowLeft, LucideCheck, LucideLandmark, LucideLoaderCircle],
+    SelectComponent, LucideArrowLeft, LucideCheck, LucideLoaderCircle],
   templateUrl: './setup.page.html',
 })
 export class SetupPage {
